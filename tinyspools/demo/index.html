@@ -95,6 +95,10 @@ h2.try button{font:inherit;font-size:13px;font-weight:600;padding:5px 12px;borde
 .kp{color:var(--lo);font-size:13px;margin-top:1px}
 .fk{display:flex;gap:12px;align-items:center}
 .dot{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--dotl)}
+.dot.d{display:grid;place-items:center;color:var(--lo)}
+.fk>.dot{width:48px;height:48px}.fk>.nr+.dot{width:32px;height:32px}
+.galva{display:flex;gap:12px;align-items:center}.galva .mid{flex:1;min-width:0}.galva .gv{display:flex;align-items:center;justify-content:space-between;min-height:40px}
+.galva .ed{background:none;border:0;color:var(--acc);font:inherit;font-size:15px;padding:8px;cursor:pointer}
 .fk .mid{flex:1;min-width:0}
 .t1{display:flex;align-items:center;gap:8px;font-size:17px;white-space:nowrap;overflow:hidden}
 .logo{height:18px;max-width:80px;background:#fff;border-radius:4px;padding:2px 5px;object-fit:contain;flex:none}
@@ -145,7 +149,6 @@ h2.try button{font:inherit;font-size:13px;font-weight:600;padding:5px 12px;borde
 .sp .pin{color:var(--lo);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sp .gg{font-size:15px}.sp .gg b{font-weight:700}.sp .gg span{color:var(--lo)}
 .sp .arr{color:var(--acc);font-size:15px}
-.fsum{font-size:15px;margin-top:6px}.fsum div:last-child{color:var(--lo);font-size:13.5px}
 /* Filamento forma */
 .lbl{color:var(--lo);font-size:13px;margin-top:10px}
 .fld{width:100%;background:none;border:0;border-bottom:1px solid var(--lo);color:var(--hi);font:inherit;font-size:16px;padding:4px 2px;outline:none}
@@ -404,8 +407,43 @@ function reiksme(f, filtras, r) {
     default: return spalvosGrupe(f.hex);
   }
 }
+/**
+ * Paieška (Paieska.java): tekste yra ir bendra spalva pagal HEX („black“ randa Charcoal #000000), o kai tiksliai nieko
+ * nerasta - viena raidės klaida žodyje nuo 4 raidžių („carcoal“ randa Charcoal).
+ */
+const SPALVOS = new Set('black white gray grey brown beige red orange yellow green cyan blue purple violet pink transparent clear natural nature gold silver copper bronze rainbow'.split(' '));
+function bendraSpalva(vardas, hex) {
+  if (!hex || norm(vardas).split(/[^\p{L}]+/u).some(z => SPALVOS.has(z))) return '';
+  const n = parseInt(hex.slice(1), 16), R = n >> 16 & 255, G = n >> 8 & 255, B = n & 255;
+  const max = Math.max(R, G, B), min = Math.min(R, G, B), sk = max - min, sv = max + min >> 1;
+  if (sk <= 24) return max <= 64 ? 'black' : min >= 230 ? 'white' : 'gray grey';
+  let a = max === R ? 60 * (G - B) / sk : max === G ? 60 * (B - R) / sk + 120 : 60 * (R - G) / sk + 240;
+  if (a < 0) a += 360;
+  if (a >= 15 && a < 60 && sv >= 150 && sk <= 90) return 'beige';
+  if (a >= 10 && a < 50 && (sv < 95 || sk <= 80 && sv < 150)) return 'brown';
+  if (a < 15 || a >= 345) return sv >= 170 ? 'pink' : 'red';
+  return a < 42 ? 'orange' : a < 68 ? 'yellow' : a < 165 ? 'green' : a < 195 ? 'cyan' : a < 255 ? 'blue' : a < 290 ? 'purple violet' : 'pink';
+}
+const paieskosTekstas = (f, papildomai) => norm(`${f.g} ${f.t} ${f.p} ${f.s} ${f.hex} ${f.kodas || ''} ${bendraSpalva(f.s, f.hex)} ${papildomai || ''}`);
+function vienaKlaida(t, z) {
+  let i = 0;
+  while (i < z.length && t[i] === z[i]) i++;
+  if (i === z.length) return true;
+  const liko = z.slice(i);
+  return i < t.length && t.startsWith(liko.slice(1), i + 1) || i + 1 <= t.length && t.startsWith(liko, i + 1) || t.startsWith(liko.slice(1), i);
+}
+function rasti(visi, q, tekstas) {
+  const zodziai = norm(q).trim().split(/\s+/).filter(Boolean);
+  if (!zodziai.length) return visi;
+  const poros = visi.map(x => [x, tekstas(x)]);
+  const tikslus = poros.filter(([, t]) => zodziai.every(z => t.includes(z)));
+  const rez = tikslus.length ? tikslus : poros.filter(([, t]) => zodziai.every(z => t.includes(z) ||
+    z.length >= 4 && /^\p{L}+$/u.test(z) && t.split(/[^\p{L}\p{N}]+/u).some(w => vienaKlaida(w, z))));
+  return rez.map(([x]) => x);
+}
+const filPaieska = () => rasti(S.fil, S.q, f => paieskosTekstas(f, ritesOf(f.id).map(r => vietosVardas(r) + (r.refill ? ' refill' : '')).join(' ')));
 function tinka(f) {
-  if (S.q && !norm(f.g + ' ' + f.t + ' ' + f.p + ' ' + f.s + ' ' + f.hex).includes(norm(S.q))) return false;
+  if (S.q && !filPaieska().includes(f)) return false;
   return FILTRAI.every(k => S.filt[k].size === 0 || S.filt[k].has(reiksme(f, k)));
 }
 function rusiuoti(a, b) {
@@ -520,7 +558,7 @@ function riciuSarasas(gr) {
 }
 
 /**
- * Atidaryta vieta (ne AMS): „Group by filaments“ - eilutė filamentui (paspaudus filamentas, ilgai - jo ritė čia),
+ * Atidaryta vieta (ne AMS): „Group by filaments“ - eilutė filamentui (paspaudus jo ritė čia, ilgai - filamentas),
  * išjungus - eilutė ritei (paspaudus ritė, ilgai - filamentas). Vietos vardo eilutėse nėra - jis viršuje (0.1.341-343).
  */
 function vietosSarasas(id) {
@@ -528,15 +566,15 @@ function vietosSarasas(id) {
   let h = `<div class="sum"><span>${kiek(gr.length, 'filament', 'filaments')} · ${kiek(riciu, 'spool', 'spools')}</span><span class="sw ${S.nust.pagalFil ? 'on' : ''}" data-pagalfil="1">Group by filaments <i></i></span></div>`;
   if (!gr.length) return h + `<div class="empty">Nothing matches${S.q ? ' “' + esc(S.q) + '”' : ''} with these filters.</div>`;
   for (const {f, r} of gr) {
-    if (S.nust.pagalFil) h += filamentoKortele(f, r, `data-fil="${f.id}" data-ilg="r:${f.id}"`, true);
+    if (S.nust.pagalFil) h += filamentoKortele(f, r, `data-cia="${f.id}" data-ilg="f:${f.id}"`, true);
     else for (const x of [...r].sort((a, b) => b.lik - a.lik)) h += filamentoKortele(f, [x], `data-rite="${x.id}" data-ilg="f:${f.id}"`, true);
   }
   return h;
 }
-/** Ilgas paspaudimas eilutėje: f:<id> - visas filamentas; r:<id> - jo ritė šioje vietoje (kelios - „Which spool?“). */
-function ilgasEilute(s) {
-  const [k, id] = s.split(':'), f = fil(+id);
-  if (k === 'f') return atidarytiFilamenta(f.id);
+/** Ilgas paspaudimas eilutėje: visas filamentas (f:<id>). */
+function ilgasEilute(s) { atidarytiFilamenta(+s.split(':')[1]); }
+/** Filamento ritė šioje vietoje; kelios - „Which spool?“. */
+function riteCia(f) {
   const rr = ritesOf(f.id).filter(x => (x.l || 0) === S.vieta);
   if (rr.length === 1) return ritesLapas(f, rr[0]);
   const d = lapas('Which spool?', pilnasVardas(f), f.hex, rr.map(r => ritesBlokas(f, r, '')).join(''), `<span class="sp1"></span><button class="btn o">Close</button>`);
@@ -562,10 +600,15 @@ function juostos(f, r) {
   return `<div class="bars">${rodomos.map(x => `<span><b class="${mazai(x, f) ? 'mazai' : ''}" style="width:${Math.max(0, Math.min(100, x.lik / f.pilnas * 100))}%"></b></span>`).join('')}</div>`;
 }
 
+/** Spalvos taškas (Ui.taskas): be RGB kodo - „?“. */
+function taskas(hex, d) {
+  return `<span class="dot d" style="width:${d}px;height:${d}px;font-size:${Math.round(d * 0.4)}px;background:${hex || 'transparent'}">${hex ? '' : '?'}</span>`;
+}
+
 /** Filamento eilutė sąraše (Ui.grupesEile). */
 function filamentoKortele(f, r, duom, beVietos) {
   const g = r.reduce((s, x) => s + x.lik, 0), refill = r.filter(x => x.refill).length, maz = r.some(x => mazai(x, f));
-  return `<div class="k fk" ${duom}><span class="dot" style="background:${f.hex || 'transparent'}"></span><div class="mid">
+  return `<div class="k fk" ${duom}>${taskas(f.hex, 48)}<div class="mid">
     <div class="t1">${logo(f.g)}<span>${esc(vardas(f))}</span></div>
     <div class="t2">${esc(spalvaSuKodu(f))}${f.hex ? ' · ' + esc(f.hex.toUpperCase()) : ''}</div>${r.length ? (beVietos ? '' : `<div class="t3">${esc(vietuTekstas(r))}</div>`) + juostos(f, r) : ''}</div>
     <div class="right"><div class="n">×${r.length}</div>${r.length ? `<div class="kg">${svoris(g)}</div>` : ''}${refill ? `<div class="kg">${refill === r.length ? 'refill' : refill + ' refill'}</div>` : ''}${maz ? '<div class="low">low</div>' : ''}</div></div>`;
@@ -721,17 +764,18 @@ function lizdoPaspaudimas(id, i) {
   }
   riteILizda(id, i);
 }
-/** Ritė be žymos į lizdą (Pagrindinis.riteILizda): tik ne Bambu Lab ritės, tinkančios viršuje, paieška, Undo. */
+/** Ritė į lizdą (Pagrindinis.riteILizda): tinkančios viršuje, po jų Bambu Lab (be kituose lizduose matomų), paieška, Undo. */
 function riteILizda(id, i) {
   const zz = amsL(id).lizdai[i], l = lentyna(id), u = nezinoma(id, i);
   if (!zz.u) zz.u = u;
   const tinkamumas = r => { const f = fil(r.f); return (norm(f.t) === norm(u.t) ? 2 : 0) + (atstumas(f.hex, u.hex) < 90 ? 1 : 0); };
-  const rites = S.rites.filter(r => !bambuGamintojas(fil(r.f).g)).sort((a, b) => tinkamumas(b) - tinkamumas(a));
-  const d = lapas('Which spool is in ' + l.vardas + ' slot ' + (i + 1) + '?', 'The printer says: ' + u.t + '. Bambu Lab spools are not listed: they link by their tag.', null,
+  const rites = S.rites.filter(r => S.spausd[r.id] === undefined)
+    .sort((a, b) => bambuGamintojas(fil(a.f).g) - bambuGamintojas(fil(b.f).g) || tinkamumas(b) - tinkamumas(a));
+  const d = lapas('Which spool is in ' + l.vardas + ' slot ' + (i + 1) + '?', 'The printer says: ' + u.t + '. Bambu Lab spools link by their tag. Pick one only if the printer can\'t read it.', null,
     paieska('lq', 'Search spools', '') + '<div id="lsar"></div>', `<span class="sp1"></span><button class="btn o">Close</button>`);
   const rodyti = q => {
-    d.querySelector('#lsar').innerHTML = rites.filter(r => !q || norm(pilnasVardas(fil(r.f)) + ' ' + vietosVardas(r)).includes(norm(q))).slice(0, 60)
-      .map(r => ritesBlokas(fil(r.f), r, pavadinimas(fil(r.f)) + ' · ' + fil(r.f).s)).join('') || '<p class="lo">No spools without a Bambu Lab tag match.</p>';
+    d.querySelector('#lsar').innerHTML = rasti(rites, q, r => paieskosTekstas(fil(r.f), vietosVardas(r))).slice(0, 60)
+      .map(r => ritesBlokas(fil(r.f), r, pavadinimas(fil(r.f)) + ' · ' + fil(r.f).s, true)).join('') || '<p class="lo">No spools match.</p>';
   };
   rodyti('');
   d.querySelector('#lq').oninput = e => rodyti(e.target.value);
@@ -795,8 +839,8 @@ function trintiLapas() {
 }
 
 /** Ritės blokas (Ui.ritesBlokas): lentyna, „N g of F g“, juosta ir ▶ - visas blokas atidaro ritės lapą. */
-function ritesBlokas(f, x, antraste) {
-  return `<div class="sp" data-rite="${x.id}"><div class="mid">${antraste ? `<div style="font-size:15px">${esc(antraste)}</div>` : ''}<div class="pin">📍 ${esc(vietosVardas(x))}${x.refill ? ' · Refill' : ''}</div>
+function ritesBlokas(f, x, antraste, taskasRodomas) {
+  return `<div class="sp" data-rite="${x.id}">${taskasRodomas ? taskas(f.hex, 40) : ''}<div class="mid">${antraste ? `<div style="font-size:15px">${esc(antraste)}</div>` : ''}<div class="pin">📍 ${esc(vietosVardas(x))}${x.refill ? ' · Refill' : ''}</div>
     <div class="gg"><b>${x.lik} g</b><span>  of ${f.pilnas} g</span></div>${juostos(f, [x])}</div><span class="arr">▶</span></div>`;
 }
 
@@ -804,15 +848,25 @@ function ritesBlokas(f, x, antraste) {
 function filamentoLangas(L) {
   const f = fil(L.id);
   if (!f) { S.langai.pop(); return piesti(); }
-  ABAR.textContent = pilnasVardas(f);
+  ABAR.textContent = 'Filament';
   const r = ritesOf(f.id).sort((a, b) => b.lik - a.lik);
-  let h = `<div class="k st"><div class="kh">Spools (${r.length})</div>${r.map(x => ritesBlokas(f, x)).join('')}<button class="btn w" data-prideti="${f.id}">+ Add spool</button></div>`;
-  h += `<div class="k st">${LOGO[f.g] ? logo(f.g) : ''}<div class="kh" style="margin-top:4px">Filament</div>`;
-  if (L.redaguoti) h += formosLaukai(L.forma);
-  else h += `<div class="fsum"><div>${esc(pavadinimas(f))} · ${esc(spalvaSuKodu(f))}</div><div>${f.hex ? esc(f.hex.toUpperCase()) + ' · ' : ''}full spool ${f.pilnas} g</div></div><button class="btn o w" data-redaguoti="1">Edit filament</button>`;
-  h += `</div><div class="k st"><div class="kh">Delete filament</div><div class="kp">Removes the filament and all its spools.</div><button class="btn r w" data-trintif="${f.id}">Delete filament</button></div>`;
-  BODY.innerHTML = `<div class="scr" id="scr">${h}</div>`;
-  if (L.redaguoti) formosIvykiai(L.forma, () => saugotiForma(L, f));
+  BODY.innerHTML = `<div class="scr" id="scr"><div class="k st galva">${taskas(f.hex, 64)}<div class="mid"><div class="gv">${logo(f.g)}<button class="ed" data-redaguoti="1">Edit</button></div>
+    <div style="font-size:17px;font-weight:700">${esc(vardas(f))} · ${esc(spalvaSuKodu(f))}</div><div class="kp">${f.hex ? esc(f.hex.toUpperCase()) + ' · ' : ''}full spool ${f.pilnas} g</div></div></div>
+    <div class="k st"><div class="kh">Spools (${r.length})</div>${r.map(x => ritesBlokas(f, x)).join('')}<button class="btn w" data-prideti="${f.id}">+ Add spool</button></div></div>`;
+  // Grįžus iš katalogo (pasirinkus ar ne) redagavimo lapas atidaromas toks, koks buvo.
+  if (L.forma) { const F = L.forma; L.forma = null; redagavimoLapas(L, f, F); }
+}
+/** Redagavimo lapas (Filamento.redaguoti): kaip ritės - Delete, Cancel, Save; Cancel pakeitimus atmeta. */
+function redagavimoLapas(L, f, F) {
+  const d = lapas('Edit filament', pilnasVardas(f), f.hex, formosLaukai(F, true),
+    `<button class="btn d" data-trinti="1">Delete</button><span class="sp1"></span><button class="btn o" data-atsaukti="1">Cancel</button><button class="btn" data-saugoti="1">Save</button>`);
+  formosIvykiai(F, null, d, () => { L.forma = F; uzdarytiLapa(); });
+  d.querySelector('.sfoot').onclick = e => {
+    const t = e.target.closest('button'); if (!t) return;
+    if (t.dataset.atsaukti) uzdarytiLapa();
+    if (t.dataset.trinti) trintiFilamenta(f);
+    if (t.dataset.saugoti) saugotiForma({forma: F}, f);
+  };
 }
 
 /** Naujo filamento langas: forma su „Pick from catalog“; išsaugojus - filamento langas ir naujos ritės lapas. */
@@ -835,23 +889,23 @@ function siulymai(kur) {
   S.fil.forEach(f => deti(f[kur]));
   return [...v.values()].sort((a, b) => a.localeCompare(b));
 }
-function formosLaukai(F) {
+function formosLaukai(F, lape) {
   const laukas = (k, pav, uzuomina) => `<div class="lbl">${pav}</div><input class="fld" data-f="${k}" ${['g', 't', 'p'].includes(k) ? `list="sl-${k}"` : ''} placeholder="${uzuomina}" value="${esc(F[k])}"><div class="err" data-err="${k}">${esc(F.klaidos[k] || '')}</div>`;
-  return `<button class="btn w" data-katalogas="1">Pick from catalog</button>` +
+  return `<button class="btn ${lape ? 'o ' : ''}w" data-katalogas="1">Pick from catalog</button>` +
     ['g', 't', 'p'].map(k => `<datalist id="sl-${k}">${siulymai(k).map(x => `<option value="${esc(x)}">`).join('')}</datalist>`).join('') +
     laukas('g', 'Brand', '') + laukas('t', 'Material', 'PLA') + laukas('p', 'Type', 'Silk') + laukas('s', 'Color', '') +
-    `<div class="lbl">RGB</div><div class="rgb"><span class="dot" id="fdot"></span><input class="fld" data-f="hex" placeholder="#C8102E" value="${esc(F.hex)}"></div><div class="err" data-err="hex">${esc(F.klaidos.hex || '')}</div>
+    `<div class="lbl">RGB</div><div class="rgb"><span class="dot d" id="fdot"></span><input class="fld" data-f="hex" placeholder="#C8102E" value="${esc(F.hex)}"></div><div class="err" data-err="hex">${esc(F.klaidos.hex || '')}</div>
     <div class="tinklas">${TINKLAS.map(([n, x]) => `<button style="background:${x}" title="${n}" data-tinklas="${n}"></button>`).join('')}</div>
     <div class="lbl">Hue</div><input type="range" class="hue" min="0" max="359" value="${F.h}" data-slankiklis="h">
     <div class="lbl">Lightness</div><input type="range" class="lig" min="0" max="100" value="${F.l}" data-slankiklis="l">` +
     laukas('kodas', 'Color code', '') + `<div class="lbl">Full spool weight, g</div><input class="fld" data-f="pilnas" inputmode="numeric" value="${esc(F.pilnas)}"><div class="err" data-err="pilnas">${esc(F.klaidos.pilnas || '')}</div>
-    <button class="btn w" data-saugotif="1">Save</button>`;
+    ${lape ? '' : '<button class="btn w" data-saugotif="1">Save</button>'}`;
 }
-function formosIvykiai(F, saugoti) {
-  const sc = document.getElementById('scr');
+function formosIvykiai(F, saugoti, sc = document.getElementById('scr'), priesKataloga = () => {}) {
   const lig = sc.querySelector('.lig'), hue = sc.querySelector('.hue');
   const rodyti = () => {
     sc.querySelector('#fdot').style.background = F.hex || 'transparent';
+    sc.querySelector('#fdot').textContent = F.hex ? '' : '?';
     hue.value = F.h; lig.value = F.l;
     lig.style.background = `linear-gradient(90deg,#000,${isHsl(F.h, 0.7, 0.5)},#fff)`;
     sc.querySelectorAll('[data-tinklas]').forEach(b => b.classList.toggle('on', F.hex.toUpperCase() === TINKLAS.find(t => t[0] === b.dataset.tinklas)[1]));
@@ -884,8 +938,8 @@ function formosIvykiai(F, saugoti) {
     sc.querySelector('[data-f=hex]').value = F.hex;
     rodyti();
   });
-  sc.querySelector('[data-saugotif]').onclick = saugoti;
-  sc.querySelector('[data-katalogas]').onclick = () => atidaryti({tipas: 'katalogas', q: '', forma: F});
+  if (saugoti) sc.querySelector('[data-saugotif]').onclick = saugoti;
+  sc.querySelector('[data-katalogas]').onclick = () => { priesKataloga(); atidaryti({tipas: 'katalogas', q: '', forma: F}); };
   rodyti();
 }
 /** Rašyba pagal žinomas reikšmes („pla“ → „PLA“). */
@@ -904,7 +958,7 @@ function saugotiForma(L, f) {
   F.klaidos = k;
   if (Object.keys(k).length) { document.querySelectorAll('[data-err]').forEach(e => e.textContent = k[e.dataset.err] || ''); return; }
   const z = {g: rasyba(F.g, 'g'), t: rasyba(F.t, 't'), p: rasyba(F.p, 'p'), s: F.s.trim(), hex, kodas: F.kodas.trim(), pilnas};
-  if (f) { Object.assign(f, z); S.langai.pop(); piesti(); return; }
+  if (f) { Object.assign(f, z); uzdarytiLapa(); piesti(); return; }
   const kurti = () => {
     const n = Object.assign({id: S.kitasId++}, z);
     S.fil.push(n);
@@ -929,15 +983,12 @@ function saugotiForma(L, f) {
 // ---- Katalogas (Katalogas.java) ----
 function katalogoLangas(L) {
   ABAR.textContent = 'Filament catalog';
-  const K = window.KATALOGAS, zodziai = norm(L.q).split(/\s+/).filter(Boolean), rasta = [];
-  K.e.forEach((e, i) => {
-    if (zodziai.length && !zodziai.every(z => norm(K.g[e[0]] + ' ' + K.m[e[1]] + ' ' + K.t[e[2]] + ' ' + e[3] + ' ' + e[4]).includes(z))) return;
-    rasta.push(i);
-  });
+  const K = window.KATALOGAS;
+  const rasta = rasti(K.e.map((e, i) => i), L.q, i => { const e = K.e[i]; return paieskosTekstas({g: K.g[e[0]], t: K.m[e[1]], p: K.t[e[2]], s: e[3], hex: e[4] ? '#' + e[4] : ''}); });
   let h = paieska('kq', 'Search: brand, material, type, color', L.q) +
     `<div class="sum"><span>${rasta.length > 300 ? rasta.length + ' found, showing first 300. Type more to narrow down.' : rasta.length + ' filaments · SpoolmanDB'}</span></div>`;
   h += rasta.slice(0, 300).map(i => { const e = K.e[i];
-    return `<div class="k fk" data-kat="${i}"><span class="dot" style="width:28px;height:28px;background:${e[4] ? '#' + e[4] : 'transparent'}"></span><div class="mid"><div class="t1" style="font-size:16px">${logo(K.g[e[0]])}<span>${esc((K.m[e[1]] + ' ' + K.t[e[2]]).trim())}</span></div><div class="t2" style="font-size:13px">${esc(e[3])}${e[4] ? ' · #' + e[4] : ''} · ${e[5]} g</div></div></div>`; }).join('');
+    return `<div class="k fk" data-kat="${i}">${taskas(e[4] ? '#' + e[4] : '', 48)}<div class="mid"><div class="t1" style="font-size:16px">${logo(K.g[e[0]])}<span>${esc((K.m[e[1]] + ' ' + K.t[e[2]]).trim())}</span></div><div class="t2" style="font-size:13px">${esc(e[3])}${e[4] ? ' · #' + e[4] : ''} · ${e[5]} g</div></div></div>`; }).join('');
   BODY.innerHTML = `<div class="scr" id="scr">${h}</div>`;
   laukas('kq', v => L.q = v);
 }
@@ -952,10 +1003,8 @@ function isKatalogo(i) {
 // ---- Naujos ritės filamento pasirinkimas (Pasirinkimas.java) ----
 function pasirinkimoLangas(L) {
   ABAR.textContent = L.kodas ? 'Code ' + L.kodas + ': choose filament' : 'New spool: choose filament';
-  const q = norm(L.q);
   let h = paieska('pq2', 'Search: brand, material, color', L.q) + (L.kodas ? '' : `<p class="lo">Touch a Bambu Lab spool to the phone to add it.</p>`);
-  for (const f of [...S.fil].sort(rusiuoti)) {
-    if (q && !norm(f.g + ' ' + f.t + ' ' + f.p + ' ' + f.s + ' ' + f.kodas).includes(q)) continue;
+  for (const f of rasti([...S.fil].sort(rusiuoti), L.q, f => paieskosTekstas(f))) {
     h += filamentoKortele(f, ritesOf(f.id), `data-naujam="${f.id}"`);
   }
   BODY.innerHTML = `<div class="scr" id="scr">${h}</div><div class="bottom">${L.kodas ? '' : '<button class="btn" style="flex:1" data-scan="1">Scan code</button>'}<button class="btn" style="flex:1" data-forma="1">+ New filament</button></div>`;
@@ -978,7 +1027,7 @@ function kada(t) {
   return d <= 0 ? 'today' : d === 1 ? 'yesterday' : d + ' days ago';
 }
 function ptinka(f, r) {
-  if (S.pq && !norm(f.g + ' ' + f.t + ' ' + f.p + ' ' + f.s + ' ' + vietosVardas(r)).includes(norm(S.pq))) return false;
+  if (S.pq && !rasti(S.rites, S.pq, x => paieskosTekstas(fil(x.f), vietosVardas(x))).includes(r)) return false;
   return PFILTRAI.every(k => S.pfilt[k].size === 0 || S.pfilt[k].has(reiksme(f, k, r)));
 }
 function patikrosLangas() {
@@ -1239,7 +1288,7 @@ function lapas(antraste, poAntraste, hex, turinys, apacia, nuoroda) {
   uzdarytiLapa();
   const d = document.createElement('div');
   d.className = 'dim';
-  d.innerHTML = `<div class="sheet"><div class="grip"></div><div class="sh">${hex !== null && hex !== undefined ? `<span class="dot" style="width:22px;height:22px;background:${hex || 'transparent'}"></span>` : ''}<div class="tt"><b>${esc(antraste)}</b>${poAntraste ? `<span class="${nuoroda ? 'nuor' : ''}">${esc(poAntraste)}${nuoroda ? ' ›' : ''}</span>` : ''}</div><button class="x" aria-label="Close">✕</button></div><div class="sbody">${turinys}</div>${apacia ? `<div class="sfoot">${apacia}</div>` : ''}</div>`;
+  d.innerHTML = `<div class="sheet"><div class="grip"></div><div class="sh">${hex !== null && hex !== undefined ? `${taskas(hex, 48)}` : ''}<div class="tt"><b>${esc(antraste)}</b>${poAntraste ? `<span class="${nuoroda ? 'nuor' : ''}">${esc(poAntraste)}${nuoroda ? ' ›' : ''}</span>` : ''}</div><button class="x" aria-label="Close">✕</button></div><div class="sbody">${turinys}</div>${apacia ? `<div class="sfoot">${apacia}</div>` : ''}</div>`;
   d.addEventListener('click', e => { if (e.target === d || e.target.closest('.x')) { uzdarytiLapa(); if (d.kaiUzdaroma) d.kaiUzdaroma(); } });
   if (nuoroda) d.querySelector('.nuor').onclick = nuoroda;
   PS.appendChild(d);
@@ -1324,8 +1373,8 @@ function ritesLapas(f, rite, o = {}) {
 }
 
 function trintiRite(f, rite) {
-  const d = lapas('Delete this spool?', 'Its QR label and NFC sticker will stop working.', f.hex,
-    `<div class="bl">${esc(vietosVardas(rite))} · ${svoris(rite.lik)} left${rite.refill ? ' · refill' : ''}</div>`,
+  const d = lapas('Delete this spool?', 'Its QR label and NFC sticker will stop working.', null,
+    `<div class="bl fk">${taskas(f.hex, 40)}<div><b>${esc(pilnasVardas(f))}</b><div class="kp">${esc(vietosVardas(rite))} · ${svoris(rite.lik)} left${rite.refill ? ' · refill' : ''}</div></div></div>`,
     `<span class="sp1"></span><button class="btn o" data-a="1">Cancel</button><button class="btn r" data-t="1">Delete</button>`);
   d.querySelector('.sfoot').onclick = e => {
     const t = e.target.closest('button'); if (!t) return;
@@ -1342,7 +1391,7 @@ function istrinti(rite) {
 function trintiFilamenta(f) {
   const r = ritesOf(f.id);
   const d = lapas('Delete this filament?', r.length ? 'Its ' + kiek(r.length, 'spool', 'spools') + ' will be deleted too.' : 'It has no spools.', null,
-    `<div class="bl fk"><span class="dot" style="background:${f.hex || 'transparent'}"></span><div><b>${esc(pilnasVardas(f))}</b><div class="kp">${esc(santrauka(f))}</div></div></div>`,
+    `<div class="bl fk">${taskas(f.hex, 40)}<div><b>${esc(pilnasVardas(f))}</b><div class="kp">${esc(santrauka(f))}</div></div></div>`,
     `<span class="sp1"></span><button class="btn o" data-a="1">Cancel</button><button class="btn r" data-t="1">Delete</button>`);
   d.querySelector('.sfoot').onclick = e => {
     const t = e.target.closest('button'); if (!t) return;
@@ -1522,7 +1571,7 @@ function nuskenuota(kodas) {
     const yra = dublikatas(z);
     if (yra) { S.kodai.push({kodas, filamentas: yra.id}); return parodyti(yra, 'Code ' + kodas + ' is this filament (Open Filament Database). It is already in your spools.'); }
     const d = lapas('Found: not in your spools yet', 'Code ' + kodas + ' · Open Filament Database', null,
-      `<div class="bl fk"><span class="dot" style="background:${z.hex || 'transparent'}"></span><div class="mid"><div class="t1">${logo(z.g)}<span>${esc((z.t + ' ' + z.p).trim())}</span></div><div class="t2">${esc(z.s)}</div></div></div>`,
+      `<div class="bl fk">${taskas(z.hex, 40)}<div class="mid"><div class="t1">${logo(z.g)}<span>${esc((z.t + ' ' + z.p).trim())}</span></div><div class="t2">${esc(z.s)}</div></div></div>`,
       `<span class="sp1"></span><button class="btn o" data-a="1">Cancel</button><button class="btn" data-f="1">Add filament</button>`);
     d.querySelector('.sfoot').onclick = ev => {
       const t = ev.target.closest('button'); if (!t) return;
@@ -1584,7 +1633,7 @@ function bambuRite() {
     .filter(o => o.vardas || o.d <= PANASUS_RGB).sort((a, b) => (a.vardas ? -1 : a.d) - (b.vardas ? -1 : b.d)).slice(0, 5);
   if (!panasus.length) return naujas();
   const d = lapas('Is it one of these?', 'This Bambu Lab spool: ' + pavadinimas(z) + ' · ' + z.s + '. Pick yours and next time it opens right away.', null,
-    panasus.map(o => `<div class="k fk" data-pf="${o.x.id}"><span class="dot" style="background:${o.x.hex || 'transparent'}"></span><div class="mid"><div class="t1">${logo(o.x.g)}<span>${esc(vardas(o.x))}</span></div><div class="t2">${esc(o.x.s)}</div><div class="t3">${esc(santrauka(o.x))} · ${esc([...new Set(ritesOf(o.x.id).map(vietosVardas))].join(', '))}</div></div></div>`).join(''),
+    panasus.map(o => `<div class="k fk" data-pf="${o.x.id}">${taskas(o.x.hex, 40)}<div class="mid"><div class="t1">${logo(o.x.g)}<span>${esc(vardas(o.x))}</span></div><div class="t2">${esc(o.x.s)}</div><div class="t3">${esc(santrauka(o.x))} · ${esc([...new Set(ritesOf(o.x.id).map(vietosVardas))].join(', '))}</div></div></div>`).join(''),
     `<span class="sp1"></span><button class="btn o" data-a="1">Cancel</button><button class="btn" data-n="1">New filament</button>`);
   d.querySelector('.sbody').onclick = e => {
     const k = e.target.closest('[data-pf]'); if (!k) return;
@@ -1672,7 +1721,7 @@ function ilgai(v) {
 }
 BODY.onclick = e => {
   if (ilgasPaspaustas) { ilgasPaspaustas = false; return; }
-  const t = e.target.closest('[data-tab],[data-filt],[data-pfilt],[data-pradetos],[data-likutis],[data-pagalfil],[data-vieta],[data-vietos],[data-fil],[data-ritef],[data-rite],[data-prideti],[data-naujas],[data-naujam],[data-scan],[data-pradeti],[data-baigti],[data-ras],[data-ner],[data-uas],[data-ilentyna],[data-nust],[data-mifare],[data-spalva],[data-redaguoti],[data-trintif],[data-forma],[data-kat],[data-kopija],[data-atkurti],[data-importas],[data-privatumas],[data-grizti],[data-lizdas],[data-sync],[data-autosync]');
+  const t = e.target.closest('[data-tab],[data-filt],[data-pfilt],[data-pradetos],[data-likutis],[data-pagalfil],[data-vieta],[data-vietos],[data-fil],[data-cia],[data-ritef],[data-rite],[data-prideti],[data-naujas],[data-naujam],[data-scan],[data-pradeti],[data-baigti],[data-ras],[data-ner],[data-uas],[data-ilentyna],[data-nust],[data-mifare],[data-spalva],[data-redaguoti],[data-forma],[data-kat],[data-kopija],[data-atkurti],[data-importas],[data-privatumas],[data-grizti],[data-lizdas],[data-sync],[data-autosync]');
   if (!t) return;
   const d = t.dataset, L = virsus();
   if (d.grizti) S.namai = null;
@@ -1689,6 +1738,7 @@ BODY.onclick = e => {
   else if (d.vieta !== undefined) S.vieta = +d.vieta;
   else if (d.vietos) S.vieta = null;
   else if (d.fil) return atidarytiFilamenta(+d.fil);
+  else if (d.cia) return riteCia(fil(+d.cia));
   else if (d.spalva) return atidaryti({tipas: 'spalva', k: d.spalva});
   else if (d.ritef) return atidarytiFilamenta(+d.ritef);
   else if (d.rite) { const r = S.rites.find(x => x.id === +d.rite); return ritesLapas(fil(r.f), r); }
@@ -1704,8 +1754,7 @@ BODY.onclick = e => {
   }
   else if (d.forma) return atidaryti({tipas: 'forma', forma: formaIs(null), kodas: L && L.kodas});
   else if (d.kat) return isKatalogo(+d.kat);
-  else if (d.redaguoti) { L.redaguoti = true; L.forma = formaIs(fil(L.id)); }
-  else if (d.trintif) return trintiFilamenta(fil(+d.trintif));
+  else if (d.redaguoti) return redagavimoLapas(L, fil(L.id), formaIs(fil(L.id)));
   else if (d.scan) return skenerioLapas();
   else if (d.pradeti) Object.assign(S.patikra, {vyksta: true, pradzia: Date.now()});
   else if (d.baigti) return baigtiPatikra();
@@ -1721,7 +1770,7 @@ BODY.onclick = e => {
   const sv = document.getElementById('scr')?.scrollTop || 0;
   piesti();
   // Žymint patikroje ar keičiant nustatymą sąrašas lieka toje pačioje vietoje.
-  if (d.ras || d.ner || d.uas || d.nust || d.mifare || d.autosync || d.redaguoti) document.getElementById('scr').scrollTop = sv;
+  if (d.ras || d.ner || d.uas || d.nust || d.mifare || d.autosync) document.getElementById('scr').scrollTop = sv;
   if (d.tab || d.vietos) automatinisSync();
 };
 document.getElementById('mbtn').onclick = e => {
@@ -1745,9 +1794,7 @@ document.getElementById('back').onclick = () => {
   if (S.namai === 'recents') S.namai = null;
   else if (S.namai) return;
   else {
-    const L = virsus();
-    if (L && L.redaguoti) L.redaguoti = false;
-    else if (S.langai.length) S.langai.pop();
+    if (S.langai.length) S.langai.pop();
     else if (S.vieta !== null) S.vieta = null;
     else if (S.tab !== 'spools') S.tab = 'spools';
     else S.namai = 'home';
@@ -1769,12 +1816,12 @@ const pirmasF = () => grupes(false)[0].f;
 const TURAS = [
   ['#ps', 'This is the app', 'A real filament collection: 50 filaments, 73 spools on six shelves. Everything you change here stays in this page.', skirtukas('spools')],
   ['.tabs', 'Three views', 'Spools - the list. Palette - every color you own at a glance. Locations - what is on each shelf and how much it weighs.', skirtukas('spools')],
-  ['.pills', 'Find a spool', 'Search, or narrow down by brand, material, type or color.', skirtukas('spools')],
-  ['#ps', 'A filament', 'Tap a card: its spools with how much is left and where, the filament details with Edit, and Delete.', () => { skirtukas('spools')(); atidarytiFilamenta(pirmasF().id); }],
+  ['.pills', 'Find a spool', 'Search, or narrow down by brand, material, type or color. Try “black”: it also finds Charcoal. One typo is fine too.', skirtukas('spools')],
+  ['#ps', 'A filament', 'Tap a card: the color on top, then its spools with how much is left and where. Edit changes the filament or deletes it.', () => { skirtukas('spools')(); atidarytiFilamenta(pirmasF().id); }],
   ['#ps', 'A spool', 'Tap a spool: set the grams left, Spool or Refill, where it is - or make a QR label or write an NFC sticker for it.', () => { const f = pirmasF(); skirtukas('spools')(); atidarytiFilamenta(f.id); ritesLapas(f, ritesOf(f.id)[0]); }],
   ['#ps', 'QR label and label printer', 'QR label makes a label for the spool. Print sends it straight to a NIIMBOT B1 label printer over Bluetooth, on 50×30 mm labels - no other app needed. Share sends the image to any other printer app. Scanning the label opens the spool.', () => { const f = pirmasF(); skirtukas('spools')(); atidarytiFilamenta(f.id); qrEtikete(f, ritesOf(f.id)[0]); }],
   ['#ps', 'The palette', 'One ring per color, the number is how many spools. Total remaining shows how much is left; Opened shows only started spools. Tap a color to see its spools.', () => { skirtukas('palette')(); S.nust.likutis = true; piesti(); }],
-  ['#ps', 'Locations', 'A dot for each filament on the shelf. Tap a shelf to see its spools, long-press to rename it.', () => { skirtukas('locations')(); document.getElementById('scr').scrollTop = 9999; }],
+  ['#ps', 'Locations', 'A dot for each filament on the shelf. Tap a shelf to see its spools, long-press to rename it. There, tap a row for the spool, long-press for the filament.', () => { skirtukas('locations')(); document.getElementById('scr').scrollTop = 9999; }],
   ['.slots', 'Bambu Lab AMS', 'A location set as an AMS shows its four slots: color, material and how much is left. The grams left come from the printer, so AMS spools need no weighing. A spool without a Bambu Lab tag shows as Unknown - tap it and pick the spool.', skirtukas('locations')],
   ['#spausdinti', 'Print something', 'A pretend printer uses filament from the AMS. Open Locations or tap ↻ and the grams left follow, with Undo.', skirtukas('locations')],
   ['#ps', 'New filament from the catalog', 'Scan a box, touch a Bambu Lab spool or pick one of 6,600+ colors from the catalog - the fields fill in by themselves.', () => {
