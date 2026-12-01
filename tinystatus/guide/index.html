@@ -115,9 +115,15 @@ img.w { display: block; }
       <div><h4>Settings page</h4><p>The last page is a summary: printers shown, Bambu Lab account, how TinyMaker is found, background checking, alerts and the version. Tap it to open the settings.</p></div>
     </div>
   </div>
-  <p class="fine">The line under the numbers says how the reading arrived and how old it is: <b>local</b> - straight
-  from the printer on your Wi-Fi, <b>cloud</b> - through your Bambu Lab account, and <b>bg 5min</b> - how often the
-  watch checks while a print runs.</p>
+  <p class="fine">The small sign above the printer name shows how the reading arrived: a phone - through your phone,
+  Wi-Fi - over the watch's own Wi-Fi, bars - over the watch's mobile data. The line under the numbers says how old
+  it is, and <b>bg 5min</b> - how often the watch checks while a print runs.</p>
+  <h3>When the status is old</h3>
+  <p>If you open the app, the printer on the screen is not being followed and its last check is more than a minute old,
+  the watch checks all printers again by itself. Until a printer answers, its page says <b>CHECKING</b> with the old
+  numbers dimmed and <b>last seen 2h ago</b>. If it does not answer in about 15 seconds, the page says <b>OFFLINE</b>
+  with the last known numbers dimmed and the time or date it was last seen. On the watch face and the tile, <b>?</b> in
+  place of the time left means that the expected end has passed but the watch has not seen how the print ended.</p>
 </section>
 <section class="page">
   <header class="run"><span class="rl"><img src="ikona.png" alt="">TinyStatus</span><span>3</span></header>
@@ -170,10 +176,12 @@ img.w { display: block; }
     <div>
       <h3>Background checking</h3>
       <p>Settings &rarr; <b>Refresh</b> sets how often the watch reads the printers <b>while a print is running</b>:
-      off, every 30 s, 2, 5 or 10 minutes. It starts when you leave the app during a print and stops by itself
-      about 20 minutes after the print ends, so it does not sit in the background for nothing. While it runs, the
-      watch shows an ongoing notification with the progress; tapping it opens the app.</p>
-      <p><b>Battery:</b> each check wakes Wi-Fi for a few seconds. Every 30 s is meant for the end of a print, not
+      off, every 30 s, 2, 5 or 10 minutes. It starts when a refresh in the app finds a printer printing, and it
+      follows every printer it finds printing. It stops when the print ends, when the expected time has passed or when the
+      printer can no longer be found, and the last status stays on the screen. Refresh again to check. While it
+      runs, the watch shows an ongoing notification with the progress; tapping it opens the app.</p>
+      <p><b>Battery:</b> a TinyMaker is first read through your phone, if it is nearby; only if that fails does the watch
+      turn on its own Wi-Fi. Bambu Lab never turns it on. Every 30 s is meant for the end of a print, not
       for a whole night; 5 or 10 minutes is enough for long prints.</p>
       <h3>Alerts</h3>
       <p>Notifications for a finished print, a pause, an error, and for a TinyMaker also for resin running low.
@@ -186,12 +194,11 @@ img.w { display: block; }
   </div>
   <h3>Watch face and tile</h3>
   <p>Complications show progress, time left or a ring on your watch face; the <b>Printers</b> tile shows up to two
-  printers side by side, the printing ones first. Add them the usual way: long-press the watch face for
+  printers one under the other, the printing ones first. Add them the usual way: long-press the watch face for
   complications, swipe left from it and use + for the tile.</p>
   <h3>Privacy</h3>
   <p>No ads, no analytics, no tracking, and no server of ours. The app only reads printer status; it never controls
-  the printer. Everything stays on the watch, except what has to go to your own printer or to your Bambu Lab
-  account. TinyStatus is free, and TinyMaker support stays free.
+  the printer. Status is stored only on the watch; the policy says what goes to your printer, Bambu Lab, your phone and an Android backup. TinyStatus is free, and TinyMaker support stays free.
   The full policy: <b>tinyowllabs.com/tinystatus/privacy</b></p>
   <div class="kontaktai">
     <div><b>Questions, ideas, a photo of something wrong</b>

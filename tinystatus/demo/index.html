@@ -123,6 +123,8 @@ ol.st li{margin:5px 0}
 .ring{position:absolute;inset:0}
 .col{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-bottom:4px}
 .col div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.42}
+.wper{width:14.6px;height:14.6px;margin-bottom:3px;color:#8a8a92;flex:none}
+.wper svg{display:block;width:100%;height:100%}
 .wn{font-size:14.5px;color:var(--bluel);max-width:180px}
 .wn i{font-style:normal;font-weight:700;color:#000;font-size:10.5px;border-radius:7px;padding:0 4px;margin-left:4px;vertical-align:1px}
 .wmo{font-size:16px;color:var(--bluel);max-width:200px}
@@ -153,13 +155,16 @@ ol.st li{margin:5px 0}
 .wbtn.on{background:var(--blue);color:#10161d;font-weight:700}
 .wsm{color:var(--mut);font-size:13.5px;margin-top:4px}
 .tile{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.tile b{color:#9aa0a6;font-size:17px;letter-spacing:.04em;margin-bottom:16px}
-.tr{display:flex;gap:22px}
-.tr div{display:flex;flex-direction:column;align-items:center;cursor:pointer;width:104px}
-.tr svg{width:88px;height:88px}
-.tr .n{font-size:17px;margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:104px}
-.tr .s{font-size:14px;color:#9aa0a6}
-.tbtn{margin-top:16px;border-radius:20px;background:#2e2e33;padding:6px 22px;font-size:16px;cursor:pointer}
+.tile>b{color:#8a8a92;font-size:24px;font-weight:400;line-height:1.17;margin-bottom:12px}
+.tr{display:flex;flex-direction:column;gap:17px}
+.tr>div{display:flex;align-items:center;gap:17px;cursor:pointer;height:84px}
+.tr .z{position:relative;width:84px;height:84px;flex:none}
+.tr .z b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:24px;color:#eee}
+.tr .t{width:172px;line-height:1.17;white-space:nowrap;overflow:hidden}
+.tr .n{font-size:21px;font-weight:700;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis}
+.tr .s{font-size:28px;font-weight:700;color:#eee}
+.tr .m{font-size:21px;color:#8a8a92;overflow:hidden;text-overflow:ellipsis}
+.tbtn{margin-top:20px;width:140px;height:50px;border-radius:25px;background:#4da3ff;color:#10161d;font-size:24px;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .fc{display:flex;align-items:center;gap:6px;font-size:22px;font-weight:700;cursor:pointer}
 .fc svg{width:22px;height:22px}
@@ -197,6 +202,7 @@ ol.st li{margin:5px 0}
 <div class="scen" id="scen">
   <button data-scen="finish"><b>A print finishes</b><span>TinyMaker has 3 minutes left. The watch buzzes with Print finished, the page says DONE, the tile and the watch face move on to the next printer.</span></button>
   <button data-scen="resin"><b>Resin runs low</b><span>The VAT is almost empty. Below 10 ml the watch warns; at 3 ml the printer pauses and the watch says Resin out.</span></button>
+  <button data-scen="offline"><b>A printer does not answer</b><span>You open the app two hours later. The watch checks by itself: CHECKING, then OFFLINE with the time the printer was last seen.</span></button>
   <button data-scen="filament"><b>Filament runs out</b><span>The Bambu Lab spool is nearly empty. When it runs out the printer pauses and the watch tells you to load filament.</span></button>
   <button id="reset"><b>Start over</b><span>Back to the start: both printers printing, nothing wrong.</span></button>
 </div>
@@ -227,13 +233,18 @@ ol.st li{margin:5px 0}
 <script>
 (function(){
 "use strict";
-var VER="0.1.347";
+var VER="0.1.404";
 /* Zenklai - tikri programeles vektoriai: ic_tm_print (piramide is TinyMaker logotipo), ic_bl_print (kubas). */
 var ICON={
  TM:'<svg viewBox="0 0 64 64"><g transform="translate(0 7.85)" fill="currentColor"><path d="M11,40 h42 a3,3 0 0 1 3,3 v3 a3,3 0 0 1 -3,3 h-42 a3,3 0 0 1 -3,-3 v-3 a3,3 0 0 1 3,-3 z M17,27 h30 a3,3 0 0 1 3,3 v3 a3,3 0 0 1 -3,3 h-30 a3,3 0 0 1 -3,-3 v-3 a3,3 0 0 1 3,-3 z M23,14 h18 a3,3 0 0 1 3,3 v3 a3,3 0 0 1 -3,3 h-18 a3,3 0 0 1 -3,-3 v-3 a3,3 0 0 1 3,-3 z"/><path d="M22,6 A14,14 0 0 1 42,6" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></g></svg>',
  BL:'<svg viewBox="0 -960 960 960"><path fill="currentColor" d="M440-183v-274L200-596v274l240 139Zm80 0 240-139v-274L520-457v274Zm-40-343 237-137-237-137-237 137 237 137ZM160-252q-19-11-29.5-29T120-321v-318q0-22 10.5-40t29.5-29l280-161q19-11 40-11t40 11l280 161q19 11 29.5 29t10.5 40v318q0 22-10.5 40T800-252L520-91q-19 11-40 11t-40-11L160-252Z"/></svg>'
 };
 var REF='<svg viewBox="0 0 24 24"><path fill="currentColor" d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>';
+/* Kelio zenklas virs vardo (ic_per_tel, ic_per_wifi): TinyMaker skaitomas per telefona, Bambu - vietiniu Wi-Fi. */
+var PER={
+ tel:'<svg viewBox="0 -960 960 960"><path fill="currentColor" d="M280-40q-33 0-56.5-23.5T200-120v-720q0-33 23.5-56.5T280-920h400q33 0 56.5 23.5T760-840v720q0 33-23.5 56.5T680-40H280Zm0-120v40h400v-40H280Zm0-80h400v-480H280v480Zm0-560h400v-40H280v40Zm0 0v-40 40Zm0 640v40-40Z"/></svg>',
+ wifi:'<svg viewBox="0 -960 960 960"><path fill="currentColor" d="M480-120q-42 0-71-29t-29-71q0-42 29-71t71-29q42 0 71 29t29 71q0 42-29 71t-71 29ZM254-346l-84-86q59-59 138.5-93.5T480-560q92 0 171.5 35T790-430l-84 84q-44-44-102-69t-124-25q-66 0-124 25t-102 69ZM84-516 0-600q92-94 215-147t265-53q142 0 265 53t215 147l-84 84q-77-77-178.5-120.5T480-680q-116 0-217.5 43.5T84-516Z"/></svg>'
+};
 var TIPAS={TM:"#e8720c",BL:"#2fbf4f"};
 var S, ui, timer;
 
@@ -243,6 +254,7 @@ function fresh(){
         {t:"BL",name:"Printukas",show:true,model:"VatBoxX_plate_2",total:994,dur:110,done:20,busy:true,paused:false,why:"",fil:"PLA",filF:37,filPct:37,filCol:"#f2f2f2",end:null}],
      bambu:true, tmIp:false, bg:3, al:{end:true,warn:true,stop:true,pause:false,err:true},
      age:2, refAt:0, scen:null, vatRate:0.23, filRate:0.125};
+  S.P.forEach(function(p){p.sekam=true;p.off="";});
   ui={view:"app",page:0,win:false,layer:"app",ph:{bl:"signed",tmSeg:"name",tmMsg:"",blMsg:""},ntf:null};
 }
 
@@ -255,7 +267,7 @@ function tick(){
 function advance(m){
   S.min+=m;
   S.P.forEach(function(p,i){
-    if(!p.busy||p.paused) return;
+    if(!p.busy||p.paused||p.off) return;
     var was=p.vat, over=Math.max(0,p.done+m-p.dur);   // "Skip" gali persokti pabaiga
     p.done=Math.min(p.dur,p.done+m);
     /* Ispejimai - TsPranesimas: derva < 10 ml "Resin running low", 3 ml - spausdintuvas sustoja ("Resin out");
@@ -271,15 +283,32 @@ function advance(m){
       if(S.al.end) alert(i,"Print finished",p.model+" - "+(p.t==="TM"?dur(p.dur)+", ~"+(p.dur*0.23).toFixed(1)+" ml used":p.total+" layers"));}
   });
 }
+/* Fono sargas (TsSargas): rankinis atnaujinimas tikrina visus ir seka kiekviena rasta spausdinanti; pabaiga sekima baigia.
+   Naujas pranesimas - tik sekamam, kai jo puslapis nerodomas ir fono tikrinimas ijungtas (ekranas skaito tyliai). */
+function ekrane(i){return ui.view==="app"&&pages()[ui.page]===i;}
+/* Nerandamo tikrinimas: CHECKING (arba FINDING, kai busenos jau nebera), po jo OFFLINE. Tikrame 15 s, demo 4 s. */
+var offT=0;
+function tikrink(){
+  if(offT) return;
+  S.P.forEach(function(p){if(!p.off){if(p.busy)p.sekam=true;return;}
+    p.off=p.off==="off"?"find":"check";S.refAt=Date.now()+3400;
+    offT=setTimeout(function(){offT=0;p.off="off";S.refAt=0;draw();},4000);});}
+function nutrauk(){clearTimeout(offT);offT=0;}
+/* Atidarius tikrina tik sena nesekamo spausdintuvo busena; puslapio vertimas netikrina. */
+function atidaryk(){var p=S.P[pages()[ui.page]];if(p&&p.off==="check") tikrink();}
+/* Ar busena dar turima (sena ar dabartine); neradus jos nebera. */
+function turi(p){return p.off!=="off"&&p.off!=="find";}
+function liko(m){m=Math.round(m);return m>=60?Math.floor(m/60)+"h"+("0"+m%60).slice(-2):m+"m";}
 function cur(p){return Math.round(p.total*p.done/p.dur);}
 function left(p){return Math.max(0,p.dur-p.done);}
 function dur(m){m=Math.round(m);return m>=60?Math.floor(m/60)+"h "+(m%60)+"m":m+"m";}
 function since(m){return dur(Math.max(0,S.min-m));}
 function vis(){var v=[];S.P.forEach(function(p,i){if(p.show&&(p.t!=="BL"||S.bambu)) v.push(i);});return v;}
 /* Kuri rodyti komplikacijoje ir plyteleje - TsSaltinis.rodomas(): spausdinantis, baigsiantis anksciausiai. */
-function soonest(){var v=vis(),b=-1;v.forEach(function(i){var p=S.P[i];if(p.busy&&(b<0||left(p)<left(S.P[b])))b=i;});return b>=0?b:(v.length?v[0]:-1);}
+function soonest(){var v=vis(),b=-1;v.forEach(function(i){var p=S.P[i];if(p.busy&&turi(p)&&(b<0||left(p)<left(S.P[b])))b=i;});return b>=0?b:(v.length?v[0]:-1);}
 
 function alert(i,title,text){
+  if(!S.P[i].sekam||!S.bg||ekrane(i)) return;
   ui.ntf={title:S.P[i].name+": "+title,text:text};
   buzz();
 }
@@ -310,14 +339,18 @@ function printerPage(i){
   } else { big="IDLE"; bigC="var(--latte)"; model="-"; }
   if(p.t==="TM"){ res=p.vat.toFixed(1)+" ml left"; if(p.vat<10) resC="var(--warn)"; }
   else res='<span style="color:'+p.filCol+'">●</span> '+p.fil+" "+p.filPct+" %"+(p.busy?" · 220°":"");
-  var age=S.age+"s ago"+(p.busy?" · bg "+["","30s","2min","5min","10min"][S.bg]:"");
-  if(S.bg===0) age=S.age+"s ago";
-  if(p.t==="BL") age="local · "+age;
-  h='<div class="ring">'+ring(300,10,6,prog,p.paused?"#ffb15f":col,true)+'</div><div class="col">'+
+  var age=S.age+"s ago"+(p.sekam&&p.busy&&S.bg?" · bg "+["","30s","2min","5min","10min"][S.bg]:""), ageC="", sena=p.off, rc=TIPAS[p.t], per=p.t==="TM"&&turi(p)?"tel":"wifi";
+  if(sena){ rc="var(--faint)"; resC="var(--faint)"; ageC=";color:var(--warn)";
+    if(sena==="check"){ bigC="var(--faint)"; st="CHECKING"; stC="var(--latte)"; age="last seen 2h ago"; }
+    else { big=sena==="find"?"FINDING":"OFFLINE"; bigC=sena==="find"?"var(--latte)":"#ff6b5a"; stC="var(--faint)";
+      st=sena==="find"?"":"WAS PRINTING"; age="last seen "+p.seen;
+      if(sena==="find"){ age=""; model="-"; lay="-"; res="-"; prog=-1; resC="var(--latte)"; } } }
+  h='<div class="ring">'+ring(300,10,6,prog,p.paused&&!sena?"#ffb15f":rc,true)+'</div><div class="col">'+
+    '<div class="wper">'+PER[per]+'</div>'+
     '<div class="wn">'+p.name+'<i style="background:'+col+'">'+p.t.replace("TM","TM").replace("BL","BL")+'</i></div>'+
     '<div class="wmo">'+model+'</div><div class="wbig" style="color:'+bigC+'">'+big+'</div>'+
-    '<div class="wst" style="color:'+stC+'">'+st+'</div><div class="wl">'+lay+'</div>'+
-    '<div class="wl" style="color:'+resC+'">'+res+'</div><div class="wh">'+age+'</div>'+
+    '<div class="wst" style="color:'+stC+'">'+(st||"&nbsp;")+'</div><div class="wl"'+(sena&&sena!=="find"?' style="color:var(--faint)"':'')+'>'+lay+'</div>'+
+    '<div class="wl" style="color:'+resC+'">'+res+'</div><div class="wh" style="'+ageC+'">'+(age||'&nbsp;')+'</div>'+
     '<div class="wref'+(Date.now()-S.refAt<650?' on':'')+'" id="wref" style="color:'+(Date.now()-S.refAt<650?'#e8720c':'#55555c')+'">'+REF+'</div></div>';
   return h;
 }
@@ -347,14 +380,15 @@ function keep(fn){var k=pages()[ui.page];fn();var i=pages().indexOf(k);ui.page=i
 
 /* ---- Plytele: TsTile - iki 2 spausdintuvu, spausdinantys pirma ---- */
 function tile(){
-  var v=vis().slice().sort(function(a,b){var A=S.P[a],B=S.P[b];if(A.busy!==B.busy)return A.busy?-1:1;return left(A)-left(B);}).slice(0,2);
-  if(!v.length) return '<div class="tile"><b>PRINTERS</b><div class="s" style="color:#9aa0a6;font-size:17px">No printers yet</div></div>';
-  var h='<div class="tile"><b>PRINTERS</b><div class="tr">';
-  v.forEach(function(i){var p=S.P[i], pr=p.busy?p.done/p.dur:(p.end?1:0), pct=Math.round(pr*100);
-    var s=p.busy?dur(left(p))+" left":(p.end?"Done":"Idle");
-    h+='<div data-open="'+i+'"><span style="position:relative;width:88px;height:88px">'+ring(88,8,2,pr,p.paused?"#ffb15f":TIPAS[p.t],false)+
-      '<span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700">'+pct+'%</span></span>'+
-      '<span class="n">'+p.name+'</span><span class="s">'+s+'</span></div>';});
+  var sp=function(p){return p.busy&&turi(p);};
+  var v=vis().slice().sort(function(a,b){var A=S.P[a],B=S.P[b];if(sp(A)!==sp(B))return sp(A)?-1:1;return sp(A)?left(A)-left(B):0;}).slice(0,2);
+  if(!v.length) return '<div class="tile"><b>TinyStatus</b><div style="color:#eee;font-size:27px">No printers yet</div></div>';
+  var h='<div class="tile"><b>TinyStatus</b><div class="tr">';
+  v.forEach(function(i){var p=S.P[i], eina=p.busy&&!p.off, baige=!p.busy&&p.end, pr=eina?p.done/p.dur:(baige?1:0);
+    var s=p.off?(turi(p)?"?":"Offline"):p.busy?liko(left(p))+" left":(baige?"Done":"Idle");
+    var m=!turi(p)?"":p.t==="TM"?p.vat.toFixed(1)+" ml left":p.fil+" "+p.filPct+" %";
+    h+='<div data-open="'+i+'"><span class="z">'+ring(84,8.7,0,pr,TIPAS[p.t],false)+'<b>'+(eina||baige?Math.round(pr*100)+"%":"-")+'</b></span>'+
+      '<span class="t"><div class="n" style="color:'+TIPAS[p.t]+'">'+p.name+'</div><div class="s">'+s+'</div><div class="m">'+m+'</div></span></div>';});
   return h+'</div><div class="tbtn" id="topen">Open</div></div>';
 }
 
@@ -362,7 +396,7 @@ function tile(){
 function face(){
   var d=new Date(), i=soonest(), p=i>=0?S.P[i]:null;
   var top="-", pr=0, pct="-", col="#e8ecf5";
-  if(p){ col=TIPAS[p.t]; if(p.busy){top=dur(left(p));pr=p.done/p.dur;pct=Math.round(pr*100)+"%";} else if(p.end){top="DONE";pr=1;pct="100%";} else {top="IDLE";} }
+  if(p){ col=TIPAS[p.t]; if(p.off){top=turi(p)?"?":"OFF";pct=top;} else if(p.busy){top=dur(left(p));pr=p.done/p.dur;pct=Math.round(pr*100)+"%";} else if(p.end){top="DONE";pr=1;pct="100%";} else {top="IDLE";} }
   var days=["SUN","MON","TUE","WED","THU","FRI","SAT"], mon=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
   return '<div class="face"><div class="fc" id="fopen" style="color:'+col+'">'+(p?ICON[p.t]:"")+top+'</div>'+
     '<div class="fd">'+days[d.getDay()]+', '+mon[d.getMonth()]+' '+d.getDate()+'</div>'+
@@ -443,7 +477,7 @@ function draw(){
    spausdintuvo puslapis keiciasi kas sekunde, ir paspaudimas neturi dingti. */
 function wtap(t){
   if(t.closest("#ntf")){ui.ntf=null;draw();return;}
-  if(t.closest("#wref")){S.refAt=Date.now();S.age=0;draw();setTimeout(draw,700);return;}
+  if(t.closest("#wref")){S.refAt=Date.now();S.age=0;tikrink();draw();setTimeout(draw,700);return;}
   if(t.closest("#wsettings")){ui.win=true;draw();document.getElementById("win").scrollTop=0;return;}
   if(t.closest("#wclose")){ui.win=false;draw();return;}
   var x=t.closest("[data-show],[data-bg],[data-al],[data-open],#topen,#fopen,#fopen2");
@@ -454,7 +488,7 @@ function wtap(t){
   if(x.dataset.open){openApp(+x.dataset.open);return;}
   openApp(soonest());
 }
-function openApp(i){ui.view="app";ui.win=false;var pg=pages(),k=pg.indexOf(i);ui.page=k<0?0:k;draw();}
+function openApp(i){ui.view="app";ui.win=false;var pg=pages(),k=pg.indexOf(i);ui.page=k<0?0:k;atidaryk();draw();}
 var ws=document.getElementById("ws"), sx=null, sy=null;
 ws.addEventListener("pointerdown",function(e){sx=e.clientX;sy=e.clientY;});
 ws.addEventListener("pointerup",function(e){if(sx===null)return;var d=e.clientX-sx,dy=e.clientY-sy;sx=null;
@@ -486,11 +520,13 @@ document.getElementById("scr").addEventListener("click",function(e){
 /* ---- Irankiai ---- */
 /* ---- Situacijos (kaip Wrist Control demo): kiekviena pradeda nuo svarios busenos ---- */
 function startScen(k){
-  fresh(); S.scen=k;
+  nutrauk(); fresh(); S.scen=k;
   if(k==="finish") S.P[0].done=S.P[0].dur-3;
   if(k==="resin"){S.P[0].done=8;S.P[0].vat=11;S.vatRate=0.3;}
   if(k==="filament"){S.P[1].filF=S.P[1].filPct=5;S.filRate=0.5;S.P[0].vat=20;}   // dervos ispejimas neuzdengs gijos
+  if(k==="offline"){var p=S.P[0],t=new Date(Date.now()-72e5);p.done=p.dur-5;p.off="check";p.sekam=false;p.seen=t.toTimeString().slice(0,5);}
   openApp(k==="filament"?1:0);
+  if(k!=="offline"){ui.view="face";draw();}   // pranesimas ateina, kai puslapis nerodomas
 }
 function story(){
   var tm=S.P[0], bl=S.P[1], t, w=true;
@@ -503,19 +539,23 @@ function story(){
   } else if(S.scen==="filament"){
     if(!bl.paused) t='<b>Printukas: '+bl.fil+' '+bl.filPct+' % left on the spool.</b> When it runs out the printer pauses and the watch tells you to load filament.<small>The same alert switch as Resin out: watch SETTINGS, ALERTS.</small>';
     else {w=false;t='<b>The printer paused: Filament runout.</b> Load a new spool and resume on the printer or in Bambu Handy.<small>TinyStatus only watches - it never controls the printer.</small>';}
+  } else if(S.scen==="offline"){ w=false;
+    if(tm.off==="check") t='<b>CHECKING.</b> The last answer is 2 hours old, so the watch asks again by itself. The old numbers stay, but dimmed.<small>Until it answers, the tile and the watch face show ? - the expected end has passed and nobody saw it.</small>';
+    else if(tm.off==="find") t='<b>FINDING.</b> The watch asks the printer once more.';
+    else t='<b>OFFLINE.</b> The printer did not answer. The last known print stays dimmed, with the time it was last seen.<small>Tap the arrow on the watch to try again. The real watch tries for 15 seconds.</small>';
   } else {w=false;t='<small>Pick a situation above. Or just watch: both printers keep printing - swipe the watch, open the Tile and the Watch face.</small>';}
-  return '<div>'+t+'</div>'+(w?'<div class="wait">Wait a few seconds: the demo runs 60 times faster. Watch the ring and the alert on the watch.</div>':'');
+  return '<div>'+t+'</div>'+(w?'<div class="wait">Wait a few seconds: the demo runs 60 times faster. The alert comes while you are not looking at that printer: with its page open the watch stays quiet.</div>':'');
 }
 document.getElementById("scen").addEventListener("click",function(e){var b=e.target.closest("[data-scen]");if(b)startScen(b.dataset.scen);});
-document.getElementById("reset").addEventListener("click",function(){fresh();draw();});
+document.getElementById("reset").addEventListener("click",function(){nutrauk();fresh();draw();});
 
 /* ---- Ivadinis turas (kaip Wrist Control ir TinySpools demo): [vieta, antraste, tekstas, ka parodyti, paskutinis] ---- */
 function rodyk(v,pg,win){return function(){ui.view=v;ui.page=pg||0;ui.win=!!win;ui.ntf=null;ui.layer="app";draw();};}
 var TURAS=[
- ["#scen","Start here","Pick what happens at the printers: a print finishes, resin runs low or filament runs out. Then wait a few seconds - the watch reacts on its own.",null],
- [".watch","A printer on your wrist","One page per printer: time left, layers, resin or filament, and a ring that fills as the print goes. TM or BL says which printer it is.",rodyk("app",0)],
+ ["#scen","Start here","Pick what happens at the printers: a print finishes, resin runs low, filament runs out or a printer does not answer. Then wait a few seconds - the watch, showing its face, reacts on its own.",null],
+ [".watch","A printer on your wrist","One page per printer: time left, layers, resin or filament, and a ring that fills as the print goes. TM or BL says which printer it is; the small sign above the name - how the reading came: phone or Wi-Fi.",rodyk("app",0)],
  [".watch","Swipe for the next one","Swipe sideways (or ‹ Page ›) for the next printer. SETTINGS is the last page.",rodyk("app",1)],
- [".watch","Settings on the watch","Which printers to show, how often to check while a print is running, and which alerts you get. It checks only while printing, to save the battery.",rodyk("app",2,true)],
+ [".watch","Settings on the watch","Which printers to show, how often to check while a print is running, and which alerts you get. It starts when a refresh finds a printer printing, follows every printer it finds printing and stops when the print ends.",rodyk("app",2,true)],
  [".watch","The tile","Up to two printers at a glance: the one that finishes first comes first. Tap a ring to open it.",rodyk("tile")],
  [".watch","On the watch face","Two complications: time left and progress of the printer that finishes next. The pyramid is TinyMaker, the cube is Bambu Lab.",rodyk("face")],
  ["#ps","The phone app","Sign in to Bambu Lab and set up a TinyMaker printer here - typing on a watch is slow. Everything else happens on the watch.",rodyk("app",0)],
