@@ -13,10 +13,21 @@ a { color: var(--accent); }
 a.brand { color: inherit; text-decoration: none; }
 .brand img[src^="/tiny"] { border-radius: 12px; }
 h2 { font-size: 20px; margin: 32px 0 8px; }
-.table { overflow-x: auto; }
-table { border-collapse: collapse; width: 100%; font-size: 14px; }
-th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
-th { color: var(--muted); font-size: 13px; }
+/* Privacy blokeliai - kaip pagrindinio puslapio kortelės (V 2026-12-02). */
+.blk { background: var(--soft); border-radius: 14px; padding: 16px 18px; margin: 0 0 12px; }
+.blk h2 { font-size: 18px; margin: 0 0 6px; }
+.blk p, .blk li { color: var(--muted); font-size: 15px; }
+.blk p { margin: 0 0 8px; }
+.blk p b, .blk li b { color: var(--fg); }
+.blk ul { margin: 0; padding-left: 20px; }
+.blk > :last-child { margin-bottom: 0; }
+/* Duomenų eilutė: pavadinimas, po juo kam, kur laikoma, kur siunčiama. */
+.dt { border-top: 1px solid var(--line); padding: 10px 0; overflow-wrap: anywhere; }
+.blk h2 + .duom .dt:first-child { border-top: 0; padding-top: 2px; }
+.dt b { display: block; font-size: 15px; }
+.dt div { font-size: 14px; color: var(--muted); }
+.dt div b { display: inline; font-size: inherit; color: var(--fg); }
+.dt div span { color: var(--fg); }
 .brand b { display: block; font-size: 22px; line-height: 1.2; }
 .motto { display: block; font-size: 14px; color: var(--muted); font-style: italic; }
 .theme { display: flex; border: 1px solid var(--line); border-radius: 99px; padding: 3px; gap: 2px; flex: none; }

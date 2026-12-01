@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy - TinyStatus</title>
 <link rel="icon" type="image/png" href="/favicon.png">
-<link rel="stylesheet" href="/style.css?v=20261202a">
+<link rel="stylesheet" href="/style.css?v=20261202b">
 <script>try{var q=new URLSearchParams(location.search).get("theme");if(q==="light"||q==="dark")localStorage.setItem("tema",q);var m=localStorage.getItem("tema");if(m==="light"||m==="dark")document.documentElement.dataset.theme=m;}catch(e){}</script>
 </head>
 <body>
@@ -23,6 +23,7 @@
 <h1>Privacy Policy</h1>
 <p class="muted">Last updated: 1 December 2026</p>
 
+<section class="blk">
 <p>TinyStatus ("the app") is a Wear OS app, with a small phone companion, that shows the status of
 your 3D printers on your watch: TinyMaker resin printers and Bambu Lab printers. It is developed by
 TinyOwl, the developer name of Viktoras Šidlauskas, an individual developer. The app is <b>not made,
@@ -32,24 +33,43 @@ their respective owners and are used only to say which printers the app works wi
 <p><b>In short:</b> the app has no server of its own, no analytics, no advertising and no tracking.
 It only reads the status of your printers. Everything is stored only on your watch, except what has to go to
 your own printer or to your Bambu Lab account to read that status, and what Android itself may put in your device backup (see below).</p>
+</section>
 
+<section class="blk">
 <h2>What the app handles</h2>
-<div class="table">
-<table>
-<tr><th>Data</th><th>Why</th><th>Where it is kept</th><th>Where it is sent</th></tr>
-<tr><td>TinyMaker printer name or local IP address</td><td>To read the printer on your home network</td><td>On the watch</td><td>To your printer on your own network, and to your own phone, which can read the printer for the watch. TinyMaker printers are read over plain HTTP on your own network</td></tr>
-<tr><td>Bambu Lab account e-mail</td><td>To show which account is signed in</td><td>On the watch, not encrypted. It stays there after you sign out</td><td>To Bambu Lab (api.bambulab.com) over HTTPS, when you sign in, and between your own watch and phone</td></tr>
-<tr><td>Bambu Lab password and e-mail code</td><td>To sign in once</td><td><b>Not stored</b>. Used only during sign-in</td><td>To Bambu Lab over HTTPS. If you type them on the phone, they first go from the phone to the watch over the Wear OS connection</td></tr>
-<tr><td>Bambu Lab sign-in token and account ID, your printers' names, models, serial numbers and access codes</td><td>To read your printers without asking you to sign in again</td><td>On the watch only. The token and access codes are encrypted with a key held in the Android Keystore; the rest is not</td><td>Only to Bambu Lab's servers (HTTPS and MQTT over TLS) or to your printer on your own network. The Bambu Lab printer names also go to your own phone, to show them there</td></tr>
-<tr><td>Printer status (state, progress, time left, layers, resin or filament information, errors)</td><td>To show it in the app, the tile, on the watch face and in notifications</td><td>Cached on the watch</td><td>When the phone reads a TinyMaker printer, its answer goes from the phone to the watch. Not sent anywhere else</td></tr>
-<tr><td>App settings (printers shown, background interval, alerts)</td><td>To remember your choices</td><td>On the watch only</td><td>Not sent anywhere</td></tr>
-</table>
+<div class="duom">
+<div class="dt"><b>TinyMaker printer name or local IP address</b>
+<div><span>Why:</span> To read the printer on your home network</div>
+<div><span>Kept:</span> On the watch</div>
+<div><span>Sent:</span> To your printer on your own network, and to your own phone, which can read the printer for the watch. TinyMaker printers are read over plain HTTP on your own network</div></div>
+<div class="dt"><b>Bambu Lab account e-mail</b>
+<div><span>Why:</span> To show which account is signed in</div>
+<div><span>Kept:</span> On the watch, not encrypted. It stays there after you sign out</div>
+<div><span>Sent:</span> To Bambu Lab (api.bambulab.com) over HTTPS, when you sign in, and between your own watch and phone</div></div>
+<div class="dt"><b>Bambu Lab password and e-mail code</b>
+<div><span>Why:</span> To sign in once</div>
+<div><span>Kept:</span> <b>Not stored</b>. Used only during sign-in</div>
+<div><span>Sent:</span> To Bambu Lab over HTTPS. If you type them on the phone, they first go from the phone to the watch over the Wear OS connection</div></div>
+<div class="dt"><b>Bambu Lab sign-in token and account ID, your printers' names, models, serial numbers and access codes</b>
+<div><span>Why:</span> To read your printers without asking you to sign in again</div>
+<div><span>Kept:</span> On the watch only. The token and access codes are encrypted with a key held in the Android Keystore; the rest is not</div>
+<div><span>Sent:</span> Only to Bambu Lab's servers (HTTPS and MQTT over TLS) or to your printer on your own network. The Bambu Lab printer names also go to your own phone, to show them there</div></div>
+<div class="dt"><b>Printer status (state, progress, time left, layers, resin or filament information, errors)</b>
+<div><span>Why:</span> To show it in the app, the tile, on the watch face and in notifications</div>
+<div><span>Kept:</span> Cached on the watch</div>
+<div><span>Sent:</span> When the phone reads a TinyMaker printer, its answer goes from the phone to the watch. Not sent anywhere else</div></div>
+<div class="dt"><b>App settings (printers shown, background interval, alerts)</b>
+<div><span>Why:</span> To remember your choices</div>
+<div><span>Kept:</span> On the watch only</div>
+<div><span>Sent:</span> Not sent anywhere</div></div>
 </div>
 
 <p>The phone app helps install, open and update TinyStatus, lets you enter your Bambu Lab account and TinyMaker address and passes them to the watch, shows the account and printers the watch has, and reads a TinyMaker printer for the watch when it asks. It talks to the watch over the encrypted Wear OS connection between your own devices. Updates of the phone app are checked through Google Play.</p>
 <p>Find on Wi-Fi looks for TinyMaker printers: the watch tries to connect to port 80 of every address in your own local network (the same /24 range) and asks the ones that answer for their TinyMaker status. Nothing found there is sent to us or to anyone else.</p>
 <p>Android may include the app's private storage in your device's own backup to your Google account, if you have that backup on. This can include the stored e-mail, account ID, settings, printer status, and the printer names, models, serial numbers and addresses. The key that decrypts the token and access codes stays in the Android Keystore.</p>
+</section>
 
+<section class="blk">
 <h2>What the app does not do</h2>
 <ul>
 <li>It does not control your printers. It only reads their status.</li>
@@ -58,7 +78,9 @@ your own printer or to your Bambu Lab account to read that status, and what Andr
 <li>It does not access your location, contacts, health data, microphone or camera.</li>
 <li>It does not sell data. There is no data to sell.</li>
 </ul>
+</section>
 
+<section class="blk">
 <h2>Permissions</h2>
 <ul>
 <li><b>Internet, network state, change network state:</b> to reach your printers on the home network or Bambu Lab's servers, and to ask for Wi-Fi only when needed. The phone app uses internet and network state to read a TinyMaker printer for the watch.</li>
@@ -66,22 +88,31 @@ your own printer or to your Bambu Lab account to read that status, and what Andr
 <li><b>Foreground service, wake lock, alarms:</b> to keep checking a running print in the background, briefly waking the watch at the interval you choose. It stops by itself after the print ends.</li>
 <li><b>Run at startup:</b> so a background check that was running continues after the watch restarts.</li>
 </ul>
+</section>
 
+<section class="blk">
 <h2>Your control over the data</h2>
 <ul>
 <li>Signing out of Bambu Lab in the app deletes the token, the account ID, the stored printer access codes, names, models, serial numbers, addresses and status. The account e-mail stays on the watch.</li>
 <li>Uninstalling the app, or clearing its storage in the watch settings, removes everything it stored on the watch.</li>
 <li>Your Bambu Lab account is managed by Bambu Lab under their own privacy policy.</li>
 </ul>
+</section>
 
+<section class="blk">
 <h2>Children</h2>
 <p>The app is not directed at children and does not knowingly handle data from children.</p>
+</section>
 
+<section class="blk">
 <h2>Changes</h2>
 <p>If this policy changes, the new version will be published at this address with a new date.</p>
+</section>
 
+<section class="blk">
 <h2>Contact</h2>
 <p>Questions about this policy: <a href="mailto:hello@tinyowllabs.com" target="_blank" rel="noopener">hello@tinyowllabs.com</a></p>
+</section>
 </main>
 <script src="/tema.js?v=3"></script>
 </body>

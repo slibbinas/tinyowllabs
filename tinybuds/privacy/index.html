@@ -6,7 +6,7 @@
 <title>Privacy Policy - TinyBuds</title>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/style.css?v=20261202a">
+<link rel="stylesheet" href="/style.css?v=20261202b">
 <script>try{var q=new URLSearchParams(location.search).get("theme");if(q==="light"||q==="dark")localStorage.setItem("tema",q);var m=localStorage.getItem("tema");if(m==="light"||m==="dark")document.documentElement.dataset.theme=m;}catch(e){}</script>
 </head>
 <body>
@@ -23,6 +23,7 @@
 <h1>Privacy Policy</h1>
 <p class="muted">Last updated: 1 December 2026</p>
 
+<section class="blk">
 <p>TinyBuds ("the app") is an Android app that shows the battery of your Bluetooth earbuds in a home
 screen widget, a notification and a low battery alert: the overall level and, for earbuds that report it, the left bud, the right bud and the case.
 It is developed by TinyOwl, the developer name of Viktoras Šidlauskas, an individual developer.</p>
@@ -30,25 +31,47 @@ It is developed by TinyOwl, the developer name of Viktoras Šidlauskas, an indiv
 <p><b>In short:</b> the app has no server of its own, no analytics of ours, no advertising and no tracking.
 Nothing is ever sent to the developer. Everything the app reads and stores stays on your phone, except what Android itself may put in your device backup and the technical diagnostics that Google Play Billing can send to Google (see below).
 The only online service it uses is Google Play, for the optional Pro purchase.</p>
+</section>
 
+<section class="blk">
 <h2>What the app handles</h2>
-<div class="table">
-<table>
-<tr><th>Data</th><th>Why</th><th>Where it is kept</th><th>Where it is sent</th></tr>
-<tr><td>Names and Bluetooth addresses of your paired earbuds</td><td>To list your earbuds and to know which ones a widget or the notification shows</td><td>On the phone only</td><td>Not sent anywhere</td></tr>
-<tr><td>Battery levels, connection state and the time they were last seen</td><td>To draw the widget and show "2 h ago" for earbuds that are not connected</td><td>On the phone only</td><td>Not sent anywhere</td></tr>
-<tr><td>Left, right and case levels (supported earbuds only)</td><td>To show each bud and the case separately</td><td>Read directly from the earbuds over Bluetooth, kept on the phone</td><td>Not sent anywhere. The app only asks the earbuds for their battery levels and sends them nothing else</td></tr>
-<tr><td>History of connections and battery levels</td><td>To show the battery graph, listening time, time left and when the earbuds were last connected or charged</td><td>On the phone, for about 8 days; older records are deleted in the background</td><td>Not sent anywhere</td></tr>
-<tr><td>Notification and low battery alert settings</td><td>To remember your choices</td><td>On the phone only</td><td>Not sent anywhere</td></tr>
-<tr><td>Widget settings (earbuds, what to show, style, color, label)</td><td>To remember your choices</td><td>On the phone only</td><td>Not sent anywhere</td></tr>
-<tr><td>Pro purchase (optional)</td><td>To unlock Pro features</td><td>On the phone, the app keeps whether Pro is unlocked and when it last checked that with Google Play in the background (about once a day). Google Play is also asked when you open the app</td><td>The purchase is made and verified by Google Play under Google's own privacy policy. The developer receives no payment details from the app</td></tr>
-</table>
+<div class="duom">
+<div class="dt"><b>Names and Bluetooth addresses of your paired earbuds</b>
+<div><span>Why:</span> To list your earbuds and to know which ones a widget or the notification shows</div>
+<div><span>Kept:</span> On the phone only</div>
+<div><span>Sent:</span> Not sent anywhere</div></div>
+<div class="dt"><b>Battery levels, connection state and the time they were last seen</b>
+<div><span>Why:</span> To draw the widget and show "2 h ago" for earbuds that are not connected</div>
+<div><span>Kept:</span> On the phone only</div>
+<div><span>Sent:</span> Not sent anywhere</div></div>
+<div class="dt"><b>Left, right and case levels (supported earbuds only)</b>
+<div><span>Why:</span> To show each bud and the case separately</div>
+<div><span>Kept:</span> Read directly from the earbuds over Bluetooth, kept on the phone</div>
+<div><span>Sent:</span> Not sent anywhere. The app only asks the earbuds for their battery levels and sends them nothing else</div></div>
+<div class="dt"><b>History of connections and battery levels</b>
+<div><span>Why:</span> To show the battery graph, listening time, time left and when the earbuds were last connected or charged</div>
+<div><span>Kept:</span> On the phone, for about 8 days; older records are deleted in the background</div>
+<div><span>Sent:</span> Not sent anywhere</div></div>
+<div class="dt"><b>Notification and low battery alert settings</b>
+<div><span>Why:</span> To remember your choices</div>
+<div><span>Kept:</span> On the phone only</div>
+<div><span>Sent:</span> Not sent anywhere</div></div>
+<div class="dt"><b>Widget settings (earbuds, what to show, style, color, label)</b>
+<div><span>Why:</span> To remember your choices</div>
+<div><span>Kept:</span> On the phone only</div>
+<div><span>Sent:</span> Not sent anywhere</div></div>
+<div class="dt"><b>Pro purchase (optional)</b>
+<div><span>Why:</span> To unlock Pro features</div>
+<div><span>Kept:</span> On the phone, the app keeps whether Pro is unlocked and when it last checked that with Google Play in the background (about once a day). Google Play is also asked when you open the app</div>
+<div><span>Sent:</span> The purchase is made and verified by Google Play under Google's own privacy policy. The developer receives no payment details from the app</div></div>
 </div>
 
 <p>Android may include the app's private storage in your device's own backup to your Google account, if you have that backup on. This can include the settings, the history, and the names and addresses of your earbuds.</p>
 <p>Google Play Billing, the library used for the optional Pro purchase, can send technical diagnostics to Google: device brand, model and manufacturer, Android version and build, memory size, language, country, time zone, network type, mobile operator code, app name and version, a random number for the billing session, and how billing requests went. The app gives it no earbuds data, and none of it is sent to us.</p>
 <p>Earbud addresses and battery answers are also written to the phone's internal system log. The app does not send that log anywhere.</p>
+</section>
 
+<section class="blk">
 <h2>What the app does not do</h2>
 <ul>
 <li>It does not collect personal data for the developer, and it does not share your data with anyone.</li>
@@ -56,7 +79,9 @@ The only online service it uses is Google Play, for the optional Pro purchase.</
 <li>It does not request location, contacts, camera or microphone.</li>
 <li>It does not sell data. There is no data to sell.</li>
 </ul>
+</section>
 
+<section class="blk">
 <h2>Permissions</h2>
 <ul>
 <li><b>Nearby devices</b> (Bluetooth connect, asked on first use): to see your paired earbuds, whether they are connected, and their battery levels.</li>
@@ -67,26 +92,37 @@ The only online service it uses is Google Play, for the optional Pro purchase.</
 <li><b>Internet and network state</b>: added by the Google libraries that come with Google Play Billing; network state is also used by Android's
 background task scheduler. Apart from Google Play Billing, the app does not connect to any server.</li>
 </ul>
+</section>
 
+<section class="blk">
 <h2>Your control over the data</h2>
 <ul>
 <li>Removing a widget removes its settings. The earbuds' names, addresses, levels and history stay until the history expires or you clear the app's storage.</li>
 <li>Uninstalling the app, or clearing its storage in the phone settings, removes everything it stored in its own storage. The link to your earbuds that Android keeps can be removed in Android's settings. A backup already made to your Google account and the system log are managed by Android.</li>
 <li>A Pro purchase stays with your Google account and is restored when you reinstall the app.</li>
 </ul>
+</section>
 
+<section class="blk">
 <h2>Trademarks</h2>
 <p>SoundPeats, KZ, Samsung and other brand names are trademarks of their respective owners and are used only
 to say which earbuds the app supports. TinyBuds is not affiliated with or endorsed by any earbuds manufacturer.</p>
+</section>
 
+<section class="blk">
 <h2>Children</h2>
 <p>The app is not directed at children and does not knowingly handle data from children.</p>
+</section>
 
+<section class="blk">
 <h2>Changes</h2>
 <p>If this policy changes, the new version will be published at this address with a new date.</p>
+</section>
 
+<section class="blk">
 <h2>Contact</h2>
 <p>Questions about this policy: <a href="mailto:hello@tinyowllabs.com" target="_blank" rel="noopener">hello@tinyowllabs.com</a></p>
+</section>
 </main>
 <script src="/tema.js?v=3"></script>
 </body>

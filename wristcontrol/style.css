@@ -1,28 +1,43 @@
-:root { --bg: #fff; --fg: #1b2233; --muted: #5c667a; --accent: #2f6fe4; --line: #e3e8f1; --soft: #f3f7fe; --owl: #e8720c; }
+:root { --bg: #fff; --fg: #1b2233; --muted: #5c667a; --accent: #2f6fe4; --line: #e3e8f1; --soft: #f3f5f9; --owl: #e8720c; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) { --bg: #141416; --fg: #eee; --muted: #aaa; --accent: #5b9bf3; --line: #2e2e33; --soft: #26262b; --owl: #f08a2c; }
 }
 :root[data-theme="dark"] { --bg: #141416; --fg: #eee; --muted: #aaa; --accent: #5b9bf3; --line: #2e2e33; --soft: #26262b; --owl: #f08a2c; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-main { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
+main { max-width: 720px; margin: 0 auto; padding: 32px 16px 64px; }
 a { color: var(--accent); }
 .brand { display: flex; align-items: center; gap: 12px; }
 a.brand { text-decoration: none; color: inherit; }
 .brand img { width: 48px; height: 48px; border-radius: 12px; }
 .brand b { display: block; font-size: 22px; line-height: 1.2; }
 .motto { display: block; font-size: 14px; color: var(--muted); font-style: italic; }
-h1 { font-size: clamp(28px, 6vw, 42px); line-height: 1.1; margin: 28px 0 12px; }
+h1 { font-size: clamp(28px, 6vw, 42px); line-height: 1.1; margin: 36px 0 12px; }
 h2 { font-size: 20px; margin: 32px 0 8px; }
-.lead { font-size: 18px; color: var(--muted); }
+.lead { font-size: 18px; color: var(--muted); margin: 0 0 32px; }
 .muted { color: var(--muted); font-size: 14px; }
-.cards { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 28px 0; }
-.cards li { background: var(--soft); border-radius: 12px; padding: 14px; font-size: 14px; color: var(--muted); }
-.cards b { display: block; color: var(--fg); margin-bottom: 4px; font-size: 15px; }
-.table { overflow-x: auto; }
-table { border-collapse: collapse; width: 100%; font-size: 14px; }
-th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
-th { color: var(--muted); font-size: 13px; }
+.products { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.products li { display: flex; gap: 16px; align-items: flex-start; background: var(--soft); border-radius: 14px; padding: 16px; }
+.products li > div { flex: 1; }
+.products h2 { font-size: 18px; margin: 0 0 4px; }
+.products p { margin: 0 0 6px; color: var(--muted); font-size: 15px; }
+footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 16px; }
+footer p { margin: 0 0 6px; }
+/* Privacy blokeliai - kaip pagrindinio puslapio kortelės (V 2026-12-02). */
+.blk { background: var(--soft); border-radius: 14px; padding: 16px 18px; margin: 0 0 12px; }
+.blk h2 { font-size: 18px; margin: 0 0 6px; }
+.blk p, .blk li { color: var(--muted); font-size: 15px; }
+.blk p { margin: 0 0 8px; }
+.blk p b, .blk li b { color: var(--fg); }
+.blk ul { margin: 0; padding-left: 20px; }
+.blk > :last-child { margin-bottom: 0; }
+/* Duomenų eilutė: pavadinimas, po juo kam, kur laikoma, kur siunčiama. */
+.dt { border-top: 1px solid var(--line); padding: 10px 0; overflow-wrap: anywhere; }
+.blk h2 + .duom .dt:first-child { border-top: 0; padding-top: 2px; }
+.dt b { display: block; font-size: 15px; }
+.dt div { font-size: 14px; color: var(--muted); }
+.dt div b { display: inline; font-size: inherit; color: var(--fg); }
+.dt div span { color: var(--fg); }
 
 /* Trys laikrodziai po ivadu (V 2026-09-26): vidurinis didesnis, telefone visi vienoje eileje. */
 .ekranai { display: flex; justify-content: center; align-items: center; gap: 2%; margin: 28px 0 8px; }

@@ -6,7 +6,7 @@
 <title>Privacy Policy - Wrist Control for Vallox</title>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="../style.css?v=20261202a">
+<link rel="stylesheet" href="../style.css?v=20261202b">
 <script>try{var q=new URLSearchParams(location.search).get("theme");if(q==="light"||q==="dark")localStorage.setItem("tema",q);var m=localStorage.getItem("tema");if(m==="light"||m==="dark")document.documentElement.dataset.theme=m;}catch(e){}</script>
 </head>
 <body>
@@ -23,6 +23,7 @@
 <h1>Privacy Policy</h1>
 <p class="muted">Last updated: 1 December 2026</p>
 
+<section class="blk">
 <p>Wrist Control for Vallox ("the app") is a Wear OS app with a phone app that shows the readings of a Vallox
 ventilation unit on your watch and phone, switches its modes and helps tune its settings. It is developed
 by TinyOwl, the developer name of Viktoras Šidlauskas, an individual developer. The app is <b>not made, endorsed or supported by
@@ -32,34 +33,64 @@ units the app works with.</p>
 <p><b>In short:</b> the app has no server of its own, no analytics of ours, no advertising and no tracking.
 Everything stays on your watch and phone, except what has to go to your own ventilation unit, the Vallox
 cloud or Google Play to do what you asked, and what Android itself may put in your device backup (see below).</p>
+</section>
 
+<section class="blk">
 <h2>What the app handles</h2>
-<div class="table">
-<table>
-<tr><th>Data</th><th>Why</th><th>Where it is kept</th><th>Where it is sent</th></tr>
-<tr><td>Vallox cloud e-mail and password (optional)</td><td>To read and control your unit when you are away from home</td><td>On the watch and the phone. On each, the password is encrypted with a key held in that device's Android Keystore. If the device fails to encrypt it, the password is kept unencrypted in the app's private storage until encryption works</td><td>To the Vallox cloud (cloud.vallox.com) over HTTPS, to sign in, and between your own watch and phone</td></tr>
-<tr><td>Local IP address of your unit</td><td>To read the unit directly on your home network</td><td>On the watch and the phone</td><td>To your unit, on your own network, and between your own watch and phone</td></tr>
-<tr><td>Unit name, serial number and identifier, readings and settings (temperatures, humidity, CO2, fan speeds, filter dates, mode)</td><td>To show them in the app and on the watch face</td><td>Cached on the watch and the phone</td><td>Only between your own watch and phone</td></tr>
-<tr><td>Unit history (CO2, humidity, temperatures and fan speed: about 2.5 months from your unit, up to a year from your Vallox cloud account)</td><td>For Optimize, charts and Statistics</td><td>Processed on the watch or the phone. Chart points, statistics results and weekly summaries for about 13 months are kept</td><td>Chart points and statistics results only between your own watch and phone. The history itself is read from your unit or your Vallox cloud account</td></tr>
-<tr><td>Settings you change (mode, fan speeds and CO2 limit set by smart modes or Optimize, "filters changed")</td><td>To do what you tapped</td><td>Your previous values are kept on the watch and the phone so Undo can restore them</td><td>Written to your unit, directly or through the Vallox cloud. Your previous values also go between your own watch and phone</td></tr>
-<tr><td>Pro purchase status and trial start date</td><td>To unlock Pro features</td><td>On the watch and the phone</td><td>The Pro status goes between your own watch and phone. The purchase itself is made with Google Play (see below)</td></tr>
-<tr><td>Change log (what the app, you or others changed on the unit, with time and reason; 30 days)</td><td>To show it in Statistics</td><td>On the watch and the phone</td><td>Only between your own watch and phone</td></tr>
-<tr><td>Technical logs (recent readings and app starts)</td><td>To find the cause of a problem</td><td>In the app's private storage on the watch or the phone; older lines are deleted</td><td>Not sent anywhere</td></tr>
-<tr><td>App settings (connection path, refresh interval, alerts, page order, language, theme)</td><td>To remember your choices</td><td>On the watch and the phone</td><td>The unit settings (refresh interval, alerts, temperature range, Auto Boost, clock correction and whether the Vallox cloud is used) only between your own watch and phone</td></tr>
-</table>
+<div class="duom">
+<div class="dt"><b>Vallox cloud e-mail and password (optional)</b>
+<div><span>Why:</span> To read and control your unit when you are away from home</div>
+<div><span>Kept:</span> On the watch and the phone. On each, the password is encrypted with a key held in that device's Android Keystore. If the device fails to encrypt it, the password is kept unencrypted in the app's private storage until encryption works</div>
+<div><span>Sent:</span> To the Vallox cloud (cloud.vallox.com) over HTTPS, to sign in, and between your own watch and phone</div></div>
+<div class="dt"><b>Local IP address of your unit</b>
+<div><span>Why:</span> To read the unit directly on your home network</div>
+<div><span>Kept:</span> On the watch and the phone</div>
+<div><span>Sent:</span> To your unit, on your own network, and between your own watch and phone</div></div>
+<div class="dt"><b>Unit name, serial number and identifier, readings and settings (temperatures, humidity, CO2, fan speeds, filter dates, mode)</b>
+<div><span>Why:</span> To show them in the app and on the watch face</div>
+<div><span>Kept:</span> Cached on the watch and the phone</div>
+<div><span>Sent:</span> Only between your own watch and phone</div></div>
+<div class="dt"><b>Unit history (CO2, humidity, temperatures and fan speed: about 2.5 months from your unit, up to a year from your Vallox cloud account)</b>
+<div><span>Why:</span> For Optimize, charts and Statistics</div>
+<div><span>Kept:</span> Processed on the watch or the phone. Chart points, statistics results and weekly summaries for about 13 months are kept</div>
+<div><span>Sent:</span> Chart points and statistics results only between your own watch and phone. The history itself is read from your unit or your Vallox cloud account</div></div>
+<div class="dt"><b>Settings you change (mode, fan speeds and CO2 limit set by smart modes or Optimize, "filters changed")</b>
+<div><span>Why:</span> To do what you tapped</div>
+<div><span>Kept:</span> Your previous values are kept on the watch and the phone so Undo can restore them</div>
+<div><span>Sent:</span> Written to your unit, directly or through the Vallox cloud. Your previous values also go between your own watch and phone</div></div>
+<div class="dt"><b>Pro purchase status and trial start date</b>
+<div><span>Why:</span> To unlock Pro features</div>
+<div><span>Kept:</span> On the watch and the phone</div>
+<div><span>Sent:</span> The Pro status goes between your own watch and phone. The purchase itself is made with Google Play (see below)</div></div>
+<div class="dt"><b>Change log (what the app, you or others changed on the unit, with time and reason; 30 days)</b>
+<div><span>Why:</span> To show it in Statistics</div>
+<div><span>Kept:</span> On the watch and the phone</div>
+<div><span>Sent:</span> Only between your own watch and phone</div></div>
+<div class="dt"><b>Technical logs (recent readings and app starts)</b>
+<div><span>Why:</span> To find the cause of a problem</div>
+<div><span>Kept:</span> In the app's private storage on the watch or the phone; older lines are deleted</div>
+<div><span>Sent:</span> Not sent anywhere</div></div>
+<div class="dt"><b>App settings (connection path, refresh interval, alerts, page order, language, theme)</b>
+<div><span>Why:</span> To remember your choices</div>
+<div><span>Kept:</span> On the watch and the phone</div>
+<div><span>Sent:</span> The unit settings (refresh interval, alerts, temperature range, Auto Boost, clock correction and whether the Vallox cloud is used) only between your own watch and phone</div></div>
 </div>
 
 <p>The phone and the watch share the account, the unit's readings and settings, charts, statistics and the change log with each other over the encrypted Wear OS connection between your own devices. Nothing of it passes through a server of ours: there is none. Each device stores what it receives as described above.</p>
 
 <p>Android may include the app's private storage in your device's own backup to your Google account, if you have that backup on. This can include the stored e-mail and the password as stored above. The key that decrypts the password stays in the Android Keystore of that device.</p>
+</section>
 
+<section class="blk">
 <h2>Purchases</h2>
 <p>Pro is a one-time in-app purchase made through <b>Google Play</b>. Payment details are handled by
 Google and never reach the app or the developer. The app only asks Google Play whether Pro has been
 purchased. The phone app also asks Google Play whether a new version is available.
 To do this the app includes the Google Play Billing Library, which communicates with
 Google Play under <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.</p>
+</section>
 
+<section class="blk">
 <h2>What the app does not do</h2>
 <ul>
 <li>It does not collect or share personal data with the developer or any third party.</li>
@@ -67,7 +98,9 @@ Google Play under <a href="https://policies.google.com/privacy">Google's Privacy
 <li>It does not access your location, contacts, health data, microphone or camera.</li>
 <li>It does not sell data. There is no data to sell.</li>
 </ul>
+</section>
 
+<section class="blk">
 <h2>Permissions</h2>
 <ul>
 <li><b>Internet, network state, change network state:</b> to reach your unit on the home network or the Vallox cloud, and to ask for Wi-Fi only when needed.</li>
@@ -76,22 +109,31 @@ Google Play under <a href="https://policies.google.com/privacy">Google's Privacy
 <li><b>Vibration:</b> to confirm on the watch or phone that a change was written or that you signed in.</li>
 <li><b>Google Play billing:</b> to buy Pro.</li>
 </ul>
+</section>
 
+<section class="blk">
 <h2>Your control over the data</h2>
 <ul>
 <li>Uninstalling the app, or clearing its storage in the device settings, removes everything it stored on that device, including the e-mail and the password. A backup that Android already made to your Google account is managed there. Do it on both the watch and the phone to remove everything.</li>
 <li>Entering a different account in the app replaces the stored one.</li>
 <li>Your Vallox cloud account is managed by Vallox Oy under their own privacy policy. Your Google Play purchases are managed by Google.</li>
 </ul>
+</section>
 
+<section class="blk">
 <h2>Children</h2>
 <p>The app is not directed at children and does not knowingly handle data from children.</p>
+</section>
 
+<section class="blk">
 <h2>Changes</h2>
 <p>If this policy changes, the new version will be published at this address with a new date.</p>
+</section>
 
+<section class="blk">
 <h2>Contact</h2>
 <p>Questions about this policy: <a href="mailto:hello@tinyowllabs.com" target="_blank" rel="noopener">hello@tinyowllabs.com</a></p>
+</section>
 </main>
 <script src="/tema.js?v=3"></script>
 </body>
