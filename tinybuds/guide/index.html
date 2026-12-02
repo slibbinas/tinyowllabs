@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-Nuotraukos (img/) - tikros, iš telefono, 0.1.72 (2026-11-15): valdikliai iškirpti iš pradžios ekrano, ekranai be būsenos juostos.
+Nuotraukos (img/) - tikros, iš telefono: 0.1.72 (2026-11-15); main, about, notification, alert, notification-shade - 0.1.131 (2026-12-02): valdikliai iškirpti iš pradžios ekrano, ekranai be būsenos juostos.
 Perimti, kai keičiasi vaizdas. PDF: chrome --headless --print-to-pdf (kaip TinySpools vadovas).
 -->
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>User guide - TinyBuds</title>
@@ -79,6 +79,8 @@ table.fp th, table.fp td { text-align: left; padding: 1.6mm 2.5mm; border-bottom
 table.fp th { font-size: 8.5pt; color: #5C667A; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
 table.fp td:first-child { color: #3A4458; }
 table.fp td:last-child, table.fp th:last-child { color: #E8720C; font-weight: 600; }
+.shade { display: block; width: 100%; max-width: 150mm; margin: 0 auto 6mm; }
+.card .w.sm[src^="img/notification"], .card .w.sm[src^="img/alert"] { border-radius: 2mm; }
 </style></head><body><div class="webbar"><span><a href="/">TinyOwl</a> &rsaquo; <a href="/tinybuds/">TinyBuds</a> &rsaquo; Guide</span><a class="pdf" href="tinybuds-guide.pdf" download>Download PDF</a></div>
 <section class="page cover">
   <div class="brand"><img src="ikona.png?v=2" alt=""><div>TINYBUDS <span>by TinyOwl</span></div></div>
@@ -145,17 +147,29 @@ table.fp td:last-child, table.fp th:last-child { color: #E8720C; font-weight: 60
       connected. If connected SoundPeats earbuds do not show the left bud yet, tap <b>Check again</b>.</p></div>
     </div>
   </div>
-  <h3>Notification</h3>
-  <p>The <b>Notification</b> tab appears once you allow Nearby devices. Turn on <b>Show battery in notifications</b>; on
+</section>
+<section class="page">
+  <header class="run"><span class="rl"><img src="ikona.png?v=2" alt="">TinyBuds</span><span>4</span></header>
+  <div class="kicker">Notification and alerts</div>
+  <h2>Your earbuds in the notification shade.</h2>
+  <img class="shade" src="img/notification-shade.png?v=2" alt="The battery notification: left, right and case as bars">
+  <div class="grid">
+    <div class="card">
+      <img class="w sm" src="img/notification.png?v=2" alt="Notification tab">
+      <div><h4>Notification</h4><p>The <b>Notification</b> tab appears once you allow Nearby devices. Turn on <b>Show battery in notifications</b>; on
   Android 13 or later the app asks for the notification permission. It shows the connected earbuds, one notification for
   each, and needs no widget. <b>Show these devices</b> picks which ones. Earbuds that report left, right and case are
   drawn as rings, with Pro also as bars; other earbuds always show a bar. <b>When the earbuds disconnect</b>: when none of
-  the picked earbuds is connected, the last one stays grey with the time, or is removed.</p>
-  <h3>Low battery alert (Pro)</h3>
-  <p><b>Alert when battery is low</b> tells you when connected earbuds or their case drop to the level you pick: 10, 15, 20
+  the picked earbuds is connected, the last one stays grey with the time, or is removed.</p></div>
+    </div>
+    <div class="card">
+      <img class="w sm" src="img/alert.png?v=2" alt="Notification style and low battery alert">
+      <div><h4>Low battery alert (Pro)</h4><p><b>Alert when battery is low</b> tells you when connected earbuds or their case drop to the level you pick: 10, 15, 20
   or 30&nbsp;%. Earbuds that report left and right are checked one by one, the others by the overall level. Each alerts
   once, until its level rises above it again. The case counts only while its level is fresh. It works for the devices
-  picked under <b>Show these devices</b>, and without the battery notification too.</p>
+  picked under <b>Show these devices</b>, and without the battery notification too.</p></div>
+    </div>
+  </div>
   <h3>Background status</h3>
   <p>On Android 13 or later, for earbuds that report left, right and case. While they are connected, tap <b>Enable
   background status</b> on their card on the Earbuds tab or in the notification, and confirm once in the Android window.
@@ -163,7 +177,7 @@ table.fp td:last-child, table.fp th:last-child { color: #E8720C; font-weight: 60
   shows within minutes.</p>
 </section>
 <section class="page">
-  <header class="run"><span class="rl"><img src="ikona.png?v=2" alt="">TinyBuds</span><span>4</span></header>
+  <header class="run"><span class="rl"><img src="ikona.png?v=2" alt="">TinyBuds</span><span>5</span></header>
   <div class="kicker">Free and Pro</div>
   <h2>Free for one widget. Pro for the rest.</h2>
   <p class="intro">Every new install gets <b>Pro free for 14 days</b>. After the trial the widget keeps working with the

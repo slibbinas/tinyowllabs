@@ -19,7 +19,10 @@
 .valdikliai { margin: 0 auto; max-width: 560px; text-align: center; }
 .valdikliai img { width: 100%; height: auto; display: block; }
 .valdikliai figcaption { font-size: 14px; margin-top: 8px; opacity: .75; }
-.ekranai-visi { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.ekranai-visi { grid-template-columns: repeat(2, 1fr); gap: 24px; align-items: start; }
+.ekranai-visi .platus { grid-column: 1 / -1; }
+/* Sulankstyto telefono ekrano (1080 px) iškarpos tuo pačiu masteliu kaip išskleisto (1968 px) kadrai. */
+.ekranai-visi img.uzlenktas { width: 54.9%; margin: 0 auto; }
 @media (max-width: 560px) { .ekranai-visi { grid-template-columns: 1fr; } }
 </style>
 </head>
@@ -57,10 +60,13 @@
 
 <h2 class="galerija-antraste">Screens</h2>
 <div class="galerija ekranai-visi">
-<figure><img src="guide/img/main.png" alt="Main screen: your earbuds and what they support" loading="lazy"><figcaption>Main screen</figcaption></figure>
+<figure><img class="uzlenktas" src="guide/img/main.png?v=2" alt="Main screen: connected earbuds with left, right and case levels" loading="lazy"><figcaption>Main screen</figcaption></figure>
 <figure><img src="guide/img/earbuds-page.png" alt="Earbuds page: levels, battery graph, listening time and history" loading="lazy"><figcaption>Earbuds page</figcaption></figure>
 <figure><img src="guide/img/setup.png" alt="Widget setup: earbuds, what to show, style and color" loading="lazy"><figcaption>Widget setup</figcaption></figure>
-<figure><img src="guide/img/about.png" alt="About: version, privacy and licenses" loading="lazy"><figcaption>About</figcaption></figure>
+<figure><img class="uzlenktas" src="guide/img/notification.png?v=2" alt="Notification tab: show battery in notifications and pick the devices" loading="lazy"><figcaption>Notification tab</figcaption></figure>
+<figure><img class="uzlenktas" src="guide/img/alert.png?v=2" alt="Notification style, what happens on disconnect, and the low battery alert" loading="lazy"><figcaption>Notification style and low battery alert</figcaption></figure>
+<figure class="platus"><img src="guide/img/notification-shade.png?v=2" alt="The battery notification: left, right and case as bars" loading="lazy"><figcaption>The battery notification</figcaption></figure>
+<figure><img class="uzlenktas" src="guide/img/about.png?v=2" alt="About: version, privacy and licenses" loading="lazy"><figcaption>About</figcaption></figure>
 </div>
 
 <section class="testas">
