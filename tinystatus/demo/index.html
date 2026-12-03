@@ -119,41 +119,43 @@ ol.st li{margin:5px 0}
 /* ---- Laikrodis ---- */
 .watch{width:330px;height:330px;border-radius:50%;background:#1a1b1f;padding:15px;box-shadow:0 10px 40px rgba(0,0,0,.35),inset 0 0 0 3px #2a2c31}
 .ws{width:300px;height:300px;border-radius:50%;background:#000;overflow:hidden;position:relative;color:var(--text);user-select:none;touch-action:pan-y;font-family:Roboto,system-ui,sans-serif}
-/* Masteliai kaip Wrist Control demo: 1 sp = 1,75 px, 1 dp = 1,46 px (tikras ekranas 438 px). */
+/* Masteliai: 1 dp = 300/206 = 1,456 px (tikras ekranas 438 px = 206 dp). Sriftas - programos sp (main.xml)
+   per Android 14+ netiesine lentele, laikrodzio font_scale 1,2 (ValloxWatch maketai/tikslus/android_sp.py):
+   8 sp 14 px, 9 sp 15,7, 10 sp 17,5, 11 sp 19,2, 12 sp 21, 13 sp 23, 14 sp 25, 15 sp 26,2, 26 sp 39,4. */
 .ring{position:absolute;inset:0}
-.col{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-bottom:4px}
-.col div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.42}
+.col{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:23.3px}
+.col div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.18}
 .wper{width:14.6px;height:14.6px;margin-bottom:3px;color:#8a8a92;flex:none}
 .wper svg{display:block;width:100%;height:100%}
-.wn{font-size:14.5px;color:var(--bluel);max-width:180px}
-.wn i{font-style:normal;font-weight:700;color:#000;font-size:10.5px;border-radius:7px;padding:0 4px;margin-left:4px;vertical-align:1px}
-.wmo{font-size:16px;color:var(--bluel);max-width:200px}
-.wbig{font-size:33px;font-weight:700;max-width:225px;line-height:1.3!important;margin:2px 0}
-.wst{font-size:18px;font-weight:700;color:var(--latte);max-width:230px}
-.wl{font-size:16px;color:var(--latte);max-width:225px}
-.wh{font-size:12px;color:var(--faint);max-width:185px;margin-top:1px}
+.wn{font-size:19.2px;color:var(--bluel);max-width:180px}
+.wn i{font-style:normal;font-weight:700;color:#000;font-size:13.8px;border-radius:7px;padding:0 4px;margin-left:4px;vertical-align:1px}
+.wmo{font-size:21px;color:var(--bluel);max-width:200px}
+.wbig{font-size:39.4px;font-weight:700;max-width:225px}
+.wst{font-size:25px;font-weight:700;color:var(--latte);max-width:230px}
+.wl{font-size:21px;color:var(--latte);max-width:225px}
+.wh{font-size:15.7px;color:var(--faint);max-width:185px;margin-top:1px}
 .wref{width:17px;height:17px;margin-top:4px;cursor:pointer}
 .wref.on{animation:sp .65s linear infinite}
-.wdots{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:#c9cfdd;font-size:12px;letter-spacing:2px}
-.wset{font-size:22px;font-weight:700;color:var(--bluel);margin-bottom:6px}
-.wrow{display:grid;grid-template-columns:1fr 1fr;column-gap:6px;font-size:17px;width:240px;line-height:1.3}
+.wdots{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:#c9cfdd;font-size:14px;letter-spacing:2px}
+.wset{font-size:26.2px;font-weight:700;color:var(--bluel);margin-bottom:6px}
+.wrow{display:grid;grid-template-columns:107.7px max-content;column-gap:8.7px;font-size:23px}.col .wrow{line-height:1.28}
 .wrow span:nth-child(odd){color:var(--mut);text-align:right}
 .wrow span:nth-child(even){font-weight:700;text-align:left}
-.wtap{color:var(--latte);font-size:14.5px;margin-top:8px}
+.wtap{color:var(--latte);font-size:19.2px;margin-top:8px}
 .win{position:absolute;inset:0;background:#000;overflow-y:auto;padding:34px 46px 80px;display:none;scrollbar-width:none;text-align:center}
 .win::-webkit-scrollbar{display:none}
 .win.on{display:block}
-.win h4{margin:18px 0 8px;font-size:19px;color:var(--bluel)}
+.win h4{margin:18px 0 8px;font-size:23px;color:var(--bluel)}
 .win h4:first-child{margin-top:4px}
-.tg{display:flex;align-items:center;justify-content:space-between;font-size:17px;padding:7px 4px;cursor:pointer;text-align:left}
+.tg{display:flex;align-items:center;justify-content:space-between;font-size:23px;padding:7px 4px;cursor:pointer;text-align:left}
 .tg span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:140px}
 .sw{width:44px;height:24px;border-radius:12px;background:#3a3b40;position:relative;flex:none}
 .sw:after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#7a7b80;transition:left .15s}
 .sw.on{background:#4b5076}
 .sw.on:after{left:22px;background:#8a9ae0}
-.wbtn{border-radius:26px;background:var(--btn);padding:9px;margin-top:7px;font-size:17px;cursor:pointer}
+.wbtn{border-radius:26px;background:var(--btn);padding:9px;margin-top:7px;font-size:23px;cursor:pointer}
 .wbtn.on{background:var(--blue);color:#10161d;font-weight:700}
-.wsm{color:var(--mut);font-size:13.5px;margin-top:4px}
+.wsm{color:var(--mut);font-size:17.5px;margin-top:4px}
 .tile{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .tile>b{color:#8a8a92;font-size:24px;font-weight:400;line-height:1.17;margin-bottom:12px}
 .tr{display:flex;flex-direction:column;gap:17px}
@@ -204,7 +206,7 @@ ol.st li{margin:5px 0}
   <button data-scen="resin"><b>Resin runs low</b><span>The VAT is almost empty. Below 10 ml the watch warns; at 3 ml the printer pauses and the watch says Resin out.</span></button>
   <button data-scen="offline"><b>A printer does not answer</b><span>You open the app two hours later. The watch checks by itself: CHECKING, then OFFLINE with the time the printer was last seen.</span></button>
   <button data-scen="filament"><b>Filament runs out</b><span>The Bambu Lab spool is nearly empty. When it runs out the printer pauses and the watch tells you to load filament.</span></button>
-  <button id="reset"><b>Start over</b><span>Back to the start: both printers printing, nothing wrong.</span></button>
+  <button id="reset"><b>Start over</b><span>Back to the start: both printers printing, nothing wrong, default settings on the watch and the phone.</span></button>
 </div>
 <div class="story" id="story"></div>
 
@@ -303,7 +305,9 @@ function cur(p){return Math.round(p.total*p.done/p.dur);}
 function left(p){return Math.max(0,p.dur-p.done);}
 function dur(m){m=Math.round(m);return m>=60?Math.floor(m/60)+"h "+(m%60)+"m":m+"m";}
 function since(m){return dur(Math.max(0,S.min-m));}
-function vis(){var v=[];S.P.forEach(function(p,i){if(p.show&&(p.t!=="BL"||S.bambu)) v.push(i);});return v;}
+/* Bambu Lab pirmi, TinyMaker po ju - kaip programoje (TsSaltinis.java:77). */
+function eile(){var v=[];["BL","TM"].forEach(function(t){S.P.forEach(function(p,i){if(p.t===t)v.push(i);});});return v;}
+function vis(){return eile().filter(function(i){var p=S.P[i];return p.show&&(p.t!=="BL"||S.bambu);});}
 /* Kuri rodyti komplikacijoje ir plyteleje - TsSaltinis.rodomas(): spausdinantis, baigsiantis anksciausiai. */
 function soonest(){var v=vis(),b=-1;v.forEach(function(i){var p=S.P[i];if(p.busy&&turi(p)&&(b<0||left(p)<left(S.P[b])))b=i;});return b>=0?b:(v.length?v[0]:-1);}
 
@@ -364,7 +368,7 @@ function settingsPage(){
 function sw(on){return '<span class="sw'+(on?' on':'')+'"></span>';}
 function settingsWin(){
   var h='<h4>PRINTERS</h4>';
-  S.P.forEach(function(p,i){ if(p.t==="BL"&&!S.bambu) return; h+='<div class="tg" data-show="'+i+'"><span>'+p.name+'</span>'+sw(p.show)+'</div>';});
+  eile().forEach(function(i){var p=S.P[i]; if(p.t==="BL"&&!S.bambu) return; h+='<div class="tg" data-show="'+i+'"><span>'+p.name+'</span>'+sw(p.show)+'</div>';});
   h+='<h4>REFRESH</h4>';
   ["Off","30 s","2 min","5 min","10 min"].forEach(function(t,i){h+='<div class="wbtn'+(S.bg===i?' on':'')+'" data-bg="'+i+'">'+t+'</div>';});
   h+='<div class="wsm">Only while printing</div><h4>ALERTS</h4>';
@@ -518,9 +522,13 @@ document.getElementById("scr").addEventListener("click",function(e){
 });
 
 /* ---- Irankiai ---- */
-/* ---- Situacijos (kaip Wrist Control demo): kiekviena pradeda nuo svarios busenos ---- */
+/* ---- Situacijos: spausdintuvai pradeda is naujo, o laikrodzio ir telefono nustatymai
+   (ispejimai, Refresh, rodomi spausdintuvai, Bambu, TinyMaker) lieka - kaip tikroje programoje.
+   Viska atstato tik „Start over“. ---- */
 function startScen(k){
+  var n={al:S.al,bg:S.bg,bambu:S.bambu,tmIp:S.tmIp,show:S.P.map(function(p){return p.show;})}, ph=ui.ph;
   nutrauk(); fresh(); S.scen=k;
+  S.al=n.al; S.bg=n.bg; S.bambu=n.bambu; S.tmIp=n.tmIp; S.P.forEach(function(p,i){p.show=n.show[i];}); ui.ph=ph;
   if(k==="finish") S.P[0].done=S.P[0].dur-3;
   if(k==="resin"){S.P[0].done=8;S.P[0].vat=11;S.vatRate=0.3;}
   if(k==="filament"){S.P[1].filF=S.P[1].filPct=5;S.filRate=0.5;S.P[0].vat=20;}   // dervos ispejimas neuzdengs gijos
