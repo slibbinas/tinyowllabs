@@ -1,15 +1,16 @@
 // Temos perjungiklis (sistema / sviesi / tamsi) - bendras visiems puslapiams; pasirinkimas localStorage "tema".
 (function () {
   var mygtukai = document.querySelectorAll(".theme button");
-  // Tema keliauja ir adresu: nuorodos i TinyOwl puslapius ir tinymakerwifi.com gauna ?theme=light|dark
-  // (sistemos temai - be parametro), kaip tinymakerwifi.com nuorodos i cia (V 2026-11-17).
+  // Tema keliauja ir adresu: nuorodos i TinyOwl puslapius, *.tinyowllabs.com (diegiklis flash., V 2026-12-05)
+  // ir tinymakerwifi.com gauna ?theme=light|dark (sistemos temai - be parametro), kaip tinymakerwifi.com
+  // nuorodos i cia (V 2026-11-17).
   function nuorodos(m) {
     document.querySelectorAll("a[href]").forEach(function (a) {
       var h = a.getAttribute("href"), u;
       if (h.charAt(0) === "#") return;
       try { u = new URL(h, location.href); } catch (e) { return; }
       if (u.protocol !== "https:" && u.protocol !== "http:") return;
-      if (u.host !== location.host && !/(^|\.)tinymakerwifi\.com$/.test(u.hostname)) return;
+      if (u.host !== location.host && !/(^|\.)(tinymakerwifi|tinyowllabs)\.com$/.test(u.hostname)) return;
       if (/\.(pdf|png|jpe?g|webp|svg|zip)$/i.test(u.pathname)) return;
       if (m === "light" || m === "dark") u.searchParams.set("theme", m);
       else u.searchParams.delete("theme");
