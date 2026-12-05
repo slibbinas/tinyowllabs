@@ -126,10 +126,16 @@ p.cmd { font-family: Consolas, "Courier New", monospace; font-size: 8.6pt; backg
       screen sleeps as usual.</p></div>
     </div>
   </div>
-  <h3>The watch</h3>
-  <p>The watch does what the phone tells it over Bluetooth: <b>Watch ADB</b> turns wireless debugging on or off and the watch
-  shows <b>ADB ON</b> or <b>ADB OFF</b> with a short vibration. Before turning it on, the watch brings up Wi-Fi and waits up to
-  30 seconds; if Wi-Fi does not come up, ADB stays off and the phone says so.</p>
+  <h3>The three tiles</h3>
+  <table class="fp">
+    <tr><th>Tile</th><th>Tap</th><th>Shows under the name</th></tr>
+    <tr><td>Phone ADB</td><td>Turns on what Phone ADB uses; turns everything off</td><td>USB + Wi-Fi, USB, Wi-Fi or Off</td></tr>
+    <tr><td>Watch ADB</td><td>Turns watch wireless debugging on or off</td><td>On, Off, No watch</td></tr>
+    <tr><td>AI API</td><td>Starts or stops AI API (Pro)</td><td>Listening or Off</td></tr>
+  </table>
+  <p>A lit tile means it is on. While it works, the tile shows <b>…</b>. On the watch, <b>Watch ADB</b> brings up Wi-Fi
+  first (up to 30 seconds) and the watch shows <b>ADB ON</b> or <b>ADB OFF</b> with a short vibration; if Wi-Fi does not
+  come up, ADB stays off and the phone says so.</p>
 </section>
 <section class="page">
   <header class="run"><span class="rl"><img src="ikona.png" alt="">TinyBridge</span><span>3</span></header>
