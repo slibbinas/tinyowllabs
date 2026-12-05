@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TinyBridge - ADB switches for your phone, your watch and your AI coding agent</title>
+<meta name="description" content="TinyBridge turns ADB debugging on and off on your Android phone and Wear OS watch from Quick Settings tiles. With Pro, your AI coding agent on the same Wi-Fi can do it too, and get your newest photos and a watch screenshot.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css?v=20261202b">
+<script>try{var q=new URLSearchParams(location.search).get("theme");if(q==="light"||q==="dark")localStorage.setItem("tema",q);var m=localStorage.getItem("tema");if(m==="light"||m==="dark")document.documentElement.dataset.theme=m;}catch(e){}</script>
+<style>
+/* Tekstai - ADBToggle docs/play/aprasai.md (Play ilgas aprasas, tikrintas pagal koda 2026-12-05).
+   Telefono kadrai - juodrastis is vadovo (guide/img), svarius V darys veliau. */
+.ekranai img { border-radius: 14px; }
+.products code { font-size: 13px; word-break: break-all; }
+</style>
+</head>
+<body>
+<main>
+<div class="virsus">
+  <p class="crumb"><a href="/">TinyOwl</a> &rsaquo; TinyBridge</p>
+  <div class="theme" role="group" aria-label="Theme">
+    <button type="button" data-mode="system" title="System theme" aria-label="System theme"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button>
+    <button type="button" data-mode="light" title="Light theme" aria-label="Light theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    <button type="button" data-mode="dark" title="Dark theme" aria-label="Dark theme"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+  </div>
+</div>
+<header class="top"><a class="brand" href="/"><img src="/tinybridge.png?v=1" alt=""><div><b>TinyBridge</b><span class="motto">by TinyOwl</span></div></a></header>
+
+<h1>ADB on your phone and watch, in one tap.</h1>
+<p class="lead">For developers who work with AI coding agents on Android phones and Wear OS watches. TinyBridge switches ADB debugging on your phone and your watch from Quick Settings tiles, so you do not have to dig through Developer options. With Pro, your AI coding agent on the same Wi-Fi network can do it too, and can get your newest photos and a screenshot of your watch for debugging.</p>
+
+<div class="ekranai"><img src="guide/img/telefonas-1.png" alt="TinyBridge window: tiles and permissions" loading="lazy"><img src="guide/img/telefonas-2.png" alt="TinyBridge window: setup, notifications and Pro" loading="lazy"></div>
+
+<ul class="products">
+<li><div><h2>ADB switches for phone and watch</h2><p>Two Quick Settings tiles: Phone ADB and Watch ADB. Choose what Phone ADB turns on: USB debugging, Wireless debugging or both; turning off always turns off both. The watch is controlled from the phone over Bluetooth: before it turns on Wireless debugging, it brings up its Wi-Fi and waits for it, and tells you if Wi-Fi did not come up. The state is shown on both devices.</p></div></li>
+<li><div><h2>Never left on by accident</h2><p>Auto ADB off turns debugging off on the phone and the watch after 1, 3 or 5 hours. While ADB is on, the phone screen can stay on and the watch stays awake on the charger. Every change is visible: the device vibrates and shows a short message, on the phone and on the watch.</p></div></li>
+<li><div><h2>AI API for your coding agent</h2><p>With Pro, start AI API from the app or its tile. Your AI coding agent on a computer in the same Wi-Fi network can then, with a key you give it, turn ADB on or off on both devices, get one info page with the IP addresses, ADB state and wireless debugging ports, and find the phone by its network name when its IP address changes. AI API stops when you stop it or when the Auto ADB off time ends, and then turns ADB off on both devices.</p></div></li>
+<li><div><h2>Photos and watch screenshots</h2><p>With Pro, your agent can download your newest photos from Camera and Screenshots, up to the limit you set (5, 10, 20 or 50), only while AI API is running. It can also take a screenshot of your watch when it asks for one, through an Accessibility service on the watch that you turn on yourself. The app shows how many photos were taken and by whom.</p></div></li>
+<li><div><h2>Share with AI agent</h2><p>One tap shares a short instruction text with the address and the key, ready to paste into your agent's chat or project instructions. Make a new key at any time; the old one stops working.</p></div></li>
+<li><div><h2>One-time setup</h2><p>Android lets an app change debugging settings only after you allow it once with adb from a computer, on the phone and on the watch: <code>adb shell pm grant lt.vsid.tinybridge android.permission.WRITE_SECURE_SETTINGS</code>. The app shows the command if the permission is missing.</p></div></li>
+<li><div><h2>Private by design</h2><p>No account, no ads, no analytics. The app has no server of its own and sends nothing to us. AI API answers your agent directly over your network, with no server in between. It uses plain HTTP without encryption, so start it only on a network you trust, and stop it when you are done.</p></div></li>
+</ul>
+
+<p class="lead" style="margin-top:28px">Free: ADB switches and tiles for the phone and the watch, Auto ADB off, screen awake while ADB is on. Pro is a one-time 3.99&nbsp;EUR: AI API, photos and watch screenshots for your agent, and Share with AI agent. Every new install gets Pro free for 14 days. Turning ADB off is always free. Tested on Galaxy Z Fold7 and Galaxy Watch8; works on phones with Android 13 or newer and watches with Wear OS 4 or newer. The watch part is optional. Coming to Google Play.</p>
+
+<footer>
+<p><a href="/tinybridge/guide/">User guide</a> · <a href="/tinybridge/privacy/">Privacy Policy</a> · <a href="mailto:hello@tinyowllabs.com" target="_blank" rel="noopener">hello@tinyowllabs.com</a></p>
+<p class="muted">TinyBridge is an independent app by TinyOwl and is not affiliated with Google, Samsung or any AI company. Android, Wear OS, Samsung and Galaxy are trademarks of their respective owners.</p>
+</footer>
+</main>
+<script src="/tema.js?v=3"></script>
+</body>
+</html>

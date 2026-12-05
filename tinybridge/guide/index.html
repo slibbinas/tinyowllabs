@@ -1,0 +1,200 @@
+<!doctype html>
+<!--
+TinyBridge naudotojo vadovas (Play versija). Rasoma ADBToggle repo docs/play/vadovas/ (turinys.html - tekstas,
+sis failas sudedamas sudek.py), svetaineje bus tinyowllabs.com/tinybridge/guide/ - skelbia sesija "TinyOwl svetaines"
+V zodziu. Stilius - is TinyBuds vadovo. Nuotraukos img/ - juodrastis 2026-12-05 (1.0.163, sulenktas telefonas).
+PDF: chrome --headless --print-to-pdf.
+-->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>User guide - TinyBridge</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font-family: Inter, "Segoe UI", Arial, sans-serif; color: #1B2233; font-size: 10.2pt; line-height: 1.45; }
+.page { width: 210mm; height: 297mm; padding: 16mm 17mm 14mm; position: relative; overflow: hidden; page-break-after: always; background: #fff; }
+.run { display: flex; justify-content: space-between; font-size: 7.5pt; color: #8A93A6; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 9mm; }
+.run .rl { display: flex; align-items: center; gap: 2mm; }
+.run img { width: 4.5mm; height: 4.5mm; border-radius: 1.2mm; }
+.kicker { color: #E8720C; font-weight: 700; font-size: 8.5pt; letter-spacing: .14em; text-transform: uppercase; }
+h1, h2, h3, h4 { margin: 0; letter-spacing: -.01em; }
+h2 { font-size: 22pt; line-height: 1.12; font-weight: 800; margin: 2mm 0 5mm; max-width: 165mm; }
+h3 { font-size: 11.5pt; font-weight: 700; margin: 6mm 0 3mm; }
+h4 { font-size: 10.5pt; font-weight: 700; margin-bottom: 1mm; }
+p { margin: 0 0 2mm; }
+.intro { font-size: 11pt; color: #3A4458; max-width: 165mm; margin-bottom: 6mm; }
+.fine { font-size: 8pt; color: #7A8397; margin-top: 5mm; }
+/* Telefono ekranai - stati nuotrauka su apvaliais kampais (laikrodžio vadove - apvalūs). */
+img.w { display: block; border-radius: 3mm; }
+.cover { background: radial-gradient(120% 80% at 80% 10%, #24304A 0%, #12161E 55%, #0B0E14 100%); color: #EAF0FA; padding: 22mm 20mm; }
+.brand { display: flex; align-items: center; gap: 4mm; font-weight: 800; letter-spacing: .18em; font-size: 10pt; color: #E8720C; }
+.brand img { width: 13mm; height: 13mm; border-radius: 3mm; }
+.brand span { color: #9FB2D3; font-weight: 500; letter-spacing: .05em; text-transform: none; }
+.cover h1 { font-size: 38pt; line-height: 1.04; font-weight: 800; margin: 14mm 0 6mm; }
+.cover .lead { font-size: 12.5pt; color: #B9C6DD; max-width: 150mm; }
+.hero { display: flex; justify-content: center; align-items: center; gap: 7mm; height: 112mm; margin: 10mm 0 10mm; }
+.hero img { filter: drop-shadow(0 12px 22px rgba(0,0,0,.55)); }
+.hero .h1, .hero .h3 { width: 44mm; }
+.hero .h2 { width: 50mm; }
+.benefits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; }
+.benefits div { border-top: 2px solid #E8720C; padding-top: 3mm; }
+.benefits b { font-size: 11.5pt; color: #fff; }
+.benefits p { color: #AEBBD2; font-size: 9.5pt; margin-top: 1.5mm; }
+.cover .foot { position: absolute; bottom: 12mm; left: 20mm; font-size: 7.5pt; color: #6F7E99; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm 8mm; }
+.card { display: grid; grid-template-columns: 30mm 1fr; gap: 4mm; align-items: center; }
+.card .w.sm { width: 30mm; }
+.card.tik { grid-template-columns: 1fr; align-self: start; border-left: 2px solid #E8720C; padding-left: 4mm; }
+.card p { font-size: 9pt; color: #3A4458; margin: 0; }
+.kontaktai { position: absolute; left: 17mm; right: 17mm; bottom: 14mm; display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; border-top: 1px solid #E3E8F1; padding-top: 4mm; }
+.kontaktai b { display: block; font-size: 8pt; color: #5C667A; font-weight: 600; }
+.kontaktai span { font-size: 9.5pt; color: #1B2233; }
+
+/* Aplinka aplink A4 lapus visada šviesi; pagal svetainės temą keičiasi tik viršutinė juosta (V 2026-10-29). */
+:root { --juosta: rgba(255,255,255,.95); --juostos-tekstas: #5C667A; --owl: #e8720c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --juosta: rgba(20,20,22,.95); --juostos-tekstas: #AAAAAA; --owl: #f08a2c; } }
+:root[data-theme="dark"] { --juosta: rgba(20,20,22,.95); --juostos-tekstas: #AAAAAA; --owl: #f08a2c; }
+@media screen {
+  body { background: #F3F5F9; }
+  .page { width: auto; height: auto; max-width: 800px; margin: 16px auto; padding: 26px 22px 30px; border-radius: 10px; scroll-margin-top: 48px; }
+  .webbar { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center;
+    gap: 12px; padding: 10px max(16px, calc((100% - 800px) / 2)); background: var(--juosta); font-size: 10px; color: var(--juostos-tekstas); }
+  .webbar a { color: var(--owl); text-decoration: none; }
+  .webbar .pdf { background: #E8720C; color: #fff; padding: 7px 14px; border-radius: 18px; font-size: 14px; font-weight: 600; white-space: nowrap; }
+  .hero { height: auto; gap: 3%; margin: 20px 0; }
+  .hero .h1, .hero .h3 { width: 28%; }
+  .hero .h2 { width: 32%; }
+  .kontaktai { position: static; margin-top: 18px; }
+  .cover .foot { position: static; margin-top: 18px; }
+  .grid { grid-template-columns: 1fr; }
+  .card { grid-template-columns: 30mm 1fr; }
+  .card.tik { grid-template-columns: 1fr; }
+}
+@media print { .webbar { display: none; } }
+@media screen and (max-width: 760px) {
+  .benefits, .kontaktai { grid-template-columns: 1fr; }
+}
+/* Free / Pro lentelė (TinyBuds). */
+table.fp { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin: 2mm 0 3mm; }
+table.fp th, table.fp td { text-align: left; padding: 1.6mm 2.5mm; border-bottom: 1px solid #E3E8F1; }
+table.fp th { font-size: 8.5pt; color: #5C667A; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+table.fp td:first-child { color: #3A4458; }
+table.fp td:last-child, table.fp th:last-child { color: #E8720C; font-weight: 600; }
+.shade { display: block; width: 100%; max-width: 150mm; margin: 0 auto 6mm; }
+.card .w.sm[src^="img/notification"], .card .w.sm[src^="img/alert"] { border-radius: 2mm; }
+/* TinyBridge: komanda vienoje eiluteje. */
+p.cmd { font-family: Consolas, "Courier New", monospace; font-size: 8.6pt; background: #F1F3F8; border-radius: 2mm; padding: 2mm 3mm; word-break: break-all; }
+</style></head><body><div class="webbar"><span><a href="/">TinyOwl</a> &rsaquo; <a href="/tinybridge/">TinyBridge</a> &rsaquo; Guide</span><a class="pdf" href="tinybridge-guide.pdf" download>Download PDF</a></div>
+<section class="page cover">
+  <div class="brand"><img src="ikona.png" alt=""><div>TINYBRIDGE <span>by TinyOwl</span></div></div>
+  <h1>Your AI coding agent,<br>on your phone and watch.</h1>
+  <p class="lead">TinyBridge switches ADB debugging on your Android phone and Wear OS watch with one tap. Its AI API lets your
+  AI coding agent do the same over your Wi-Fi, and hand it your newest photos and a watch screenshot when it debugs.</p>
+  <div class="hero"><img class="w h1" src="img/telefonas-1.png" alt="TinyBridge window: tiles and permissions"><img class="w h2" src="img/telefonas-2.png" alt="TinyBridge window: setup, notifications and Pro"></div>
+  <div class="benefits">
+    <div><b>ADB in one tap</b><p>Phone and watch debugging from quick settings tiles - no digging in Developer options.</p></div>
+    <div><b>AI API</b><p>Your agent turns ADB on and off and reads IP addresses and adb ports itself, with a key you share.</p></div>
+    <div><b>Eyes for the agent</b><p>Your newest camera photos and screenshots, and a screenshot of the watch, sent to your agent on request.</p></div>
+  </div>
+  <div class="foot">Independent app. Not made, endorsed or supported by Google, Samsung or any AI company.</div>
+</section>
+<section class="page">
+  <header class="run"><span class="rl"><img src="ikona.png" alt="">TinyBridge</span><span>2</span></header>
+  <div class="kicker">Getting started</div>
+  <h2>One permission, then one tap.</h2>
+  <p class="intro">TinyBridge writes the Android debugging switches for you. Android allows that only after you grant the
+  permission once from a computer with adb. Install TinyBridge on the phone and, for the watch, on the watch from Google Play
+  on the watch.</p>
+  <h3>Grant the permission once</h3>
+  <p>Connect the phone to a computer with USB debugging on and run:</p>
+  <p class="cmd">adb shell pm grant lt.vsid.tinybridge android.permission.WRITE_SECURE_SETTINGS</p>
+  <p>Do the same on the watch (connect to it with wireless debugging). The window shows <b>Change ADB settings &check; Granted</b>
+  when it is done. The permission stays until you uninstall the app.</p>
+  <div class="grid">
+    <div class="card">
+      <img class="w sm" src="img/telefonas-1.png" alt="Tiles and permissions">
+      <div><h4>Quick settings tiles</h4><p>Under <b>Quick settings tiles on this phone</b> tap <b>Add</b> next to <b>Phone ADB</b>,
+      <b>Watch ADB</b> and <b>AI API</b>. Swipe down from the top of the phone to switch them. A long press on a tile opens
+      TinyBridge.</p></div>
+    </div>
+    <div class="card tik">
+      <div><h4>What Phone ADB switches</h4><p><b>Setup &rarr; Phone ADB uses</b>: <b>USB</b>, <b>Wi-Fi</b> (wireless
+      debugging) or <b>Both</b>. The tile turns on what you pick and turns everything off.</p>
+      <p style="margin-top:2mm"><b>Auto ADB off</b> - Off, 1 h, 3 h or 5 h. A forgotten debugging switch turns itself off on
+      the phone and the watch.</p>
+      <p style="margin-top:2mm"><b>Screen stays on</b> while ADB is on, if you allow <b>Display over other apps</b>. Without it the
+      screen sleeps as usual.</p></div>
+    </div>
+  </div>
+  <h3>The watch</h3>
+  <p>The watch does what the phone tells it over Bluetooth: <b>Watch ADB</b> turns wireless debugging on or off and the watch
+  shows <b>ADB ON</b> or <b>ADB OFF</b> with a short vibration. Before turning it on, the watch brings up Wi-Fi and waits up to
+  30 seconds; if Wi-Fi does not come up, ADB stays off and the phone says so.</p>
+</section>
+<section class="page">
+  <header class="run"><span class="rl"><img src="ikona.png" alt="">TinyBridge</span><span>3</span></header>
+  <div class="kicker">AI API (Pro)</div>
+  <h2>Let your AI agent switch ADB itself.</h2>
+  <p class="intro">Your AI coding agent runs on a computer on the same Wi-Fi. TinyBridge listens on port 8765 while
+  <b>AI API</b> is on and does only what a request with the right key asks.</p>
+  <h3>Start and share</h3>
+  <p>Tap the <b>AI API</b> tile or <b>Start AI API</b> in the window. It stops with <b>Stop AI API</b> or at the <b>Auto ADB
+  off</b> time, and then turns ADB off on the phone and the watch. <b>Share with AI agent</b> opens the Android share sheet with
+  a short text for your agent: the address, the key and how to start. Paste it into the agent's chat or project instructions.
+  <b>New key</b> makes a new key; the old one stops working at once.</p>
+  <h3>What the agent can ask</h3>
+  <table class="fp">
+    <tr><th>Request (GET, key in the X-Raktas header)</th><th>What it does</th></tr>
+    <tr><td>/info</td><td>Phone and watch IP, ADB state, adb ports, lock state, all commands and rules</td></tr>
+    <tr><td>/adb?kur=telefonas|laikrodis&amp;ka=on|off|status</td><td>Turns ADB on or off on the phone or the watch</td></tr>
+    <tr><td>/nuotraukos, /nuotrauka</td><td>Lists and downloads your newest photos (Camera, Screenshots)</td></tr>
+    <tr><td>/ekranas</td><td>A screenshot of the watch, now</td></tr>
+  </table>
+  <p>Every change is visible: a vibration and a short message on the phone, and a notification with who changed it, for
+  example <b>Phone ADB on - By my-agent via AI API</b>. If the phone's IP address changes, the agent finds it again by mDNS
+  (<b>_adbtoggle._tcp</b>).</p>
+  <h3>Photos and the watch screenshot</h3>
+  <p><b>Photos for your AI agent</b> - Off, 5, 10, 20 or 50: only that many of your newest photos can be taken, and only while
+  AI API runs. TinyBridge first explains this and then asks Android for access to photos. <b>Watch screenshot</b> uses the
+  Android Accessibility service on the watch to take one screenshot per request. Tap <b>Allow</b> on the phone, read what it
+  does, and turn on <b>TinyBridge watch screenshot</b> on the watch: Settings &rarr; Accessibility &rarr; Installed apps.</p>
+</section>
+<section class="page">
+  <header class="run"><span class="rl"><img src="ikona.png" alt="">TinyBridge</span><span>4</span></header>
+  <div class="kicker">Free and Pro</div>
+  <h2>ADB switches free. AI API with Pro.</h2>
+  <p class="intro">Every new install gets <b>Pro free for 14 days</b>. Pro is a one-time <b>3.99 EUR</b> purchase on Google
+  Play, with no ads and no subscription. Turning ADB off always works, with or without Pro.</p>
+  <table class="fp">
+    <tr><th></th><th>Free</th><th>Pro</th></tr>
+    <tr><td>Phone ADB: USB, Wi-Fi or both</td><td>Yes</td><td>Yes</td></tr>
+    <tr><td>Watch ADB from the phone</td><td>Yes</td><td>Yes</td></tr>
+    <tr><td>Quick settings tiles</td><td>Yes</td><td>Yes</td></tr>
+    <tr><td>Auto ADB off, screen stays on</td><td>Yes</td><td>Yes</td></tr>
+    <tr><td>Notification settings</td><td>Yes</td><td>Yes</td></tr>
+    <tr><td>AI API: ADB on and off, /info</td><td>-</td><td>Yes</td></tr>
+    <tr><td>Newest photos for your AI agent</td><td>-</td><td>Yes</td></tr>
+    <tr><td>Watch screenshot for your AI agent</td><td>-</td><td>Yes</td></tr>
+    <tr><td>Share with AI agent</td><td>-</td><td>Yes</td></tr>
+    <tr><td>Ads</td><td>None</td><td>None</td></tr>
+  </table>
+  <p class="fine">The purchase stays with your Google account and comes back when you reinstall the app.</p>
+  <h3>Notifications</h3>
+  <p><b>Notifications on this phone</b> lets you turn off what you do not need: <b>AI agent changed ADB</b>, <b>Auto ADB off</b>
+  and <b>Updates</b>. When you switch ADB yourself, old ADB notices clear by themselves. The vibration and the short message
+  always show when ADB changes.</p>
+  <h3>Security and privacy</h3>
+  <p>ADB opens the phone or the watch to a computer. Keep the key to yourself: anyone on your Wi-Fi with it can switch ADB.
+  AI API runs only after you start it, answers only requests with the key and uses plain HTTP on your local network, without
+  encryption. Nothing goes to us: no TinyBridge account, no ads, no analytics of ours, no server of ours. The only online
+  service is Google Play Billing, for the optional Pro purchase. The full policy: <b>tinyowllabs.com/tinybridge/privacy</b></p>
+  <div class="kontaktai">
+    <div><b>Questions and ideas</b>
+      <span>hello@tinyowllabs.com</span></div>
+    <div><b>App and privacy policy</b>
+      <span>tinyowllabs.com/tinybridge</span></div>
+    <div><b>Independent developer</b>
+      <span>TinyOwl</span></div>
+  </div>
+</section>
+<script src="/tema.js?v=3"></script></body></html>
