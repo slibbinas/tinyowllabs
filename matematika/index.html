@@ -233,7 +233,7 @@ const KEY='sraige-matematika-v2';
 let stored={};try{stored=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
 let S=Object.assign({stars:0,calm:0,series:'taip',sem:1,off:{},stats:{},days:{},log:[],resume:null,classNow:{},cnMode:{},cnMeta:{},dien:{},school:{},kid:{name:'',g:'m'},seen:{},helpOn:true},stored);
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-const NM=()=>esc(S.kid.name||(BOY()?'Jonas':'Ema'));
+const NM=()=>esc(S.kid.name||(BOY()?'Vytautas':'Elena'));
 const BOY=()=>T&&T.boy!==undefined?T.boy:S.kid.g==='b';
 
 /* ---------- temos ir serijos ---------- */
@@ -909,7 +909,7 @@ function drawParent(){
  const cn=classNow();
  $('pbody').innerHTML=`<div class="top"><h2 style="margin:0">Tėvams</h2><button class="sec" id="pback" style="font-size:16px;padding:8px 14px">← Atgal</button></div>
  <h3>Vaikas</h3>
- <label>Vaiko vardas (naudojamas uždaviniuose): <input type="text" id="kname" value="${esc(S.kid.name)}" maxlength="20" placeholder="Ema"></label>
+ <label>Vaiko vardas (naudojamas uždaviniuose): <input type="text" id="kname" value="${esc(S.kid.name)}" maxlength="20" placeholder="Elena"></label>
  <label><input type="radio" name="g" value="m" ${S.kid.g==='m'?'checked':''}> Mergaitė (daržai, skanėstai, šokiai)</label>
  <label><input type="radio" name="g" value="b" ${S.kid.g==='b'?'checked':''}> Berniukas (mašinos, kamuoliai, futbolas)</label>
  <label><input type="radio" name="g" value="x" ${S.kid.g==='x'?'checked':''}> Nesvarbu (mišriai: kartais vieni, kartais kiti)</label>
