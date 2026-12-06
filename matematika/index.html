@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Sraigės matematika</title>
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="ikona-192.png">
+<link rel="apple-touch-icon" href="ikona-192.png">
+<meta name="theme-color" content="#FFF8EC">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:#FFF8EC;color:#3A2E22;font-size:20px;user-select:none}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+header h1{font-size:26px;margin:0;cursor:pointer}
+.stars{font-size:22px;background:#FFE8A3;border-radius:999px;padding:6px 16px;display:flex;align-items:center;gap:8px}
+.card{background:#fff;border-radius:20px;padding:20px;margin-bottom:16px;border:2px solid #F1E2C8;position:relative}
+button{font:inherit;border:none;border-radius:14px;padding:12px 22px;cursor:pointer;background:#E8A93A;color:#fff}
+button.sec{background:#EFE3CF;color:#5A4630}
+button:disabled{opacity:.4;cursor:default}
+.q{width:40px;height:40px;padding:0;border-radius:50%;background:#5B8FD9;color:#fff;font-size:24px;font-weight:800;flex:none;border:3px solid #fff;box-shadow:0 0 0 2px #5B8FD9}
+.big{font-size:24px;padding:18px 28px;width:100%}
+.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.topic{position:relative;border:3px solid #F1E2C8;border-radius:18px;background:#fff;padding:14px 10px;text-align:center;cursor:pointer;font-size:17px}
+.topic:hover{border-color:#E8A93A}
+.topic .ic{font-size:44px;display:block}
+.topic .m{font-size:16px;letter-spacing:2px;margin-top:4px}
+.topic .no{position:absolute;top:8px;left:10px;background:#EFE3CF;color:#5A4630;border-radius:999px;font-size:13px;padding:1px 8px}
+.topic .cls{font-size:12px;color:#B44A1E;margin-top:2px}
+.topic.past .cls{color:#2E6B3B}
+.path{display:flex;flex-wrap:wrap;align-items:center;margin:16px 0 4px;row-gap:24px}
+.pnode{position:relative;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;background:#EFE3CF;cursor:pointer;border:3px solid #fff;box-shadow:0 0 0 2px #E3D3B6}
+.pnode.m1{background:#FFD666}.pnode.m2{background:#A8DB8F}.pnode.m3{background:#4CAF50}
+.prow{position:relative;padding:22px 10px 2px;border-radius:16px;margin:4px 0;border:2px solid transparent;cursor:pointer}
+.prow.on{background:#F3F9EE;border-color:#CFE6C4}
+.plab{position:absolute;top:4px;left:12px;font-size:13px;font-weight:600;color:#8A7660}
+.prow.on .plab{color:#2E6B3B}
+.prow .path{margin:4px 0 18px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.lg{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:#5A4630}
+.lg i{width:16px;height:16px;border-radius:50%;background:#EFE3CF;box-shadow:0 0 0 2px #E3D3B6;display:inline-block}
+.lg i.m1{background:#FFD666}.lg i.m2{background:#A8DB8F}.lg i.m3{background:#4CAF50}.lg i.nw{background:#fff;box-shadow:0 0 0 3px #E0533A}
+.pnode.now{box-shadow:0 0 0 3px #E0533A}
+.pnode .pin{position:absolute;top:-22px;font-size:17px}
+.pnode .pn{position:absolute;bottom:-17px;font-size:11px;color:#8A7660}
+.plink{width:12px;height:4px;background:#E3D3B6}
+.legend{font-size:13px;color:#8A7660;margin:22px 0 0}
+.mascot{display:flex;gap:12px;align-items:flex-start;margin:12px 0 0}
+.mascot .face{font-size:44px;line-height:1}
+.bubble{background:#EAF6EE;border-radius:16px;padding:10px 14px;flex:1;min-height:48px}
+.bubble.warn{background:#FFF0D9}
+.slabel{font-size:15px;color:#8A7660;margin:14px 0 6px}
+.story{font-size:24px;line-height:1.9;margin:6px 0}
+.center{text-align:center}
+.eq{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:30px;justify-content:center;margin:12px 0 6px}
+.disp{min-width:110px;padding:4px 14px;border:3px solid #E8A93A;border-radius:14px;background:#FFFDF6;text-align:center;font-weight:700;min-height:52px}
+.disp.empty{border-style:dashed}
+.disp.right{border-color:#7CB98B;background:#E3F1E5}
+.pad{display:grid;grid-template-columns:repeat(3,72px);gap:8px;justify-content:center;margin:6px 0}
+.pad button{font-size:28px;height:60px;padding:0;background:#F6EBD8;color:#3A2E22;font-weight:700}
+.pad button.okb{background:#7CB98B;color:#fff}
+.pad.done{opacity:.35;pointer-events:none}
+.choices{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px 0}
+.choices button{background:#EFE3CF;color:#5A4630;font-size:22px;min-width:80px}
+.choices button.pick{background:#7CB98B;color:#fff}
+.step{opacity:.35;pointer-events:none;transition:opacity .3s}
+.step.on{opacity:1;pointer-events:auto}
+.pm{width:56px;height:56px;padding:0;border-radius:50%;font-size:26px;flex:none}
+.pm.minus{background:#EFE3CF;color:#5A4630}
+.steppers{display:flex;flex-direction:column;gap:10px;align-items:center;margin:10px 0}
+.steppers .row{display:flex;align-items:center;gap:12px}
+.steppers .lbl{min-width:150px;text-align:center;font-size:20px}
+.blocks{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-end;justify-content:center;min-height:90px;background:#F7F1E6;border-radius:14px;padding:14px;margin:8px 0}
+.grp{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.b100{display:grid;grid-template-columns:repeat(10,8px);gap:1px;padding:3px;background:#B9692A;border-radius:4px}
+.b100 i{width:8px;height:8px;background:#F4AE63;display:block}
+.b10{display:grid;grid-template-rows:repeat(10,11px);gap:2px;padding:3px;background:#2F5D8F;border-radius:4px}
+.b10 i{width:16px;height:11px;background:#8EC0F0;display:block}
+.ucol{flex-direction:column;align-items:flex-start;gap:4px}
+.u5{display:flex;gap:4px}
+.b1{width:20px;height:20px;background:#7CC985;border:2px solid #3E8A46;border-radius:4px;display:block}
+.plates{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:12px 0}
+.pwrap{display:flex;flex-direction:column;align-items:center;gap:6px}
+.plate{width:150px;min-height:120px;border-radius:50%;background:#fff;border:6px double #CFC6BA;box-shadow:inset 0 0 0 10px #F6F2EC;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;padding:18px;cursor:pointer;font-size:24px}
+.who{font-size:30px}
+.pile{font-size:30px;text-align:center;min-height:44px;letter-spacing:2px;background:#F7F1E6;border-radius:14px;padding:6px}
+.brow{display:flex;align-items:center;gap:10px;margin:10px 0}
+.bed{flex:1;min-height:62px;border-radius:12px;padding:8px 12px;font-size:32px;letter-spacing:3px;display:flex;align-items:center}
+.soil{background:repeating-linear-gradient(90deg,#8B5A33 0 18px,#7A4C2A 18px 22px);border:5px solid #6DB34F;border-radius:14px}
+.road{background:#6E6E6E;border-top:4px dashed #fff;border-bottom:4px dashed #fff}
+.floor{background:repeating-linear-gradient(90deg,#E9C891 0 30px,#DDB97E 30px 32px);border-radius:14px;padding:8px}
+.kids{font-size:32px;text-align:center;min-height:48px;letter-spacing:3px}
+.pairs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
+.pair{background:#fff8;border-radius:12px;padding:2px 8px;font-size:28px;border:2px solid #fff}
+.num{border:2px dashed #C9B48F;border-radius:10px;padding:0 8px;cursor:pointer}
+.num.on{background:#FFE08A;border-style:solid;border-color:#E8A93A}
+.coins{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
+.coin{position:relative;width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;cursor:pointer;border:3px solid #0002;padding:0}
+.c-g{background:#F3D27A;color:#6A4A00}.c-c{background:#D99A6C;color:#4E2A10}.c-e{background:#E5E5E5;color:#555;box-shadow:inset 0 0 0 8px #F3D27A}
+.coin .x{position:absolute;top:-6px;right:-6px;background:#E0533A;color:#fff;width:22px;height:22px;border-radius:50%;font-size:13px;line-height:22px}
+.till{min-height:84px;background:#EAF3FB;border:3px dashed #8EC0F0;border-radius:14px;padding:8px}
+.tok{font-size:34px;display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap;margin:12px 0}
+.tok button{font-size:34px;padding:4px 14px;background:#EFE3CF;color:#5A4630}
+.tok button.pick{background:#7CB98B;color:#fff}
+.grid6{display:grid;grid-template-columns:repeat(6,40px);gap:3px;justify-content:center;margin:10px 0}
+.grid6 div{width:40px;height:40px;border-radius:4px;background:#F1E8D8}
+.grid6 div.f{background:#7FB3E8}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:420px;margin:10px auto}
+.mcard{height:84px;border-radius:14px;background:#B9AEE8;display:flex;align-items:center;justify-content:center;font-size:26px;cursor:pointer;color:#fff}
+.mcard.open{background:#fff;color:#3A2E22;border:3px solid #B9AEE8}
+.mcard.done{background:#D7EEDC;color:#1F5A2C;border:3px solid #7CB98B}
+.sky{position:relative;height:340px;border-radius:16px;overflow:hidden}
+.sky.up{background:linear-gradient(#BFE3FF,#EAF6FF)}
+.sky.right{background:linear-gradient(#5FB3E0,#2E7DB8)}
+.ball{position:absolute;bottom:-100px;width:84px;height:96px;border-radius:50% 50% 46% 46%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;color:#fff;cursor:pointer;animation:rise linear forwards;text-align:center;line-height:1.1}
+.ball::after{content:"";position:absolute;bottom:-16px;left:41px;width:2px;height:16px;background:#888}
+@keyframes rise{from{bottom:-100px}to{bottom:105%}}
+.fish{position:absolute;left:-130px;height:62px;padding:0 22px 0 14px;border-radius:50% 40% 40% 50%;display:flex;align-items:center;font-size:20px;font-weight:700;color:#fff;cursor:pointer;animation:swim linear forwards;white-space:nowrap}
+.fish::after{content:"";position:absolute;right:-18px;top:13px;border-left:22px solid var(--fc);border-top:18px solid transparent;border-bottom:18px solid transparent}
+@keyframes swim{from{left:-130px}to{left:105%}}
+.ncards{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:14px 0}
+.ncards button{font-size:30px;min-width:90px;background:#FFE7A8;color:#3A2E22}
+.line{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:62px;background:#F7F1E6;border-radius:14px;padding:8px;font-size:28px;align-items:center}
+.line span{background:#7CB98B;color:#fff;border-radius:12px;padding:4px 14px}
+.tower{display:flex;flex-direction:column-reverse;align-items:center;gap:4px;min-height:120px;background:#F7F1E6;border-radius:14px;padding:10px}
+.tower button{font-size:24px;min-width:110px;background:#5B8FD9}
+.hidden{display:none !important}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.zoo{font-size:34px;letter-spacing:4px;min-height:44px}
+.locked{filter:grayscale(1);opacity:.25}
+.calm{height:20px;background:#F1E2C8;border-radius:10px;overflow:hidden}
+.calm div{height:100%;background:#9ED2A8;transition:width .5s}
+.foot{font-size:13px;color:#8A7660;text-align:center;margin-top:10px}
+.parent table{width:100%;border-collapse:collapse;font-size:15px}
+.parent th,.parent td{padding:6px 8px;border-bottom:1px solid #F1E6D4;text-align:left;vertical-align:top}
+.parent th{background:#F6EBD8;font-size:13px}
+.parent h3{font-size:18px;margin:20px 0 8px}
+.parent label{display:block;font-size:16px;margin:4px 0}
+.parent input[type=text]{font-size:18px;padding:6px 10px;border:2px solid #E0CFAF;border-radius:10px;user-select:text}
+.note{font-size:13px;color:#8A7660}
+.go{font-size:28px;padding:18px 40px;background:#F08A3C;border-radius:999px;animation:pulse 1.3s infinite;font-weight:700}
+.go .arr{display:inline-block;animation:nudge .7s infinite}
+@keyframes pulse{0%{transform:scale(1);box-shadow:0 0 0 0 #F08A3Caa}70%{transform:scale(1.08);box-shadow:0 0 0 22px #F08A3C00}100%{transform:scale(1);box-shadow:0 0 0 0 #F08A3C00}}
+@keyframes nudge{50%{transform:translateX(10px)}}
+#modal{position:fixed;inset:0;background:#3A2E2299;z-index:8;display:flex;align-items:center;justify-content:center;padding:16px}
+.mbox{background:#fff;border-radius:22px;padding:22px;max-width:520px;width:100%;max-height:90vh;overflow:auto}
+.mbox h3{margin:0 0 12px;font-size:22px}
+.hrow{display:flex;gap:12px;align-items:flex-start;margin:10px 0;font-size:18px}
+.hrow span{font-size:32px;line-height:1}
+.hrow p{margin:2px 0}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:9;overflow:hidden}
+.boom{position:absolute;left:50%;top:40%;font-size:110px;transform:translate(-50%,-50%) scale(0);animation:boom 1s ease-out forwards}
+@keyframes boom{0%{transform:translate(-50%,-50%) scale(0)}30%{transform:translate(-50%,-50%) scale(1.25) rotate(-10deg)}60%{transform:translate(-50%,-50%) scale(1) rotate(8deg)}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
+.conf{position:absolute;top:-40px;font-size:28px;animation:fall 1.4s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg)}}
+.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.wob{animation:wob .6s}
+@keyframes wob{0%,100%{transform:rotate(0)}25%{transform:rotate(-25deg)}75%{transform:rotate(25deg)}}
+.jump{animation:jump .6s}
+@keyframes jump{0%,100%{transform:translateY(0)}40%{transform:translateY(-24px) rotate(-15deg)}}
+</style>
+</head>
+<body>
+<div id="fx"></div>
+<div id="modal" class="hidden"></div>
+<div class="wrap">
+<header>
+  <h1 id="logo">🐌 Sraigės matematika</h1>
+  <div class="stars"><span id="stars">⭐ 0</span><button class="q" data-h="stars">?</button></div>
+</header>
+
+<section id="home">
+  <div class="card">
+    <button class="big" id="cont"></button>
+    <div id="path" style="margin-top:14px"></div>
+    <div class="legend"><span class="lg"><i></i>nebandyta</span><span class="lg"><i class="m1"></i>pradėta</span><span class="lg"><i class="m2"></i>sekasi</span><span class="lg"><i class="m3"></i>išmokta</span><span class="lg"><i class="nw"></i>📍 einama tema</span></div>
+    <div class="slabel" id="semtitle" style="font-size:17px;color:#5A4630;margin-top:18px"></div>
+    <div class="topics" id="topics"></div>
+  </div>
+  <div class="card">
+    <div class="top"><b>Atidumo juosta</b><button class="q" data-h="calm">?</button></div>
+    <div class="calm" style="margin-top:8px"><div id="calm"></div></div>
+    <div class="top" style="margin-top:14px"><b>Mano zoologijos sodas</b><button class="q" data-h="zoo">?</button></div>
+    <div class="zoo" id="zoo"></div>
+  </div>
+  <div class="foot"><button class="sec" id="parentBtn" style="font-size:14px;padding:8px 14px">Tėvams (laikyk nuspaudęs)</button></div>
+</section>
+
+<section id="play" class="hidden">
+  <div class="card" id="pcard">
+    <div class="top"><button class="sec" id="back" style="font-size:16px;padding:8px 14px">← Į pradžią</button><span id="round" style="font-size:15px;color:#8A7660;flex:1;text-align:right"></span><button class="q" id="phelp">?</button></div>
+    <div id="stage"></div>
+    <div class="mascot"><div class="face" id="face">🐌</div><div class="bubble" id="say"></div></div>
+  </div>
+</section>
+
+<section id="parent" class="hidden">
+  <div class="card parent" id="pbody"></div>
+</section>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const w=(n,sg,pl,gen)=>n+' '+(n%10===1&&n%100!==11?sg:(n%10===0||(n%100>=11&&n%100<=19))?gen:pl);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ROUND=5;
+const ANIMALS=['🐶','🐱','🐰','🦊','🐻','🐼','🐨','🐯','🦁','🐮','🐷','🐸','🐵','🐔','🐧','🦉','🦄','🐢','🐬','🦋','🐙','🦒','🐘','🦔'];
+
+/* ---------- būsena ---------- */
+const KEY='sraige-matematika-v2';
+let stored={};try{stored=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+let S=Object.assign({stars:0,calm:0,series:'taip',sem:1,off:{},stats:{},days:{},log:[],resume:null,classNow:{},kid:{name:'',g:'m'},seen:{},helpOn:true},stored);
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const NM=()=>esc(S.kid.name||(BOY()?'Jonas':'Ema'));
+const BOY=()=>T&&T.boy!==undefined?T.boy:S.kid.g==='b';
+
+/* ---------- temos ir serijos ---------- */
+const TOPICS={
+ sk100:{n:'Skaičiai iki 100',ic:'🧱'},sa100:{n:'Sudėtis ir atimtis iki 100',ic:'➕'},det1:{n:'Uždavinio detektyvas: + ir -',ic:'🔎'},
+ mase:{n:'Masė: svarstyklės',ic:'⚖️'},laik:{n:'Laikrodis',ic:'🕒'},daug:{n:'Daugybos eilės',ic:'🌷'},lent:{n:'Daugybos lentelė',ic:'✖️'},
+ dal:{n:'Dalink po lygiai',ic:'🍪'},lyg:{n:'Lyginiai ir nelyginiai',ic:'💃'},det2:{n:'Uždavinio detektyvas: · ir :',ic:'🕵️'},tvark:{n:'Veiksmų tvarka',ic:'🤖'},
+ sk1000:{n:'Skaičiai iki 1000',ic:'🏰'},sa1000:{n:'Sudėtis ir atimtis iki 1000',ic:'🚀'},dalys:{n:'Dalys: pusė, trečdalis...',ic:'🍕'},
+ pin:{n:'Pinigai: parduotuvė',ic:'🪙'},sek:{n:'Sekos',ic:'📿'},algo:{n:'Vėžliuko kelias: komandos',ic:'🐢'},temp:{n:'Termometras',ic:'🌡️'},
+ ilg:{n:'Liniuotė',ic:'📏'},plot:{n:'Plotas langeliais',ic:'🟦'},turis:{n:'Tūris ir erdvinės figūros',ic:'🧊'},sim:{n:'Simetrija: veidrodis',ic:'🦋'},
+ figur:{n:'Figūros ir laužtės',ic:'🔺'},diag:{n:'Diagramos',ic:'📊'},
+};
+const SERIES={
+ taip:{n:'„Taip!“',note:'I pusmečio tvarka pagal vienos 2 klasės dienyną (2026 m. rugsėjis - gruodis). Toliau - pagal NŠA ilgalaikio plano tvarką, su vadovėlio turiniu nepatikrinta.',
+  1:['sk100','sa100','det1','mase','laik','daug','lent','dal','lyg','det2','tvark'],
+  2:['sk1000','sa1000','dalys','pin','sek','algo','temp','ilg','plot','turis','sim','figur','diag'],now:'det2'},
+ mm:{n:'„Maži milžinai“',note:'Tvarka pagal NŠA ilgalaikio plano pavyzdį 2 klasei. Su „Maži milžinai“ vadovėlio turiniu nepatikrinta.',
+  1:['sk100','sa100','sk1000','sa1000','det1','daug','lent','dal','lyg','det2','tvark'],
+  2:['dalys','pin','sek','algo','mase','temp','laik','ilg','plot','turis','sim','figur','diag'],now:''},
+};
+const topicsFor=s=>SERIES[S.series][s].filter(t=>!S.off[t]);
+const order=()=>[...SERIES[S.series][1],...SERIES[S.series][2]];
+const classNow=()=>S.classNow[S.series]!==undefined?S.classNow[S.series]:SERIES[S.series].now;
+
+/* ---------- paaiškinimai ---------- */
+const HELP={
+ sk100:[['🟩','Žalias kubelis - vienas.'],['🟦','Mėlynas stulpelis - dešimt kubelių kartu.'],['➕','Kartais reikia suskaičiuoti kaladėles, kartais - pačiam sudėti skaičių mygtukais ➕ ir ➖.']],
+ sk1000:[['🟧','Oranžinė plokštė - šimtas.'],['🟦','Mėlynas stulpelis - dešimt.'],['🟩','Žalias kubelis - vienas.'],['➕','Sudėk skaičių mygtukais ➕ ir ➖ arba suskaičiuok kaladėles.']],
+ sa100:[['🔢','Atsakymą įvesk skaičių klaviatūra ekrane ir spausk ✓.'],['💡','Dešimtis skaičiuok su dešimtimis, vienetus su vienetais.']],
+ sa1000:[['🔢','Atsakymą įvesk klaviatūra ekrane ir spausk ✓.'],['💡','Šimtai su šimtais, dešimtys su dešimtimis, vienetai su vienetais.']],
+ det1:[['👆','Pirma paspausk visus skaičius sąlygoje.'],['➕','Tada pasirink veiksmą.'],['🔢','Tik tada skaičiuok ir įvesk atsakymą.']],
+ det2:[['👆','Pirma paspausk visus skaičius sąlygoje.'],['✖️','Tada pasirink veiksmą: · ar :.'],['🔢','Tik tada skaičiuok ir įvesk atsakymą.']],
+ mase:[['⚖️','Svarstyklės lygios - abiejose pusėse tiek pat kilogramų.'],['🔢','Sudėk svarelius ir įvesk atsakymą.']],
+ laik:[['🔴','Trumpoji raudona rodyklė rodo valandas.'],['🔵','Ilgoji mėlyna rodyklė rodo minutes.'],['◀▶','Rodykles suki mygtukais ◀ ir ▶.']],
+ daug:[['➕','Spausk ➕ prie eilės - atsiras vienas daiktas. ➖ - vienas dings.'],['🔢','Kai visose eilėse po lygiai, užrašyk daugybą.']],
+ lent:[['●','Taškeliai rodo eiles. Skaičiuok eilėmis.'],['🔢','Įvesk atsakymą ir spausk ✓.']],
+ dal:[['🍽️','Spausk ant lėkštės - ten nukeliaus vienas daiktas.'],['➖','Mygtukas ➖ po lėkšte grąžina vieną atgal.'],['🔢','Kai visiems po lygiai, užrašyk dalybą.']],
+ lyg:[['💃','Spausk mygtuką - du vaikai stos į porą.'],['🤔','Pažiūrėk, ar kas nors liko be poros.']],
+ tvark:[['👆','Pirma paspausk veiksmą, kurį darai pirmiausia.'],['📏','Skliaustai pirmiausia, tada · ir :, tada + ir -.']],
+ dalys:[['🍕','Suskaičiuok, į kiek lygių dalių padalyta.'],['🍽️','Kartais reikia padalyti daiktus į lėkštes.']],
+ pin:[['🪙','Spausk monetas - jos nukeliauja į kasą.'],['✕','Monetą kasoje paspaudus - ji grįžta.'],['✅','Kai suma tiksli, spausk „Mokėti“.']],
+ sek:[['🔍','Surask taisyklę: kiek pridedama ar atimama kiekvieną kartą.'],['🔢','Įvesk trūkstamą skaičių.']],
+ algo:[['⬆️','Spausk rodykles - jos sudės programą.'],['⌫','⌫ ištrina paskutinę komandą.'],['▶','„Paleisti“ - vėžliukas eis pagal programą.']],
+ temp:[['🌡️','Žiūrėk, kur baigiasi raudona linija.'],['➖','Vienas mažas brūkšnelis - 2 laipsniai.']],
+ ilg:[['📏','Žiūrėk, kur pieštukas prasideda ir kur baigiasi.'],['⚠️','Jei prasideda ne nuo 0 - atimk.']],
+ plot:[['🟦','Suskaičiuok mėlynus langelius, eilutę po eilutės.']],
+ turis:[['🧊','Suskaičiuok kubelius kiekviename bokštelyje.'],['🔺','Kartais reikia pasakyti, kaip vadinasi erdvinė figūra.']],
+ sim:[['🪞','Raudona linija - veidrodis.'],['👆','Spausk dešinės pusės langelius, kad jie atrodytų kaip veidrodyje.']],
+ figur:[['🔴','Raudoni taškai - viršūnės.'],['📐','Kraštinės - tiesios linijos tarp viršūnių.']],
+ diag:[['📊','Stulpelio aukštis rodo, kiek yra gyvūnų.'],['👉','Nuo stulpelio viršaus eik pirštu į kairę iki skaičiaus.']],
+};
+const HOMEHELP={
+ stars:['Žvaigždutės',[['⭐','Žvaigždutę gauni, kai atsakai teisingai iš pirmo karto.'],['🦊','Už kas 3 žvaigždutes zoologijos sode atsiranda naujas gyvūnas.'],['🎁','Jei per 5 uždavinius surinksi bent 3 žvaigždutes - gausi mini žaidimą.']]],
+ calm:['Atidumo juosta',[['🟩','Pailgėja, kai atsakai teisingai iš pirmo karto.'],['🐌','Sutrumpėja, jei skubi ir suklysti. Lėtai ir atidžiai - ji bus ilga.']]],
+ zoo:['Mano zoologijos sodas',[['🔒','Pilki gyvūnai dar užrakinti.'],['⭐','Kas 3 žvaigždutės atrakina vieną gyvūną.']]],
+};
+function modal(title,lines,btns){
+ const m=$('modal');
+ m.innerHTML=`<div class="mbox"><h3>${title}</h3>${lines.map(([e,t])=>`<div class="hrow"><span>${e}</span><p>${t}</p></div>`).join('')}<div class="choices">${btns.map((b,i)=>`<button data-i="${i}" class="${i?'sec':''}">${b[0]}</button>`).join('')}</div></div>`;
+ m.classList.remove('hidden');
+ m.querySelectorAll('[data-i]').forEach(x=>x.onclick=()=>{m.classList.add('hidden');const f=btns[+x.dataset.i][1];if(f)f()});
+}
+document.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{const h=HOMEHELP[b.dataset.h];modal(h[0],h[1],[['Supratau']])});
+
+/* ---------- reakcijos ---------- */
+const OK1=[['🎉','Valio! Sraigė iš džiaugsmo apsivertė kūliu!'],['🌟','Bingo! Net kriauklė sužibo!'],['🦉','Teisingai! Pelėda paplojo sparnais!'],['🕺','Super! Sraigė šoka breiką!'],['🥕','Puiku! Morkos ploja rankomis!'],['🦄','Teisingai! Vienaragis pašoko iki debesų!'],['🥳','Šaunu! Kopūsto lapas tau!']];
+const OK2=[['👍','Teisingai! Kitą kartą - iš pirmo karto?'],['🐢','Pagavai! Lėtai, bet tiksliai.'],['😊','Yra! Antras bandymas irgi skaičiuojasi.']];
+const BAD=[['🍌','Oi! Sraigė paslydo ant banano žievės.'],['🙈','Hmm, ne visai taip.'],['💨','Ups! Atsakymas pabėgo. Pagaukim jį kartu.'],['🤔','Beveik! Lėčiau, ir pagausi.'],['🦉','Ai, ne tas. Ir pelėdos kartais klysta.']];
+let actx=null;
+function tone(fs,dur){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();let t=actx.currentTime;fs.forEach(f=>{const o=actx.createOscillator(),g=actx.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+dur);t+=dur*.8})}catch(e){}}
+function say(t,warn){const b=$('say');b.textContent=t;b.className='bubble'+(warn?' warn':'')}
+function anim(el,c){if(!el)return;el.classList.remove(c);void el.offsetWidth;el.classList.add(c)}
+function boom(e){const d=document.createElement('div');d.className='boom';d.textContent=e;$('fx').appendChild(d);setTimeout(()=>d.remove(),1100)}
+function confetti(){const set=['🎉','⭐','🌟','✨','🍬','🎈'];for(let i=0;i<16;i++){const d=document.createElement('div');d.className='conf';d.textContent=pick(set);d.style.left=rnd(2,96)+'%';d.style.animationDelay=(Math.random()*.4)+'s';$('fx').appendChild(d);setTimeout(()=>d.remove(),2000)}}
+
+/* ---------- uždavinio eiga ---------- */
+let G=null,T=null,PAD=null,lastMini=null;
+function record(ok1){
+ const st=S.stats[G.t]=S.stats[G.t]||{n:0,ok1:0,last:''};st.n++;if(ok1)st.ok1++;st.last=today();
+ const d=S.days[today()]=S.days[today()]||{n:0,ok1:0};d.n++;if(ok1)d.ok1++;
+}
+function miss(hint,given){
+ T.missed=true;S.log.unshift({d:today(),t:G.t,q:T.q,a:String(given??''),c:String(T.c??'')});S.log=S.log.slice(0,60);save();
+ const [e,p]=pick(BAD);boom(e);tone([220,180],.18);anim($('pcard'),'shake');anim($('face'),'wob');
+ say(p+' '+hint,true);
+}
+function success(extra){
+ if(T.done)return;T.done=true;PAD=null;
+ const ok1=!T.missed;record(ok1);
+ if(ok1){G.ok1++;S.stars++;S.calm=Math.min(10,S.calm+1)}else S.calm=Math.max(0,S.calm-1);
+ save();$('stars').textContent='⭐ '+S.stars;anim($('stars'),'jump');anim($('face'),'jump');
+ const [e,p]=ok1?pick(OK1):pick(OK2);boom(e);if(ok1)confetti();tone(ok1?[523,659,784]:[523,659],.16);
+ let msg=p+(extra?' '+extra:'');if(ok1&&S.stars%3===0)msg+=' Naujas gyvūnas zoologijos sode!';say(msg);
+ const nb=document.createElement('div');nb.className='center';nb.style.marginTop='14px';
+ nb.innerHTML=`<button id="next" class="go">${G.i<ROUND?pick(['Pirmyn!','Kitas nuotykis!','Dar vieną!','Šaunam toliau!','Kitas!'])+' <span class="arr">➜</span>':'Baigti 🏆'}</button>`;$('stage').appendChild(nb);
+ setTimeout(()=>{const n=$('next');if(n){n.focus({preventScroll:true});n.scrollIntoView({behavior:'smooth',block:'center'})}},300);
+ $('next').onclick=()=>G.i<ROUND?nextTask():roundEnd();
+}
+function startTopic(t,i){
+ const go=()=>{G={t,i:i||0,ok1:0};show('play');nextTask()};
+ if(S.helpOn&&!S.seen[t]){S.seen[t]=1;save();modal(`${TOPICS[t].ic} Kaip žaisti: ${TOPICS[t].n}`,HELP[t],[['Supratau, pradedam! ▶',go],['Praleisti',go]])}else go();
+}
+function nextTask(){
+ G.i++;S.resume={t:G.t,i:G.i-1};save();
+ T={missed:false,done:false,q:'',c:'',boy:S.kid.g==='b'||(S.kid.g==='x'&&Math.random()<.5)};PAD=null;
+ $('round').textContent=`${TOPICS[G.t].ic} ${TOPICS[G.t].n} · ${G.i} iš ${ROUND}`;$('phelp').classList.remove('hidden');
+ $('stage').innerHTML='';say('');GEN[G.t]();
+}
+function roundEnd(){
+ S.resume={t:G.t,i:0};save();const k=G.ok1;
+ $('round').textContent=TOPICS[G.t].n;
+ $('stage').innerHTML=`<div class="center"><div style="font-size:60px">${'⭐'.repeat(k)||'🐌'}</div>
+ <p class="story">Iš pirmo karto: <b>${k} iš ${ROUND}</b></p>
+ <div class="choices">${k>=3?'<button id="bonus" class="go">🎁 Premija: mini žaidimas</button>':''}</div>
+ <div class="choices"><button id="again" class="sec">Dar kartą</button><button id="home2" class="sec">Į pradžią</button></div></div>`;
+ say(k===ROUND?'Visi iš pirmo karto! Tikras skaičių čempionas!':k>=3?'Gerai padirbėta! Užsidirbai premiją.':'Ramiai ir lėtai - ir kitą kartą bus daugiau žvaigždučių.');
+ if(k>=3){confetti();$('bonus').onclick=playMini}
+ $('again').onclick=()=>startTopic(G.t);$('home2').onclick=()=>show('home');
+}
+$('phelp').onclick=()=>{if(G&&HELP[G.t])modal(`${TOPICS[G.t].ic} Kaip žaisti: ${TOPICS[G.t].n}`,HELP[G.t],[['Supratau']])};
+
+/* ---------- pagalbinės dalys ---------- */
+function add(html){const d=document.createElement('div');d.innerHTML=html;$('stage').appendChild(d);return d}
+function ask(label,correct,hint,after,unit){
+ T.c=correct;
+ const d=add(`<div class="eq">${label} <span class="disp empty">&nbsp;</span>${unit?`<span>${unit}</span>`:''}</div>
+ <div class="pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join('')}<button data-k="del" class="sec">⌫</button><button data-k="0">0</button><button data-k="ok" class="okb">✓</button></div>`);
+ const disp=d.querySelector('.disp');let v='',n=0,dead=false;
+ const draw=()=>{disp.innerHTML=v||'&nbsp;';disp.classList.toggle('empty',!v)};
+ const check=()=>{if(dead)return;if(v===''){say('Pirma įvesk atsakymą.',true);anim(disp,'shake');return}
+  if(+v===correct){dead=true;d.querySelector('.pad').classList.add('done');disp.classList.add('right');(after||success)()}
+  else{n++;miss(hint(n,+v),v);anim(disp,'shake');v='';draw()}};
+ const key=k=>{if(dead)return;if(k==='del')v=v.slice(0,-1);else if(k==='ok'){check();return}else if(v.length<4)v=(v==='0'?'':v)+k;draw()};
+ d.querySelectorAll('.pad button').forEach(b=>b.onclick=()=>key(b.dataset.k));
+ PAD={key};return d;
+}
+function choose(opts,correct,hint,after){
+ T.c=correct;
+ const d=add(`<div class="choices">${opts.map(o=>`<button>${o}</button>`).join('')}</div>`);
+ d.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  if(b.textContent===String(correct)){d.querySelectorAll('button').forEach(x=>{x.disabled=true;x.classList.toggle('pick',x===b)});(after||success)()}
+  else miss(typeof hint==='function'?hint(b.textContent):hint,b.textContent)});
+ return d;
+}
+function step(html){const d=add(`<div class="step">${html}</div>`);return d.firstChild}
+
+/* ---------- uždavinių generatoriai ---------- */
+const GEN={};
+
+function blocksHTML(h,t,u){
+ const hund='<div class="b100">'+'<i></i>'.repeat(100)+'</div>',ten='<div class="b10">'+'<i></i>'.repeat(10)+'</div>';
+ let uh='';for(let i=0;i<u;i+=5)uh+=`<div class="u5">${'<i class="b1"></i>'.repeat(Math.min(5,u-i))}</div>`;
+ return (h?`<div class="grp">${hund.repeat(h)}</div>`:'')+(t?`<div class="grp">${ten.repeat(t)}</div>`:'')+(u?`<div class="grp ucol">${uh}</div>`:'')||'<span class="note">Kol kas tuščia</span>';
+}
+function placeTask(max){
+ const n=max===100?rnd(11,99):rnd(101,999);const h=Math.floor(n/100),t=Math.floor(n/10)%10,u=n%10;
+ if(Math.random()<.5){
+  T.q=`Kokį skaičių rodo kaladėlės? (${n})`;
+  add(`<p class="story center">Kokį skaičių rodo kaladėlės?</p><div class="blocks">${blocksHTML(h,t,u)}</div>`);
+  ask('',n,k=>k===1?'Suskaičiuok atskirai: kiek šimtų, kiek dešimčių, kiek vienetų.':`Čia ${h?h+' šimtai, ':''}${t} dešimtys ir ${u} vienetai.`);
+  say(max>100?'Pirma suskaičiuok šimtus, tada dešimtis, tada vienetus.':'Pirma suskaičiuok dešimtis, tada vienetus.');
+ }else{
+  T.q=`Sudėk skaičių ${n} iš kaladėlių`;T.c=n;const c=[0,0,0];
+  const kinds=[['🟧 šimtai',9],['🟦 dešimtys',12],['🟩 vienetai',9]].map((x,i)=>[...x,i]).filter(x=>max>100||x[2]>0);
+  add(`<p class="story center">Sudėk skaičių <b>${n}</b> iš kaladėlių.</p><div class="blocks" id="bl"></div>
+  <div class="steppers">${kinds.map(([l,m,i])=>`<div class="row"><button class="pm minus" data-k="${i}" data-d="-1">➖</button><span class="lbl">${l}</span><button class="pm" data-k="${i}" data-d="1">➕</button></div>`).join('')}</div>
+  <div class="center"><button id="ok">Tikrinti</button></div>`);
+  const draw=()=>$('bl').innerHTML=blocksHTML(...c);
+  document.querySelectorAll('.steppers .pm').forEach(b=>b.onclick=()=>{const k=+b.dataset.k,d=+b.dataset.d,lim=kinds.find(x=>x[2]===k)[1];c[k]=Math.max(0,Math.min(lim,c[k]+d));draw()});
+  $('ok').onclick=()=>{if(c[0]===h&&c[1]===t&&c[2]===u){$('ok').disabled=true;success(`${n} = ${h?h*100+' + ':''}${t*10} + ${u}`)}
+   else miss(c[0]!==h?`Patikrink šimtus: skaičiuje ${n} jų yra ${h}.`:c[1]!==t?`Patikrink dešimtis: skaičiuje ${n} jų yra ${t}.`:`Patikrink vienetus: skaičiuje ${n} jų yra ${u}.`,c[0]*100+c[1]*10+c[2])};
+  draw();say('➕ prideda, ➖ nuima. Pradėk nuo didžiausių kaladėlių.');
+ }
+}
+GEN.sk100=()=>placeTask(100);
+GEN.sk1000=()=>placeTask(1000);
+
+function addSub(max){
+ let a,b,op;
+ if(Math.random()<.5){op='+';a=Math.round(rnd(max/10,max*.7));b=Math.round(rnd(max/20,max-a))}else{op='-';a=Math.round(rnd(max*.3,max));b=Math.round(rnd(max/20,a-1))}
+ const r=op==='+'?a+b:a-b;T.q=`${a} ${op} ${b}`;
+ const parts=x=>max>100?`${Math.floor(x/100)*100}, ${Math.floor(x/10)%10*10} ir ${x%10}`:`${Math.floor(x/10)*10} ir ${x%10}`;
+ add(`<p class="story center">Apskaičiuok</p>`);
+ ask(`${a} ${op} ${b} =`,r,k=>k===1?`Išskaidyk: ${a} = ${parts(a)}, ${b} = ${parts(b)}.`:max>100?'Šimtai su šimtais, dešimtys su dešimtimis, vienetai su vienetais.':'Dešimtys su dešimtimis, vienetai su vienetais.');
+ say(op==='+'?'Sudedant atsakymas bus didesnis už '+a+'.':'Atimant atsakymas bus mažesnis už '+a+'.');
+}
+GEN.sa100=()=>addSub(100);
+GEN.sa1000=()=>addSub(1000);
+
+/* detektyvas */
+const ST1=[
+ ()=>{const a=rnd(25,70),b=rnd(5,25);return{t:`Bibliotekoje buvo ${w(a,'knyga','knygos','knygų')}. Atvežė dar ${w(b,'knygą','knygas','knygų')}. Kiek knygų dabar bibliotekoje?`,n:[a,b],op:'+',ans:a+b,ex:`${a} + ${b}`,why:{'-':'Atvežė DAR. Knygų pasidarė daugiau ar mažiau?','·':'Ar kelis kartus po tiek pat? Ne, tik vieną kartą atvežė.',':':'Niekas nieko nedalija.'}}},
+ ()=>{const a=rnd(30,80),b=rnd(5,25);return{t:`Ant laido tupėjo ${w(a,'paukštis','paukščiai','paukščių')}. ${w(b,'paukštis','paukščiai','paukščių')} nuskrido. Kiek paukščių liko?`,n:[a,b],op:'-',ans:a-b,ex:`${a} - ${b}`,why:{'+':'Paukščiai nuskrido. Jų liko daugiau ar mažiau?','·':'Ar kelis kartus po tiek pat? Ne.',':':'Niekas nieko nedalija po lygiai.'}}},
+ ()=>{const a=rnd(30,60),b=rnd(10,a-5);return{t:`${NM()} turi ${w(a,'lipduką','lipdukus','lipdukų')}, o ${BOY()?'jo draugas':'jos draugė'} - ${w(b,'lipduką','lipdukus','lipdukų')}. Keliais lipdukais daugiau turi ${NM()}?`,n:[a,b],op:'-',ans:a-b,ex:`${a} - ${b}`,why:{'+':'Klausia, KELIAIS DAUGIAU. Reikia rasti skirtumą, ne sudėti.','·':'Nieko nedauginam. Reikia palyginti du skaičius.',':':'Nieko nedalijam. Reikia rasti skirtumą.'}}},
+ ()=>{const a=rnd(12,40),b=rnd(5,30);return{t:`Pirmą dieną sraigė nušliaužė ${a} cm, o antrą - ${b} cm. Kiek centimetrų sraigė nušliaužė per abi dienas?`,n:[a,b],op:'+',ans:a+b,ex:`${a} + ${b}`,why:{'-':'Per abi dienas kartu. Kelias ilgėja ar trumpėja?','·':'Ar abi dienas po tiek pat? Ne.',':':'Nieko nedalijam.'}}},
+];
+const ST2=[
+ ()=>{const a=rnd(2,5),b=rnd(2,6);return{t:`${NM()} turi ${a} maišelius. Kiekviename maišelyje po ${b} ${BOY()?'kamuoliukus':'saldainius'}. Kiek ${BOY()?'kamuoliukų':'saldainių'} iš viso?`,n:[a,b],op:'·',ans:a*b,ex:`${a} · ${b}`,why:{'+':'Sudėtų tik du skaičius. O čia keli maišeliai po tiek pat.','-':'Ar sumažėjo? Ne, klausia, kiek iš viso.',':':'Ar ką nors dalijam? Ne, maišeliai jau pilni po tiek pat.'}}},
+ ()=>{const k=rnd(2,5),q=rnd(2,6),n=k*q;return{t:`${w(n,'sausainį','sausainius','sausainių')} mama padalijo ${k} vaikams po lygiai. Po kiek sausainių gavo kiekvienas vaikas?`,n:[n,k],op:':',ans:q,ex:`${n} : ${k}`,why:{'+':'Ar sausainių atsirado daugiau? Ne, juos dalijo.','-':'Atimtis netinka: dalijama po lygiai keliems vaikams.','·':'Daugyba padidintų. O kiekvienas gauna dalį.'}}},
+ ()=>{const b=rnd(2,5),q=rnd(2,6),n=b*q;return{t:`${w(n,'obuolį','obuolius','obuolių')} sudėjo į krepšelius po ${b}. Kiek krepšelių prireikė?`,n:[n,b],op:':',ans:q,ex:`${n} : ${b}`,why:{'+':'Obuolių nedaugėja, juos skirsto į krepšelius.','-':`Pagalvok: kiek kartų po ${b} telpa į ${n}?`,'·':'Krepšelių bus mažiau negu obuolių. Daugyba duotų daugiau.'}}},
+ ()=>{const a=rnd(3,6),b=rnd(2,4);return{t:`Vienas vabalas turi ${a} kojas. Kiek kojų turi ${b} tokie vabalai?`,n:[a,b],op:'·',ans:a*b,ex:`${b} · ${a}`,why:{'+':'Vabalų keli, ir kiekvienas po tiek pat kojų.','-':'Kojų nedingsta. Klausia, kiek iš viso.',':':'Nieko nedalijam, vabalai sveiki!'}}},
+];
+function detective(list){
+ const s=pick(list)();T.q=s.t;let html=s.t;
+ s.n.forEach(x=>{html=html.replace(new RegExp('(^|[^\\d>])('+x+')(?![\\d<])'),(m,p,d)=>p+`<span class="num">${d}</span>`)});
+ add(`<p class="story">${html}</p><div class="slabel">1. Detektyve, surask ir paspausk visus skaičius</div>`);
+ const s2=step(`<div class="slabel">2. Kokį veiksmą darysim?</div><div class="tok">${['+','-','·',':'].map(o=>`<button data-o="${o}">${o}</button>`).join('')}</div>`);
+ const s3=step('<div class="slabel">3. Apskaičiuok</div>');
+ say('Detektyvas skaito sąlygą iki galo. Tik tada skaičiuoja.');
+ const nums=[...document.querySelectorAll('.num')];
+ nums.forEach(e=>e.onclick=()=>{e.classList.toggle('on');if(nums.every(x=>x.classList.contains('on'))){s2.classList.add('on');say('Skaičiai rasti! Perskaityk klausimą dar kartą ir pasirink veiksmą.')}});
+ s2.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{
+  const o=b.dataset.o;T.c=s.op;
+  if(o!==s.op){miss(s.why[o],o);return}
+  s2.querySelectorAll('button').forEach(x=>{x.disabled=true;x.classList.toggle('pick',x===b)});
+  s3.classList.add('on');say('Teisingas veiksmas! Dabar skaičiuok.');
+  s3.appendChild(ask(`${s.ex} =`,s.ans,k=>k===1?'Skaičiuok dar kartą lėtai, gali padėti ant popieriaus.':'Pabandyk dešimtis ir vienetus atskirai.'));
+ });
+}
+GEN.det1=()=>detective(ST1);
+GEN.det2=()=>detective(ST2);
+
+/* masė */
+GEN.mase=()=>{
+ const item=pick([['🍉','arbūzas','arbūzo'],['🎃','moliūgas','moliūgo'],['🐶','šuniukas','šuniuko'],['🎒','kuprinė','kuprinės']]);
+ const ws=shuffle([1,2,5,10]).slice(0,rnd(2,3)).sort((a,b)=>b-a);const sum=ws.reduce((a,b)=>a+b,0);
+ const extra=Math.random()<.3&&sum>3?1:0;const ans=sum-extra;
+ T.q=`Svarstyklės: ${item[1]}${extra?' + 1 kg':''} = ${ws.join(' + ')} kg`;
+ add(`<p class="story">Svarstyklės lygios. Kiek kilogramų sveria ${item[1]}?</p>
+ <div style="display:flex;justify-content:center;gap:30px;align-items:flex-end;margin:10px 0">
+ <div class="center"><div style="font-size:54px">${item[0]}${extra?'<span style="font-size:20px;background:#666;color:#fff;border-radius:8px;padding:4px 8px">1 kg</span>':''}</div><div style="width:150px;height:12px;background:#8A7660;border-radius:6px"></div></div>
+ <div style="font-size:44px">⚖️</div>
+ <div class="center"><div style="display:flex;gap:4px;justify-content:center;align-items:flex-end">${ws.map(x=>`<span style="font-size:18px;background:#555;color:#fff;border-radius:8px;padding:${8+x}px 8px">${x} kg</span>`).join('')}</div><div style="width:150px;height:12px;background:#8A7660;border-radius:6px;margin-top:4px"></div></div></div>`);
+ ask(`${item[1]} =`,ans,()=>extra?`Dešinėje ${ws.join(' + ')} = ${sum} kg. Bet kairėje prie ${item[2]} dar 1 kg svarelis!`:`Sudėk visus svarelius: ${ws.join(' + ')}.`,null,'kg');
+ say(extra?'Atidžiai: pažiūrėk, kas yra abiejose pusėse.':'Svarstyklės lygios - abiejose pusėse tiek pat.');
+};
+
+/* laikrodis */
+function clockSVG(h,m){
+ let s=`<svg viewBox="0 0 200 200" width="200" height="200"><circle cx="100" cy="100" r="92" fill="#fff" stroke="#8A7660" stroke-width="5"/>`;
+ for(let i=0;i<60;i++){const a=i*6*Math.PI/180,r1=i%5?84:78;s+=`<line x1="${100+r1*Math.sin(a)}" y1="${100-r1*Math.cos(a)}" x2="${100+88*Math.sin(a)}" y2="${100-88*Math.cos(a)}" stroke="#8A7660" stroke-width="${i%5?1:3}"/>`}
+ for(let i=1;i<=12;i++){const a=i*30*Math.PI/180;s+=`<text x="${100+66*Math.sin(a)}" y="${107-66*Math.cos(a)}" text-anchor="middle" font-size="18" fill="#3A2E22">${i}</text>`}
+ const ha=((h%12)*30+m*.5)*Math.PI/180,ma=m*6*Math.PI/180;
+ s+=`<line x1="100" y1="100" x2="${100+45*Math.sin(ha)}" y2="${100-45*Math.cos(ha)}" stroke="#D0603A" stroke-width="7" stroke-linecap="round"/>`;
+ s+=`<line x1="100" y1="100" x2="${100+75*Math.sin(ma)}" y2="${100-75*Math.cos(ma)}" stroke="#3A6FB0" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="100" r="6" fill="#3A2E22"/></svg>`;
+ return s;
+}
+const fmt=(h,m)=>`${h}:${String(m).padStart(2,'0')}`;
+GEN.laik=()=>{
+ const h=rnd(1,12),m=pick([0,0,15,30,30,45,5,10,20,25,35,40,50,55]);
+ if(Math.random()<.5){
+  T.q=`Nustatyk ${fmt(h,m)}`;T.c=fmt(h,m);let ch=12,cm=0;
+  add(`<p class="story center">Nustatyk laikrodį: <b>${fmt(h,m)}</b></p><div class="center" id="clk"></div>
+  <div class="steppers"><div class="row"><button class="pm minus" data-a="h-">◀</button><span class="lbl" style="color:#D0603A">valandos</span><button class="pm" data-a="h+">▶</button></div>
+  <div class="row"><button class="pm minus" data-a="m-">◀</button><span class="lbl" style="color:#3A6FB0">minutės</span><button class="pm" data-a="m+">▶</button></div></div>
+  <div class="center"><button id="ok">Tikrinti</button></div>`);
+  const draw=()=>$('clk').innerHTML=clockSVG(ch,cm);draw();
+  document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const a=b.dataset.a;if(a==='h+')ch=ch%12+1;if(a==='h-')ch=(ch+10)%12+1;if(a==='m+')cm=(cm+5)%60;if(a==='m-')cm=(cm+55)%60;draw()});
+  $('ok').onclick=()=>{if(ch===h&&cm===m){$('ok').disabled=true;success()}else miss(ch!==h?`Trumpoji raudona rodyklė rodo valandas. Reikia ${h}.`:`Ilgoji mėlyna rodyklė rodo minutes. ${m} min - tai ${m/5} žingsniai po 5.`,fmt(ch,cm))};
+  say('Pirma valandos (trumpoji rodyklė), tada minutės (ilgoji).');
+ }else{
+  T.q=`Kiek valandų rodo laikrodis? (${fmt(h,m)})`;
+  const opts=[...new Set([fmt(h,m),fmt(h%12+1,m),fmt(h,(m+30)%60),fmt((m/5)||12,h*5%60)])].slice(0,3);
+  if(!opts.includes(fmt(h,m)))opts[0]=fmt(h,m);
+  add(`<p class="story center">Kiek valandų rodo laikrodis?</p><div class="center">${clockSVG(h,m)}</div>`);
+  choose(shuffle(opts),fmt(h,m),'Trumpoji raudona rodyklė - valandos, ilgoji mėlyna - minutės.');
+  say('Pirma pažiūrėk į trumpąją rodyklę.');
+ }
+};
+
+/* daugyba */
+GEN.daug=()=>{
+ const r=rnd(2,5),c=rnd(2,5),boy=BOY(),it=boy?pick(['🚗','🚙','🚌','🚜','🏎️']):pick(['🌷','🌻','🌼','🍓','🥕']);let rows=Array(r).fill(0),done=false;
+ T.q=`${r} eilės po ${c}`;T.c=r*c;
+ add(`<p class="story">${boy?`Automobilių aikštelėje yra <b>${r}</b> eilės. Į kiekvieną eilę pastatyk po <b>${c}</b> ${it}.`:`Darže yra <b>${r}</b> lysvės. Į kiekvieną lysvę pasodink po <b>${c}</b> ${it}.`}</p>
+ <div class="slabel">1. ➕ - ${boy?'atvažiuoja':'pasodini'} vieną, ➖ - ${boy?'išvažiuoja':'išrauni'} vieną.</div><div id="rows"></div>`);
+ const s2=step('');
+ function draw(){
+  $('rows').innerHTML=rows.map((b,i)=>`<div class="brow"><button class="pm minus" data-u="${i}">➖</button><div class="bed ${boy?'road':'soil'}">${it.repeat(b)}</div><button class="pm" data-i="${i}">➕</button></div>`).join('');
+  document.querySelectorAll('#rows [data-i]').forEach(e=>e.onclick=()=>{const i=+e.dataset.i;if(rows[i]<8)rows[i]++;draw();check()});
+  document.querySelectorAll('#rows [data-u]').forEach(e=>e.onclick=()=>{const i=+e.dataset.u;if(rows[i]>0)rows[i]--;draw();check()});
+ }
+ function check(){
+  if(done)return;
+  if(rows.some(b=>b>c)){say(`Vienoje eilėje per daug. Reikia po ${c}.`,true);return}
+  if(rows.every(b=>b===c)){done=true;say(boy?'Aikštelė pilna! Dabar suskaičiuok, kiek iš viso.':'Daržas pasodintas! Dabar suskaičiuok, kiek iš viso.');s2.classList.add('on');
+   document.querySelectorAll('#rows .pm').forEach(b=>b.disabled=true);
+   s2.innerHTML=`<div class="slabel">2. Sudėtis tą patį parodo ilgiau, daugyba - trumpiau</div><div class="eq" style="font-size:22px;color:#8A7660">${Array(r).fill(c).join(' + ')}</div>`;
+   s2.appendChild(ask(`${r} · ${c} =`,r*c,k=>k===1?`Skaičiuok po ${c}: ${c}, ${2*c}, ...`:`Skaičiuok po ${c}: ${Array.from({length:r},(_,i)=>(i+1)*c).join(', ')}. Paskutinis ir yra atsakymas.`))}
+ }
+ draw();say(boy?'Statyk ramiai ir skaičiuok kiekvieną.':'Sodink ramiai ir skaičiuok kiekvieną.');
+};
+GEN.lent=()=>{
+ const a=rnd(2,10),b=rnd(2,10);T.q=`${a} · ${b}`;
+ add(`<p class="story center">Daugybos lentelė</p><div class="center" style="font-size:20px;line-height:1.15;letter-spacing:4px">${Array(a).fill('●'.repeat(b)).join('<br>')}</div><p class="note center">${a} eilės po ${b}</p>`);
+ ask(`${a} · ${b} =`,a*b,k=>k===1?`Skaičiuok po ${b}: ${b}, ${2*b}, ${3*b}...`:`${Array.from({length:a},(_,i)=>(i+1)*b).join(', ')}`);
+ say('Neskubėk. Jei nežinai mintinai - skaičiuok eilutėmis.');
+};
+
+/* dalyba ir dalys su lėkštėmis */
+function sharePlates(n,k,text,eqLabel,extra){
+ const q=n/k,friends=['🐶','🐱','🐰','🦊','🐻','🐼','🐨','🐯'].slice(0,k),food=BOY()?pick(['⚽','🚗','🦖','🏀']):pick(['🍪','🍓','🍬','🧁']);let pile=n,pl=Array(k).fill(0),done=false;
+ T.c=q;
+ add(`<p class="story">${text}</p><div class="slabel">1. Spausk ant lėkštės - ten nukeliaus vienas. ➖ po lėkšte - grąžina vieną atgal.</div><div class="pile" id="pile"></div><div class="plates" id="plates"></div>`);
+ const s2=step('<div class="slabel">2. Užrašyk atsakymą</div>');
+ function draw(){
+  $('pile').textContent=pile?food.repeat(pile):'Krūvelė tuščia';
+  $('plates').innerHTML=pl.map((c,i)=>`<div class="pwrap"><div class="who">${friends[i]}</div><div class="plate" data-i="${i}">${food.repeat(c)}</div><button class="pm minus" data-r="${i}" ${done?'disabled':''}>➖</button></div>`).join('');
+  document.querySelectorAll('.plate').forEach(p=>p.onclick=()=>{if(done)return;const i=+p.dataset.i;if(!pile){say('Nebeliko. Pažiūrėk, ar visiems po lygiai.',true);return}pl[i]++;pile--;draw();check()});
+  document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{if(done)return;const i=+b.dataset.r;if(pl[i]>0){pl[i]--;pile++;draw()}});
+ }
+ function check(){
+  if(pile)return;
+  if(pl.every(c=>c===q)){done=true;draw();say('Visiems po lygiai! Dabar užrašyk.');s2.classList.add('on');
+   s2.appendChild(ask(eqLabel,q,k=>k===1?'Suskaičiuok, kiek yra vienoje lėkštėje.':`Vienoje lėkštėje yra ${q}.`,()=>success(extra)))}
+  else say('Ar visiems po lygiai? Paspausk ➖ po lėkšte, kurioje per daug.',true);
+ }
+ draw();say('Neskubam. Dėk po vieną, kaip dalintum tikrus daiktus.');
+}
+GEN.dal=()=>{const k=rnd(2,4),q=rnd(2,6),n=k*q;T.q=`${n} : ${k}`;const word=BOY()?w(n,'žaislą','žaislus','žaislų'):w(n,'skanėstą','skanėstus','skanėstų');
+ sharePlates(n,k,`${word} reikia padalyti ${k} draugams <b>po lygiai</b>.`,`${n} : ${k} =`,`Patikrink atvirkščiai: ${q} · ${k} = ${n}.`)};
+
+/* lyginiai */
+GEN.lyg=()=>{
+ const n=rnd(5,17),boy=BOY(),kid=boy?'👦':'👧';let left=n,pairs=0;T.q=`${n}: lyginis ar nelyginis?`;
+ add(`<p class="story">${boy?'Futbolo treniruotėje':'Šokių pamokoje'} yra <b>${n}</b> ${kid}. Ar visi gaus porą?</p><div class="floor"><div class="kids" id="kids"></div><div class="pairs" id="prs"></div></div><div class="center" style="margin-top:10px"><button id="pr">Sustatyk porą ${boy?'⚽':'💃'}</button></div>`);
+ const s2=step('<div class="slabel">2. Skaičius '+n+' yra...</div>');
+ const draw=()=>{$('kids').textContent=kid.repeat(left)||' ';$('prs').innerHTML=`<span class="pair">${kid}${kid}</span>`.repeat(pairs)};
+ $('pr').onclick=()=>{if(left>=2){left-=2;pairs++;draw()}if(left<2){$('pr').disabled=true;say(left?'Vienas liko be poros!':'Visi turi porą!');s2.classList.add('on');
+  s2.appendChild(choose(['lyginis','nelyginis'],n%2?'nelyginis':'lyginis',n%2?'Pažiūrėk: vienas liko be poros. Toks skaičius - nelyginis.':'Visi gavo porą, niekas neliko vienas. Toks skaičius - lyginis.',()=>success(n%2?`${n} - nelyginis: vienas lieka be poros.`:`${n} - lyginis: visi poromis.`)))}};
+ draw();say('Spausk mygtuką ir sudėk visus poromis.');
+};
+
+/* veiksmų tvarka */
+GEN.tvark=()=>{
+ const f=pick([
+  ()=>{const a=rnd(2,20),b=rnd(2,5),c=rnd(2,5);return{t:[a,'+',b,'·',c],first:3,mid:b*c,ans:a+b*c}},
+  ()=>{const b=rnd(2,5),c=rnd(2,5),a=b*c+rnd(1,20);return{t:[a,'-',b,'·',c],first:3,mid:b*c,ans:a-b*c}},
+  ()=>{const a=rnd(2,5),b=rnd(2,5),c=rnd(2,20);return{t:[a,'·',b,'+',c],first:1,mid:a*b,ans:a*b+c}},
+  ()=>{const b=rnd(2,5),q=rnd(2,6),a=b*q,c=rnd(1,20);return{t:[a,':',b,'+',c],first:1,mid:q,ans:q+c}},
+  ()=>{const a=rnd(2,8),b=rnd(2,8),c=rnd(2,4);return{t:['(',a,'+',b,')','·',c],first:2,mid:a+b,ans:(a+b)*c}},
+  ()=>{const a=rnd(10,30),b=rnd(2,9),c=rnd(2,9);return{t:[a,'-',b,'+',c],first:1,mid:a-b,ans:a-b+c}},
+ ])();
+ T.q=f.t.join(' ');
+ add(`<p class="story center">Kurį veiksmą darai pirmiausia? Paspausk jį.</p><div class="tok">${f.t.map((x,i)=>typeof x==='string'&&'+-·:'.includes(x)?`<button data-i="${i}">${x}</button>`:`<span>${x}</span>`).join('')}</div>`);
+ const s2=step('<div class="slabel">2. Apskaičiuok visą reiškinį</div>');
+ say('Pirma skliaustai, tada · ir :, tada + ir -. Jei tik + ir -, eik iš kairės.');
+ document.querySelectorAll('.tok [data-i]').forEach(b=>b.onclick=()=>{
+  if(+b.dataset.i!==f.first){miss(f.t.includes('(')?'Pirma tai, kas skliaustuose!':f.t.some(x=>x==='·'||x===':')?'Daugyba ir dalyba eina pirmiau negu sudėtis ir atimtis.':'Kai tik + ir -, skaičiuok iš kairės į dešinę.',b.textContent);return}
+  document.querySelectorAll('.tok button').forEach(x=>{x.disabled=true;x.classList.toggle('pick',x===b)});
+  s2.classList.add('on');say(`Teisingai! Tas veiksmas duoda ${f.mid}. Dabar baik skaičiuoti.`);
+  s2.appendChild(ask(`${f.t.join(' ')} =`,f.ans,()=>`Pirmo veiksmo atsakymas ${f.mid}. Įrašyk jį vietoj to veiksmo ir baik.`));
+ });
+};
+
+/* dalys */
+function pizza(k){let s=`<svg viewBox="0 0 200 200" width="180" height="180">`;
+ for(let i=0;i<k;i++){const a1=i*2*Math.PI/k-Math.PI/2,a2=(i+1)*2*Math.PI/k-Math.PI/2;
+  s+=`<path d="M100 100 L${100+90*Math.cos(a1)} ${100+90*Math.sin(a1)} A90 90 0 0 1 ${100+90*Math.cos(a2)} ${100+90*Math.sin(a2)} Z" fill="${i===0?'#F0A04B':'#FBE7C6'}" stroke="#8A5A2B" stroke-width="3"/>`}
+ return s+'</svg>'}
+const PART={2:'pusė',3:'trečdalis',4:'ketvirtadalis',8:'aštuntadalis'};
+GEN.dalys=()=>{
+ const k=pick([2,3,4,8]),mode=rnd(0,2);
+ if(mode===0){T.q=`Kokia picos dalis nuspalvinta? (${k} dalys)`;
+  add(`<p class="story center">Kokia picos dalis nuspalvinta?</p><div class="center">${pizza(k)}</div>`);
+  choose(shuffle(['pusė','trečdalis','ketvirtadalis','aštuntadalis']),PART[k],`Suskaičiuok, į kiek lygių dalių supjaustyta pica. Jų yra ${k}.`);say('Pirma suskaičiuok visus gabalus.')}
+ else if(mode===1&&k<=4){const q=rnd(2,5),n=k*q;T.q=`${PART[k]} iš ${n}`;
+  sharePlates(n,k,`Kiek yra <b>${PART[k]}</b> iš ${n}? Padalyk į ${k} lygias dalis.`,`${PART[k]} iš ${n} =`,`${PART[k]} iš ${n} yra ${q}, nes ${n} : ${k} = ${q}.`)}
+ else{const q=rnd(2,k===8?4:9),n=k*q;T.q=`${PART[k]} skaičiaus yra ${q}`;
+  add(`<p class="story">${PART[k][0].toUpperCase()+PART[k].slice(1)} skaičiaus yra <b>${q}</b>. Koks tai skaičius?</p><div class="center" style="font-size:26px">${Array(k).fill(`<span style="background:#FFE7A8;border-radius:8px;padding:2px 10px;margin:2px;display:inline-block">${q}</span>`).join('')}</div><p class="note center">Visas skaičius susideda iš ${k} tokių dalių</p>`);
+  ask('Skaičius =',n,k2=>k2===1?`Visumoje yra ${k} tokios dalys po ${q}.`:`Sudėk: ${Array(k).fill(q).join(' + ')}.`);say('Pažiūrėk į paveikslėlį: kiek dalių sudaro visumą?')}
+};
+
+/* pinigai */
+const COINS=[[200,'2 €','c-e'],[100,'1 €','c-e'],[50,'50 ct','c-g'],[20,'20 ct','c-g'],[10,'10 ct','c-g'],[5,'5 ct','c-c'],[2,'2 ct','c-c'],[1,'1 ct','c-c']];
+const money=c=>c>=100?`${Math.floor(c/100)} €${c%100?' '+(c%100)+' ct':''}`:`${c} ct`;
+GEN.pin=()=>{
+ const item=BOY()?pick([['🍦','Ledai'],['🧃','Sultys'],['🚗','Mašinytė'],['⚽','Kamuoliukas'],['✏️','Pieštukas']]):pick([['🍦','Ledai'],['🧃','Sultys'],['🎀','Kaspinas'],['✏️','Pieštukas'],['🎈','Balionas']]);
+ if(Math.random()<.6){
+  const p=pick([rnd(2,19)*5,rnd(11,39)*5]);let paid=[];T.q=`Sumokėk ${money(p)}`;T.c=p;
+  add(`<p class="story">${item[0]} ${item[1]} kainuoja <b>${money(p)}</b>. Sumokėk tiksliai!</p><div class="slabel">Tavo piniginė: spausk monetą, kad padėtum į kasą</div><div class="coins">${COINS.map(c=>`<button class="coin ${c[2]}" data-v="${c[0]}">${c[1]}</button>`).join('')}</div>
+  <div class="slabel">🧾 Kasa (paspausk monetą su ✕, kad atsiimtum):</div><div class="coins till" id="paid"></div><div class="center"><button id="ok">Mokėti</button></div>`);
+  const draw=()=>{$('paid').innerHTML=paid.map((v,i)=>{const c=COINS.find(x=>x[0]===v);return`<button class="coin ${c[2]}" data-i="${i}">${c[1]}<span class="x">✕</span></button>`}).join('');$('paid').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{paid.splice(+b.dataset.i,1);draw()})};
+  document.querySelectorAll('.coins:not(.till) .coin').forEach(b=>b.onclick=()=>{if(paid.length<15){paid.push(+b.dataset.v);draw()}});
+  $('ok').onclick=()=>{const s=paid.reduce((a,b)=>a+b,0);if(s===p){$('ok').disabled=true;success(`Sumokėjai ${money(p)}.`)}else miss(`Kasoje dabar ${money(s)}. ${s<p?'Trūksta '+money(p-s):'Per daug: '+money(s-p)}.`,money(s))};
+  draw();say('Pirma dėk didžiausias monetas, kurios dar netelpa per daug.');
+ }else{
+  const p=rnd(3,19)*5;T.q=`Grąža nuo 1 € už ${p} ct`;
+  add(`<p class="story">Turėjai <b>1 €</b>. ${item[1]} ${item[0]} kainavo <b>${p} ct</b>. Kiek centų grąžos gausi?</p><p class="note center">1 € = 100 ct</p>`);
+  ask('Grąža =',100-p,k=>k===1?`1 € yra 100 ct. Apskaičiuok 100 - ${p}.`:`Nuo ${p} iki 100: kiek trūksta?`,null,'ct');
+  say('Pirma paversk eurą centais.');
+ }
+};
+
+/* sekos */
+GEN.sek=()=>{
+ if(Math.random()<.7){
+  const d=pick([2,3,5,10,-2,-5,-10,4]),s0=d>0?rnd(1,30):rnd(60,95),seq=Array.from({length:6},(_,i)=>s0+i*d),hole=rnd(2,5);
+  T.q=seq.map((x,i)=>i===hole?'?':x).join(', ');
+  add(`<p class="story center">Koks skaičius pasislėpė?</p><div class="tok">${seq.map((x,i)=>i===hole?'<span style="background:#FFE7A8;border-radius:10px;padding:0 14px">?</span>':`<span>${x}</span>`).join('<span>,</span>')}</div>`);
+  ask('? =',seq[hole],k=>k===1?`Pažiūrėk, kiek keičiasi nuo vieno skaičiaus iki kito: ${seq[0]} → ${seq[1]}.`:`Kiekvienas kitas skaičius ${d>0?'didesnis':'mažesnis'} ${Math.abs(d)}.`);
+  say('Pirma surask taisyklę: kiek pridedama ar atimama kiekvieną kartą.');
+ }else{
+  const pat=pick([['🔴','🔵'],['🔴','🔵','🔵'],['⭐','🌙','🌙'],['🍎','🍐','🍌'],['🟢','🟢','🟡']]),len=pat.length*2+rnd(0,pat.length-1),ans=pat[len%pat.length];
+  T.q='Karoliai: '+Array.from({length:len},(_,i)=>pat[i%pat.length]).join('');
+  add(`<p class="story center">Kokia kita karoliukė?</p><div class="tok">${Array.from({length:len},(_,i)=>pat[i%pat.length]).join('')}<span style="background:#FFE7A8;border-radius:10px;padding:0 14px">?</span></div>`);
+  choose(shuffle([...new Set([...pat,'🟣'])]),ans,'Surask, kuri dalis kartojasi, ir rodyk pirštu nuo pradžios.');
+  say('Rask kartojamą gabalėlį.');
+ }
+};
+
+/* algoritmai */
+GEN.algo=()=>{
+ if(Math.random()<.35){
+  const rules=[[n=>n%2===0,'lyginis',()=>rnd(3,30)],[n=>n>50,'didesnis už 50',()=>rnd(20,90)],[n=>n%5===0,'dalijasi iš 5 be liekanos',()=>pick([rnd(1,9)*5,rnd(1,40)])]];
+  const r=pick(rules),n=r[2](),yes=r[0](n),dirs=shuffle([['➡️','į dešinę'],['⬅️','į kairę'],['⬆️','į viršų']]).slice(0,2);
+  T.q=`Jei ${n} ${r[1]} - ${dirs[0][1]}, kitaip - ${dirs[1][1]}`;
+  add(`<p class="story">🤖 Robotas gavo skaičių <b>${n}</b>.</p><div style="background:#F4F0FF;border-radius:14px;padding:10px 14px;font-size:20px">Jei skaičius <b>${r[1]}</b>, tai robotas eina ${dirs[0][1]} ${dirs[0][0]}.<br>Kitaip robotas eina ${dirs[1][1]} ${dirs[1][0]}.</div><p class="story center">Kur eis robotas?</p>`);
+  choose(shuffle([dirs[0][0],dirs[1][0]]),yes?dirs[0][0]:dirs[1][0],`Pirma atsakyk: ar ${n} ${r[1]}? ${yes?'Taip':'Ne'}. Tada žiūrėk taisyklę.`);
+  say('Pirma patikrink sąlygą „jei“, tik tada rinkis kryptį.');return;
+ }
+ const N=5;let s,g,rocks;
+ const bfs=()=>{const q=[[...s,0]],seen=new Set([s.join()]);while(q.length){const [r,c,d]=q.shift();if(r===g[0]&&c===g[1])return d;for(const [dr,dc] of [[0,1],[1,0],[0,-1],[-1,0]]){const nr=r+dr,nc=c+dc,k=nr+','+nc;if(nr<0||nc<0||nr>=N||nc>=N||rocks.has(k)||seen.has(k))continue;seen.add(k);q.push([nr,nc,d+1])}}return -1};
+ do{s=[rnd(0,4),0];g=[rnd(0,4),rnd(3,4)];rocks=new Set();while(rocks.size<4){const k=rnd(0,4)+','+rnd(1,4);if(k!==g.join())rocks.add(k)}}while(bfs()<4);
+ T.q=`Vėžliukas nuo ${s} iki ${g}`;T.c='kelias';let prog=[],pos=s.slice(),busy=false;
+ const D={'⬆️':[-1,0],'➡️':[0,1],'⬇️':[1,0],'⬅️':[0,-1]};
+ add(`<p class="story center">Nuvesk vėžliuką 🐢 iki morkos 🥕. Aplenk akmenis!</p><div class="grid6" id="field" style="grid-template-columns:repeat(5,52px)"></div>
+ <div class="slabel">Programa (komandos iš eilės):</div><div class="tok" id="prog" style="min-height:52px;background:#F7F1E6;border-radius:14px;font-size:28px"></div>
+ <div class="choices">${Object.keys(D).map(k=>`<button class="sec" data-d="${k}" style="font-size:28px">${k}</button>`).join('')}<button class="sec" id="del" style="font-size:28px">⌫</button></div><div class="center"><button id="run">▶ Paleisti</button></div>`);
+ const draw=()=>{$('field').innerHTML=Array.from({length:N*N},(_,i)=>{const r=Math.floor(i/N),c=i%N,k=r+','+c;return`<div style="width:52px;height:52px;display:flex;align-items:center;justify-content:center;font-size:30px;background:#E9F3DD">${r===pos[0]&&c===pos[1]?'🐢':r===g[0]&&c===g[1]?'🥕':rocks.has(k)?'🪨':''}</div>`}).join('');$('prog').textContent=prog.join(' ')||' '};
+ document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{if(!busy&&prog.length<14){prog.push(b.dataset.d);draw()}});
+ $('del').onclick=()=>{if(!busy){prog.pop();draw()}};
+ $('run').onclick=()=>{if(busy||!prog.length)return;busy=true;pos=s.slice();let i=0;
+  const stepf=()=>{if(i>=prog.length){busy=false;if(pos[0]===g[0]&&pos[1]===g[1]){$('run').disabled=true;success('Vėžliukas pasiekė morką!')}else{miss('Vėžliukas sustojo ne prie morkos. Pataisyk programą ir paleisk dar kartą.',prog.join(''));pos=s.slice();draw()}return}
+   const d=D[prog[i]],nr=pos[0]+d[0],nc=pos[1]+d[1];
+   if(nr<0||nc<0||nr>=N||nc>=N||rocks.has(nr+','+nc)){busy=false;miss(`${i+1}-oji komanda veda ${nr<0||nc<0||nr>=N||nc>=N?'už lauko krašto':'į akmenį'}! Pataisyk ją.`,prog.join(''));pos=s.slice();draw();return}
+   pos=[nr,nc];i++;draw();setTimeout(stepf,380)};
+  stepf()};
+ draw();say('Pirma sudėk visą programą, tada spausk „Paleisti“.');
+};
+
+/* termometras */
+GEN.temp=()=>{
+ const t=rnd(0,15)*2;T.q=`Termometras rodo ${t} °C`;
+ let s=`<svg viewBox="0 0 120 300" width="120" height="300"><rect x="48" y="20" width="24" height="250" rx="12" fill="#fff" stroke="#8A7660" stroke-width="3"/>`;
+ for(let v=0;v<=30;v+=2){const y=255-v*7.5;s+=`<line x1="${v%10?60:52}" y1="${y}" x2="72" y2="${y}" stroke="#8A7660" stroke-width="${v%10?1:2}"/>`;if(v%10===0)s+=`<text x="80" y="${y+5}" font-size="14" fill="#3A2E22">${v}</text>`}
+ s+=`<rect x="55" y="${255-t*7.5}" width="10" height="${t*7.5+15}" fill="#E0533A"/><circle cx="60" cy="275" r="18" fill="#E0533A"/></svg>`;
+ add(`<p class="story center">Kiek laipsnių rodo termometras?</p><div class="center">${s}</div><p class="note center">Vienas mažas brūkšnelis = 2 laipsniai</p>`);
+ ask('',t,k=>k===1?'Rask artimiausią skaičių žemiau raudonos linijos ir skaičiuok brūkšnelius po 2.':`Nuo ${Math.floor(t/10)*10} skaičiuok po 2 aukštyn.`,null,'°C');
+ say('Žiūrėk, kur baigiasi raudona linija.');
+};
+
+/* liniuotė */
+GEN.ilg=()=>{
+ const st=Math.random()<.35?rnd(1,3):0,len=rnd(2,9);T.q=`Atkarpa nuo ${st} iki ${st+len} cm`;
+ const X=c=>15+c*30;let s=`<svg viewBox="0 0 400 110" width="100%" style="max-width:420px">`;
+ s+=`<rect x="${X(st)}" y="10" width="${len*30-14}" height="22" rx="3" fill="#E8A93A"/><polygon points="${X(st+len)-14},10 ${X(st+len)},21 ${X(st+len)-14},32" fill="#F6D7A8"/>`;
+ s+=`<rect x="5" y="40" width="390" height="60" rx="6" fill="#FFF3C4" stroke="#B89A55"/>`;
+ for(let m=0;m<=120;m++){const x=15+m*3;s+=`<line x1="${x}" y1="40" x2="${x}" y2="${m%10?(m%5?47:51):56}" stroke="#6B5A3A" stroke-width="${m%10?.6:1.4}"/>`;if(m%10===0)s+=`<text x="${x}" y="72" text-anchor="middle" font-size="13" fill="#3A2E22">${m/10}</text>`}
+ s+=`<text x="200" y="92" text-anchor="middle" font-size="11" fill="#8A7660">cm</text></svg>`;
+ add(`<p class="story center">Kokio ilgio pieštukas?</p><div class="center">${s}</div>`);
+ ask('',len,()=>st?`Pieštukas prasideda ne nuo 0, o nuo ${st}! Atimk: ${st+len} - ${st}.`:'Pažiūrėk, ties kuriuo skaičiumi baigiasi pieštukas.',null,'cm');
+ say(st?'Atidžiai: kur prasideda pieštukas?':'Pieštukas prasideda nuo 0.');
+};
+
+/* plotas */
+GEN.plot=()=>{
+ const f=new Set(),target=rnd(4,12);let r=rnd(1,4),c=rnd(1,4);f.add(r*6+c);
+ while(f.size<target){const d=pick([[0,1],[1,0],[0,-1],[-1,0]]);r=Math.max(0,Math.min(5,r+d[0]));c=Math.max(0,Math.min(5,c+d[1]));f.add(r*6+c)}
+ T.q=`Figūra iš ${f.size} langelių`;
+ add(`<p class="story center">Kiek langelių užima mėlyna figūra? Tiek ir yra jos plotas.</p><div class="grid6">${Array.from({length:36},(_,i)=>`<div class="${f.has(i)?'f':''}"></div>`).join('')}</div>`);
+ ask('Plotas =',f.size,k=>k===1?'Skaičiuok eilutėmis iš kairės į dešinę, eilutę po eilutės.':'Paliesk pirštu kiekvieną mėlyną langelį ir skaičiuok garsiai.');
+ say('Skaičiuok po vieną eilutę, kad nė vieno nepraleistum.');
+};
+
+/* tūris ir erdvinės figūros */
+function solidSVG(k){const st='fill="#FFE7A8" stroke="#8A5A2B" stroke-width="3"';const d={
+ kubas:`<polygon points="60,70 130,70 130,140 60,140" ${st}/><polygon points="60,70 85,45 155,45 130,70" ${st}/><polygon points="130,70 155,45 155,115 130,140" ${st}/>`,
+ 'stačiakampis gretasienis':`<polygon points="30,80 150,80 150,140 30,140" ${st}/><polygon points="30,80 55,55 175,55 150,80" ${st}/><polygon points="150,80 175,55 175,115 150,140" ${st}/>`,
+ rutulys:`<circle cx="100" cy="95" r="60" ${st}/><ellipse cx="100" cy="95" rx="60" ry="16" fill="none" stroke="#8A5A2B" stroke-dasharray="6 5" stroke-width="2"/>`,
+ cilindras:`<rect x="55" y="45" width="90" height="100" fill="#FFE7A8"/><line x1="55" y1="45" x2="55" y2="145" stroke="#8A5A2B" stroke-width="3"/><line x1="145" y1="45" x2="145" y2="145" stroke="#8A5A2B" stroke-width="3"/><ellipse cx="100" cy="145" rx="45" ry="14" ${st}/><ellipse cx="100" cy="45" rx="45" ry="14" ${st}/>`,
+ kūgis:`<polygon points="100,25 55,145 145,145" ${st}/><ellipse cx="100" cy="145" rx="45" ry="14" ${st}/>`,
+ piramidė:`<polygon points="100,25 40,140 120,155" ${st}/><polygon points="100,25 120,155 165,125" ${st}/>`};return`<svg viewBox="0 0 200 170" width="190" height="160">${d[k]}</svg>`}
+GEN.turis=()=>{
+ if(Math.random()<.4){const ks=['kubas','stačiakampis gretasienis','rutulys','cilindras','kūgis','piramidė'],k=pick(ks);T.q=`Erdvinė figūra: ${k}`;
+  add(`<p class="story center">Kaip vadinasi ši erdvinė figūra?</p><div class="center">${solidSVG(k)}</div>`);
+  choose(shuffle([k,...shuffle(ks.filter(x=>x!==k)).slice(0,2)]),k,'Ar ji rieda? Ar turi kampų? Ar visos sienos vienodos?');say('Pagalvok, į kokį daiktą ji panaši.');return}
+ const cols=Array.from({length:rnd(2,4)},()=>rnd(1,4)),tot=cols.reduce((a,b)=>a+b,0);T.q=`Bokšteliai ${cols.join('+')}`;
+ let s=`<svg viewBox="0 0 ${cols.length*30+70} 170" width="${cols.length*44+90}" height="200">`;
+ cols.forEach((h,i)=>{for(let j=0;j<h;j++){const x=20+i*30,y=140-j*30;s+=`<polygon points="${x},${y} ${x+30},${y} ${x+30},${y+30} ${x},${y+30}" fill="#7FB3E8" stroke="#2F5D8F" stroke-width="2"/><polygon points="${x},${y} ${x+12},${y-12} ${x+42},${y-12} ${x+30},${y}" fill="#B8D6F5" stroke="#2F5D8F" stroke-width="2"/><polygon points="${x+30},${y} ${x+42},${y-12} ${x+42},${y+18} ${x+30},${y+30}" fill="#4F84C2" stroke="#2F5D8F" stroke-width="2"/>`}});
+ s+='</svg>';
+ add(`<p class="story center">Iš kiek kubelių sudėtas statinys? Tiek kubelių ir yra jo tūris.</p><div class="center">${s}</div>`);
+ ask('Tūris =',tot,k=>k===1?'Skaičiuok kiekvieną bokštelį atskirai, nuo apačios.':`Bokšteliuose: ${cols.join(', ')}. Sudėk.`);
+ say('Skaičiuok bokštelius po vieną.');
+};
+
+/* simetrija */
+GEN.sim=()=>{
+ const R=6,C=8,H=4,left=new Set(),cnt=rnd(4,6);while(left.size<cnt)left.add(rnd(0,R-1)*C+rnd(0,H-1));
+ const want=new Set([...left].map(i=>{const r=Math.floor(i/C),c=i%C;return r*C+(C-1-c)}));const mine=new Set();
+ T.q='Simetrija: '+[...left].join(',');T.c='veidrodinis';
+ add(`<p class="story center">Nuspalvink dešinę pusę kaip veidrodyje. Raudona linija - veidrodis.</p><div class="grid6" id="sg" style="grid-template-columns:repeat(${C},38px)"></div><div class="center"><button id="ok">Tikrinti</button></div>`);
+ const draw=()=>{$('sg').innerHTML=Array.from({length:R*C},(_,i)=>{const c=i%C;const f=left.has(i)||mine.has(i);return`<div data-i="${i}" style="width:38px;height:38px;${c===H?'border-left:4px dashed #E0533A;':''}background:${f?(c<H?'#7FB3E8':'#F0A04B'):'#F1E8D8'};cursor:${c>=H?'pointer':'default'}"></div>`}).join('');
+  $('sg').querySelectorAll('div').forEach(d=>d.onclick=()=>{const i=+d.dataset.i;if(i%C<H)return;mine.has(i)?mine.delete(i):mine.add(i);draw()})};
+ $('ok').onclick=()=>{const wrong=[...want].filter(i=>!mine.has(i)).length+[...mine].filter(i=>!want.has(i)).length;
+  if(!wrong){$('ok').disabled=true;success()}else miss(`Dar ${w(wrong,'langelis','langeliai','langelių')} ne vietoje. Langelis, esantis 1 žingsniu nuo linijos kairėje, turi būti 1 žingsniu nuo jos dešinėje.`,wrong+' klaidos')};
+ draw();say('Dirbk po vieną eilutę: skaičiuok, kiek langelių nuo raudonos linijos.');
+};
+
+/* figūros */
+GEN.figur=()=>{
+ const names={3:'trikampis',4:'keturkampis',5:'penkiakampis',6:'šešiakampis'};
+ if(Math.random()<.25){
+  const k=rnd(2,6),pts=[];let x=20,y=rnd(40,140);pts.push([x,y]);for(let i=0;i<k;i++){x+=Math.round(260/k);y=i%2?rnd(20,80):rnd(100,160);pts.push([x,y])}
+  T.q=`Laužtė iš ${k} atkarpų`;
+  add(`<p class="story center">Iš kelių atkarpų sudaryta laužtė?</p><div class="center"><svg viewBox="0 0 300 180" width="100%" style="max-width:340px"><polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#3A6FB0" stroke-width="4"/>${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="6" fill="#E0533A"/>`).join('')}</svg></div>`);
+  ask('',k,()=>'Skaičiuok tiesias dalis tarp raudonų taškų.');say('Viena atkarpa - nuo vieno taško iki kito.');return;
+ }
+ const n=rnd(3,6),pts=Array.from({length:n},(_,i)=>{const a=-Math.PI/2+i*2*Math.PI/n+(Math.random()-.5)*.5,r=rnd(60,85);return[100+r*Math.cos(a),100+r*Math.sin(a)]});
+ const q=pick([['viršūnių','viršūnės - taškai, kur susitinka kraštinės'],['kraštinių','kraštinės - tiesios linijos'],['kampų','kampų yra tiek pat, kiek viršūnių'],['pav','']]);
+ add(`<div class="center"><svg viewBox="0 0 200 200" width="200" height="200"><polygon points="${pts.map(p=>p.join(',')).join(' ')}" fill="#FFE7A8" stroke="#8A5A2B" stroke-width="4" stroke-linejoin="round"/>${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#E0533A"/>`).join('')}</svg></div>`);
+ if(q[0]==='pav'){T.q=`Figūros pavadinimas (${n})`;add('<p class="story center">Kaip vadinasi ši figūra?</p>');choose(['trikampis','keturkampis','penkiakampis','šešiakampis'],names[n],`Suskaičiuok kampus: kiek jų, toks ir pavadinimas (${n} - ${names[n]}).`)}
+ else{T.q=`Kiek ${q[0]}? (${names[n]})`;add(`<p class="story center">Kiek ši figūra turi ${q[0]}?</p>`);ask('',n,()=>`Prisimink: ${q[1]}. Skaičiuok, rodydamas pirštu.`)}
+ say('Skaičiuok nuo vieno raudono taško ratu, kad nepraleistum.');
+};
+
+/* diagramos */
+GEN.diag=()=>{
+ const an=shuffle(['🐶','🐱','🐰','🦊','🐸','🐔']).slice(0,4),v=an.map(()=>rnd(1,9));
+ let s=`<svg viewBox="0 0 300 240" width="100%" style="max-width:360px">`;
+ for(let i=0;i<=10;i++){const y=210-i*19;s+=`<line x1="30" y1="${y}" x2="290" y2="${y}" stroke="#EADBC2"/><text x="22" y="${y+4}" text-anchor="end" font-size="11" fill="#8A7660">${i}</text>`}
+ an.forEach((a,i)=>{const x=50+i*62;s+=`<rect x="${x}" y="${210-v[i]*19}" width="40" height="${v[i]*19}" fill="#7FB3E8" rx="3"/><text x="${x+20}" y="232" text-anchor="middle" font-size="20">${a}</text>`});
+ s+='</svg>';
+ add(`<p class="story center">Gyvūnų surašymas zoologijos sode</p><div class="center">${s}</div>`);
+ const mode=rnd(0,2),i=rnd(0,3);let j=rnd(0,3);while(j===i)j=rnd(0,3);
+ if(mode===0){T.q=`Kiek yra ${an[i]}?`;add(`<p class="story center">Kiek yra ${an[i]}?</p>`);ask('',v[i],()=>'Nuo stulpelio viršaus eik pirštu į kairę iki skaičiaus.')}
+ else if(mode===1&&new Set(v).size===4){T.q='Kurių daugiausia?';add(`<p class="story center">Kurių gyvūnų daugiausia?</p>`);choose(an,an[v.indexOf(Math.max(...v))],'Ieškok aukščiausio stulpelio.')}
+ else{const [a,b]=v[i]>=v[j]?[i,j]:[j,i];T.q=`Keliais ${an[a]} daugiau nei ${an[b]}?`;add(`<p class="story center">Keliais ${an[a]} daugiau nei ${an[b]}?</p>`);ask('',v[a]-v[b],k=>k===1?`Pirma perskaityk abu: ${an[a]} = ?, ${an[b]} = ?`:`${an[a]} yra ${v[a]}, ${an[b]} yra ${v[b]}. Atimk.`)}
+ say('Pirma perskaityk diagramą, tik tada atsakyk.');
+};
+
+/* ---------- mini žaidimai ---------- */
+function miniEnd(msg,e){confetti();boom(e);tone([523,659,784,1046],.14);say(msg);add('<div class="center" style="margin-top:14px"><button id="h3" class="go">Į pradžią <span class="arr">➜</span></button></div>');$('h3').onclick=()=>show('home')}
+function playMini(){const all=[miniMemory,miniBalloons,miniFish,miniOrder,miniTower];let f;do{f=pick(all)}while(f===lastMini);lastMini=f;f()}
+function catchRule(){
+ return pick([
+  ()=>{const a=rnd(3,6),b=rnd(2,5),T0=a*b;return{title:`Gaudyk tuos, kurie lygūs <b>${T0}</b>!`,good:()=>pick([`${a} · ${b}`,`${b} · ${a}`,`${T0-3} + 3`,`${T0+4} - 4`,`${T0*2} : 2`]),bad:()=>pick([`${a} + ${b}`,`${a} · ${b+1}`,`${T0+2} - 1`,`${a+1} · ${b}`,`${T0} + 1`])}},
+  ()=>({title:'Gaudyk <b>lyginius</b> skaičius!',good:()=>String(rnd(1,49)*2),bad:()=>String(rnd(0,49)*2+1)}),
+  ()=>({title:'Gaudyk skaičius, <b>didesnius už 50</b>!',good:()=>String(rnd(51,99)),bad:()=>String(rnd(10,50))}),
+  ()=>({title:'Gaudyk skaičius, kurie <b>dalijasi iš 10</b>!',good:()=>String(rnd(1,9)*10),bad:()=>String(rnd(1,9)*10+rnd(1,9))}),
+ ])();
+}
+function catcher(kind){
+ const R=catchRule(),need=5;let got=0,alive=true,badRun=0;
+ const col=['#E86A6A','#6A9BE8','#5FAF6A','#E8A93A','#B57CE8','#E87CB9','#3FA7A7'];
+ $('stage').innerHTML=`<p class="story center">${kind==='up'?'🎈':'🎣'} ${R.title}</p><p class="center" id="cnt" style="font-size:22px"></p><div class="sky ${kind}" id="sky"></div>`;
+ const cnt=()=>$('cnt').innerHTML=`Pagauta: <b>${got}</b> iš ${need} ${'✅'.repeat(got)}`;cnt();
+ const sky=$('sky');
+ say('Pirma apskaičiuok, tik tada spausk. Niekur neskubam.');
+ function spawn(){
+  if(!alive||!document.body.contains(sky))return;
+  const good=badRun>=2||Math.random()<.5;badRun=good?0:badRun+1;
+  const el=document.createElement('div');el.className=kind==='up'?'ball':'fish';el.textContent=good?R.good():R.bad();el.dataset.g=good?1:0;
+  const c=pick(col);el.style.background=c;el.style.setProperty('--fc',c);
+  if(kind==='up')el.style.left=rnd(2,80)+'%';else el.style.top=rnd(4,74)+'%';
+  el.style.animationDuration=(kind==='up'?rnd(8,10):rnd(9,12))+'s';
+  el.addEventListener('animationend',()=>el.remove());
+  el.onclick=()=>{if(!alive)return;
+   if(el.dataset.g==='1'){el.remove();boom(kind==='up'?'💥':'🐟');tone([880],.1);got++;cnt();if(got>=need){alive=false;sky.querySelectorAll('div').forEach(x=>x.style.animationPlayState='paused');miniEnd(kind==='up'?'Visi teisingi balionai susprogdinti! Bum bum!':'Puikus laimikis! Tikras žvejys!','🏆')}}
+   else{anim(el,'wob');say(`Šitas netinka: ${el.textContent}. Pažiūrėk dar kartą į taisyklę.`,true)}};
+  sky.appendChild(el);setTimeout(spawn,1300);
+ }
+ spawn();setTimeout(spawn,600);
+}
+function miniBalloons(){$('round').textContent='🎁 Balionai';catcher('up')}
+function miniFish(){$('round').textContent='🎁 Žvejyba';catcher('right')}
+function facts(n){const out=[],seen=new Set();while(out.length<n){const a=rnd(2,9),b=rnd(2,9),f=pick([[`${a} · ${b}`,a*b],[`${a*b} : ${a}`,b],[`${a*5} + ${b}`,a*5+b]]);if(!seen.has(f[1])){seen.add(f[1]);out.push(f)}}return out}
+function miniMemory(){
+ $('round').textContent='🎁 Atminties poros';
+ const fs=facts(3),cards=shuffle(fs.flatMap(([q,r],i)=>[{t:q,k:i},{t:String(r),k:i}]));let open=[],done=0;
+ $('stage').innerHTML=`<p class="story center">Atversk dvi korteles: veiksmą ir jo atsakymą.</p><div class="cards">${cards.map((c,i)=>`<div class="mcard" data-i="${i}">?</div>`).join('')}</div>`;
+ say('Įsimink, kur kas guli. Skubėti nereikia.');
+ document.querySelectorAll('.mcard').forEach(el=>el.onclick=()=>{
+  const i=+el.dataset.i;if(open.length===2||el.classList.contains('open')||el.classList.contains('done'))return;
+  el.classList.add('open');el.textContent=cards[i].t;open.push(el);
+  if(open.length===2){const [a,b]=open,ka=cards[+a.dataset.i].k,kb=cards[+b.dataset.i].k;
+   if(ka===kb){setTimeout(()=>{a.classList.add('done');b.classList.add('done');open=[];done++;tone([660,880],.12);if(done===3)miniEnd('Visos poros rastos! Atmintis kaip dramblio!','🧠')},300)}
+   else setTimeout(()=>{[a,b].forEach(x=>{x.classList.remove('open');x.textContent='?'});open=[]},900)}
+ });
+}
+function miniOrder(){
+ $('round').textContent='🎁 Rikiuotė';
+ const big=S.sem===2,set=new Set();while(set.size<5)set.add(big?rnd(100,999):rnd(10,99));
+ const nums=[...set],sorted=nums.slice().sort((a,b)=>a-b);let idx=0;
+ $('stage').innerHTML=`<p class="story center">🐜 Skruzdėlės stoja į eilę: spausk skaičius <b>nuo mažiausio iki didžiausio</b>.</p><div class="ncards" id="nc">${shuffle(nums).map(n=>`<button data-n="${n}">${n}</button>`).join('')}</div><div class="slabel">Eilė:</div><div class="line" id="ln"></div>`;
+ say('Ieškok mažiausio iš likusių skaičių.');
+ document.querySelectorAll('#nc button').forEach(b=>b.onclick=()=>{const n=+b.dataset.n;
+  if(n===sorted[idx]){idx++;b.style.visibility='hidden';$('ln').insertAdjacentHTML('beforeend',`<span>${n}</span>`);tone([600+idx*80],.1);if(idx===5)miniEnd('Eilė sustatyta tobulai!','🐜')}
+  else{anim(b,'wob');say(`Ne tas. Yra mažesnis už ${n} skaičius. Palygink ${big?'šimtus ir ':''}dešimtis.`,true)}});
+}
+function miniTower(){
+ $('round').textContent='🎁 Sumos bokštas';
+ const parts=Array.from({length:rnd(2,3)},()=>rnd(2,9)),target=parts.reduce((a,b)=>a+b,0);
+ const opts=shuffle([...parts,...Array.from({length:6-parts.length},()=>rnd(1,9))]);let tower=[];
+ $('stage').innerHTML=`<p class="story center">🏗️ Pastatyk bokštą, kurio aukštis lygiai <b>${target}</b>. Spausk plytas.</p><div class="ncards" id="opts"></div><div class="tower" id="tw"></div><div class="center" style="margin-top:10px"><button id="tok">Tikrinti bokštą</button></div>`;
+ say('Plytą bokšte paspaudus - ji grįžta atgal.');
+ const draw=()=>{$('opts').innerHTML=opts.map((n,i)=>tower.includes(i)?'':`<button data-i="${i}">${n}</button>`).join('');
+  $('tw').innerHTML=tower.map(i=>`<button data-t="${i}">${opts[i]}</button>`).join('')||'<span class="note">Bokštas tuščias</span>';
+  $('opts').querySelectorAll('button').forEach(b=>b.onclick=()=>{tower.push(+b.dataset.i);draw()});
+  $('tw').querySelectorAll('button').forEach(b=>b.onclick=()=>{tower=tower.filter(x=>x!==+b.dataset.t);draw()})};
+ $('tok').onclick=()=>{const s=tower.reduce((a,i)=>a+opts[i],0);if(s===target){$('tok').disabled=true;miniEnd(`Bokštas lygiai ${target} aukščio! ${BOY()?'Tikras statybininkas':'Tikra statybininkė'}!`,'🏗️')}else{anim($('tw'),'shake');say(`Bokšto aukštis dabar ${s}. Reikia ${target}. ${s<target?'Pridėk':'Nuimk'} plytą.`,true)}};
+ draw();
+}
+
+/* ---------- pradžia ---------- */
+function show(id){['home','play','parent'].forEach(x=>$(x).classList.toggle('hidden',x!==id));PAD=null;if(id==='home')drawHome();if(id==='parent')drawParent();window.scrollTo(0,0)}
+function mastery(t){const s=S.stats[t];if(!s)return'☆☆☆';const k=Math.min(3,Math.floor(s.ok1/5));return'⭐'.repeat(k)+'☆'.repeat(3-k)}
+const lvl=t=>{const s=S.stats[t];if(!s||!s.n)return'';const k=Math.floor(s.ok1/5);return k>=3?'m3':k>=1?'m2':'m1'};
+function nodes(list){const ord=order(),cn=ord.indexOf(classNow());
+ return list.map((t,j)=>{const i=ord.indexOf(t);return(j?'<div class="plink"></div>':'')+`<div class="pnode ${lvl(t)} ${i===cn?'now':''} ${S.off[t]?'locked':''}" data-p="${t}" title="${i+1}. ${TOPICS[t].n}">${i===cn?'<span class="pin">📍</span>':''}${TOPICS[t].ic}<span class="pn">${i+1}</span></div>`}).join('')}
+function pathHTML(){return [1,2].map(s=>`<div class="prow ${S.sem===s?'on':''}" data-sem="${s}"><span class="plab">${s===1?'I':'II'} pusmetis</span><div class="path">${nodes(SERIES[S.series][s])}</div></div>`).join('')}
+function drawHome(){
+ $('stars').textContent='⭐ '+S.stars;$('calm').style.width=S.calm*10+'%';
+ $('zoo').innerHTML=ANIMALS.map((a,i)=>`<span class="${i<Math.floor(S.stars/3)?'':'locked'}">${a}</span>`).join('');
+ $('semtitle').textContent=(S.sem===1?'I':'II')+' pusmečio temos';
+ const ord=order(),cn=ord.indexOf(classNow()),list=topicsFor(S.sem);
+ $('path').innerHTML=pathHTML();
+ $('path').querySelectorAll('[data-sem]').forEach(b=>b.onclick=()=>{S.sem=+b.dataset.sem;save();drawHome()});
+ $('path').querySelectorAll('[data-p]').forEach(e=>e.onclick=ev=>{ev.stopPropagation();if(S.off[e.dataset.p])return;S.sem=SERIES[S.series][1].includes(e.dataset.p)?1:2;save();startTopic(e.dataset.p)});
+ $('topics').innerHTML=list.map(t=>{const i=ord.indexOf(t);return`<div class="topic ${cn>=0&&i<cn?'past':''}" data-t="${t}"><span class="no">${i+1}</span><span class="ic">${TOPICS[t].ic}</span>${TOPICS[t].n}<div class="m">${mastery(t)}</div>${i===cn?'<div class="cls">📍 einama tema</div>':cn>=0&&i<cn?'<div class="cls">✓ jau išeita</div>':''}</div>`}).join('')||'<p class="note">Šiame pusmetyje visos temos išjungtos (Tėvams).</p>';
+ document.querySelectorAll('.topic').forEach(e=>e.onclick=()=>startTopic(e.dataset.t));
+ const r=S.resume&&TOPICS[S.resume.t]&&!S.off[S.resume.t]?S.resume:null;
+ const first=r?r.t:(classNow()&&!S.off[classNow()]?classNow():(list[0]||topicsFor(1)[0]));
+ $('cont').textContent=r?`▶ Tęsti: ${TOPICS[r.t].ic} ${TOPICS[r.t].n}${r.i?` (nuo ${r.i+1} uždavinio)`:''}`:`▶ Pradėti: ${TOPICS[first].ic} ${TOPICS[first].n}`;
+ $('cont').onclick=()=>startTopic(first,r?r.i:0);
+}
+$('back').onclick=()=>show('home');
+$('logo').onclick=()=>show('home');
+document.addEventListener('keydown',e=>{
+ if(!$('modal').classList.contains('hidden')||$('play').classList.contains('hidden'))return;
+ if(PAD&&/^[0-9]$/.test(e.key)){PAD.key(e.key);e.preventDefault();return}
+ if(PAD&&e.key==='Backspace'){PAD.key('del');e.preventDefault();return}
+ if(PAD&&e.key==='Enter'){PAD.key('ok');e.preventDefault();return}
+ if(e.key==='Enter'&&$('next')&&e.target.tagName!=='BUTTON'){e.preventDefault();$('next').click()}
+});
+
+/* ---------- tėvams ---------- */
+let holdT=null;const pb=$('parentBtn');
+const hs=()=>{pb.textContent='Laikyk...';holdT=setTimeout(()=>{pb.textContent='Tėvams (laikyk nuspaudęs)';show('parent')},1500)};
+const he=()=>{clearTimeout(holdT);pb.textContent='Tėvams (laikyk nuspaudęs)'};
+pb.addEventListener('pointerdown',hs);['pointerup','pointerleave','pointercancel'].forEach(e=>pb.addEventListener(e,he));
+function drawParent(){
+ const all=order(),pct=(a,b)=>b?Math.round(a/b*100)+' %':'-';
+ const days=Object.keys(S.days).sort().reverse().slice(0,7);
+ const weak=all.filter(t=>S.stats[t]&&S.stats[t].n>=5).sort((a,b)=>S.stats[a].ok1/S.stats[a].n-S.stats[b].ok1/S.stats[b].n).slice(0,3);
+ const cn=classNow();
+ $('pbody').innerHTML=`<div class="top"><h2 style="margin:0">Tėvams</h2><button class="sec" id="pback" style="font-size:16px;padding:8px 14px">← Atgal</button></div>
+ <h3>Vaikas</h3>
+ <label>Vaiko vardas (naudojamas uždaviniuose): <input type="text" id="kname" value="${esc(S.kid.name)}" maxlength="20" placeholder="Ema"></label>
+ <label><input type="radio" name="g" value="m" ${S.kid.g==='m'?'checked':''}> Mergaitė (daržai, skanėstai, šokiai)</label>
+ <label><input type="radio" name="g" value="b" ${S.kid.g==='b'?'checked':''}> Berniukas (mašinos, kamuoliai, futbolas)</label>
+ <label><input type="radio" name="g" value="x" ${S.kid.g==='x'?'checked':''}> Nesvarbu (mišriai: kartais vieni, kartais kiti)</label>
+ <h3>Vadovėlio serija</h3>
+ ${Object.entries(SERIES).map(([k,s])=>`<label><input type="radio" name="ser" value="${k}" ${S.series===k?'checked':''}> ${s.n}</label>`).join('')}
+ <p class="note">${SERIES[S.series].note}</p>
+ <h3>Einama tema</h3><p class="note">Paspausk temą, kurią klasė eina dabar. Ji bus pažymėta 📍, ankstesnės - „jau išeita“, o mygtukas „Pradėti“ siūlys ją. Dabar: <b>${cn?(all.indexOf(cn)+1)+'. '+TOPICS[cn].n:'nepasirinkta'}</b>. <button class="sec" id="cnClear" style="font-size:13px;padding:4px 10px">Nežinau</button></p>
+ <div class="path" id="ppath">${pathHTML()}</div>
+ <h3>Silpniausios temos</h3><p>${weak.length?weak.map(t=>`${TOPICS[t].ic} ${TOPICS[t].n} (${pct(S.stats[t].ok1,S.stats[t].n)} iš pirmo karto)`).join('<br>'):'<span class="note">Dar per mažai duomenų: reikia bent 5 uždavinių vienoje temoje.</span>'}</p>
+ <h3>Paskutinės dienos</h3>
+ <table><tr><th>Diena</th><th>Uždavinių</th><th>Iš pirmo karto</th></tr>${days.map(d=>`<tr><td>${d}</td><td>${S.days[d].n}</td><td>${S.days[d].ok1} (${pct(S.days[d].ok1,S.days[d].n)})</td></tr>`).join('')||'<tr><td colspan="3" class="note">Dar nebuvo</td></tr>'}</table>
+ <h3>Temos</h3><p class="note">Nuimta varnelė - tema vaikui nerodoma.</p>
+ <table><tr><th>Rodyti</th><th>Tema</th><th>Pusm.</th><th>Uždavinių</th><th>Iš pirmo karto</th><th>Paskutinį kartą</th></tr>
+ ${all.map((t,i)=>{const s=S.stats[t]||{n:0,ok1:0,last:''};return`<tr><td><input type="checkbox" data-t="${t}" ${S.off[t]?'':'checked'}></td><td>${i+1}. ${TOPICS[t].ic} ${TOPICS[t].n}</td><td>${SERIES[S.series][1].includes(t)?'I':'II'}</td><td>${s.n}</td><td>${s.ok1} (${pct(s.ok1,s.n)})</td><td>${s.last||'-'}</td></tr>`}).join('')}</table>
+ <h3>Paskutinės klaidos</h3>
+ <table><tr><th>Diena</th><th>Tema</th><th>Uždavinys</th><th>Atsakė</th><th>Teisinga</th></tr>${S.log.slice(0,20).map(l=>`<tr><td>${l.d}</td><td>${TOPICS[l.t]?TOPICS[l.t].ic:''}</td><td>${esc(l.q)}</td><td>${esc(l.a)}</td><td>${esc(l.c)}</td></tr>`).join('')||'<tr><td colspan="5" class="note">Klaidų dar nėra</td></tr>'}</table>
+ <h3>Paaiškinimai „Kaip žaisti“</h3>
+ <label><input type="checkbox" id="helpOn" ${S.helpOn?'checked':''}> Rodyti paaiškinimą, kai tema atidaroma pirmą kartą</label>
+ <button class="sec" id="seenReset" style="font-size:15px;padding:8px 14px;margin-top:6px">Rodyti visus paaiškinimus dar kartą nuo pradžių</button>
+ <p class="note">Mygtukas „?“ žaidime paaiškinimą rodo visada, nepriklausomai nuo šio nustatymo.</p>
+ <h3>Ištrinti statistiką</h3>
+ <p class="note">Bus ištrinta: statistika, klaidos, žvaigždutės, zoologijos sodas. Liks: vardas, serija, einama tema, paslėptos temos. Atkurti nebus galima.</p>
+ <label>Įrašyk žodį <b>TRINTI</b>: <input type="text" id="delWord" maxlength="10" style="width:140px"></label>
+ <button class="sec" id="reset" style="margin-top:6px">Ištrinti</button> <span class="note" id="delMsg"></span>
+ <p class="note">Duomenys saugomi tik šiame įrenginyje ir šioje naršyklėje.</p>`;
+ $('pback').onclick=()=>show('home');
+ $('kname').onchange=()=>{S.kid.name=$('kname').value.trim();save()};
+ document.querySelectorAll('[name=g]').forEach(r=>r.onchange=()=>{S.kid.g=r.value;save()});
+ document.querySelectorAll('[name=ser]').forEach(r=>r.onchange=()=>{S.series=r.value;save();drawParent()});
+ $('ppath').querySelectorAll('[data-p]').forEach(e=>e.onclick=()=>{S.classNow[S.series]=e.dataset.p;save();drawParent()});
+ $('cnClear').onclick=()=>{S.classNow[S.series]='';save();drawParent()};
+ $('pbody').querySelectorAll('[data-t]').forEach(c=>c.onchange=()=>{if(c.checked)delete S.off[c.dataset.t];else S.off[c.dataset.t]=1;save()});
+ $('helpOn').onchange=()=>{S.helpOn=$('helpOn').checked;save()};
+ $('seenReset').onclick=()=>{S.seen={};S.helpOn=true;save();drawParent()};
+ $('reset').onclick=()=>{if($('delWord').value.trim().toUpperCase()!=='TRINTI'){$('delMsg').textContent='Pirma įrašyk žodį TRINTI.';return}
+  S=Object.assign({stars:0,calm:0,stats:{},days:{},log:[],resume:null,seen:S.seen,helpOn:S.helpOn},{series:S.series,sem:S.sem,off:S.off,classNow:S.classNow,kid:S.kid});save();drawParent();$('delMsg').textContent='Ištrinta.'};
+}
+show('home');
+</script>
+</body>
+</html>
