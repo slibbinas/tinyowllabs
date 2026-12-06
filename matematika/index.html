@@ -161,6 +161,20 @@ button:disabled{opacity:.4;cursor:default}
 @keyframes wob{0%,100%{transform:rotate(0)}25%{transform:rotate(-25deg)}75%{transform:rotate(25deg)}}
 .jump{animation:jump .6s}
 @keyframes jump{0%,100%{transform:translateY(0)}40%{transform:translateY(-24px) rotate(-15deg)}}
+.rep{background:#FCEBEB;border-radius:14px;padding:10px 12px;margin:14px 0 0}
+.rep b{display:block;color:#791F1F;font-size:15px;margin-bottom:6px}
+.chip{font-size:16px;padding:6px 12px;background:#fff;color:#3A2E22;border:1px solid #F0C9C9;border-radius:999px;margin:3px}
+.chip .src{font-size:12px;color:#B44A1E;margin-left:4px}
+.pnode .bad{position:absolute;top:-8px;right:-8px;width:18px;height:18px;border-radius:50%;background:#E24B4A;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.lg i.sb{background:#E24B4A;box-shadow:none;color:#fff;font-size:11px;font-style:normal;font-weight:700;text-align:center;line-height:16px}
+.seg2{display:flex;border:2px solid #CFE6C4;border-radius:12px;overflow:hidden;max-width:440px}
+.seg2 button{flex:1;border-radius:0;background:#fff;color:#5A4630;font-size:15px;padding:8px}
+.seg2 button.on{background:#7CB98B;color:#fff}
+.stbox{background:#F7F1E6;border-radius:12px;padding:10px 12px;font-size:15px;margin:10px 0;line-height:1.5}
+.lv{white-space:nowrap}
+.lv button{font-size:12px;padding:4px 8px;border-radius:999px;background:#F1E8D8;color:#5A4630;margin:1px}
+.lv button.g.on{background:#A8DB8F;color:#27500A}.lv button.v.on{background:#FFD666;color:#633806}.lv button.s.on{background:#F7C1C1;color:#791F1F}
+.schoolcls{font-size:12px;color:#B44A1E;margin-top:2px}
 </style>
 </head>
 <body>
@@ -175,8 +189,9 @@ button:disabled{opacity:.4;cursor:default}
 <section id="home">
   <div class="card">
     <button class="big" id="cont"></button>
+    <div id="rep"></div>
     <div id="path" style="margin-top:14px"></div>
-    <div class="legend"><span class="lg"><i></i>nebandyta</span><span class="lg"><i class="m1"></i>pradėta</span><span class="lg"><i class="m2"></i>sekasi</span><span class="lg"><i class="m3"></i>išmokta</span><span class="lg"><i class="nw"></i>📍 einama tema</span></div>
+    <div class="legend"><span class="lg"><i></i>nebandyta</span><span class="lg"><i class="m1"></i>pradėta</span><span class="lg"><i class="m2"></i>sekasi</span><span class="lg"><i class="m3"></i>išmokta</span><span class="lg"><i class="nw"></i>📍 einama tema</span><span class="lg"><i class="sb">!</i>mokykloje sunkiau</span></div>
     <div class="slabel" id="semtitle" style="font-size:17px;color:#5A4630;margin-top:18px"></div>
     <div class="topics" id="topics"></div>
   </div>
@@ -216,7 +231,7 @@ const ANIMALS=['🐶','🐱','🐰','🦊','🐻','🐼','🐨','🐯','🦁','�
 /* ---------- būsena ---------- */
 const KEY='sraige-matematika-v2';
 let stored={};try{stored=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
-let S=Object.assign({stars:0,calm:0,series:'taip',sem:1,off:{},stats:{},days:{},log:[],resume:null,classNow:{},kid:{name:'',g:'m'},seen:{},helpOn:true},stored);
+let S=Object.assign({stars:0,calm:0,series:'taip',sem:1,off:{},stats:{},days:{},log:[],resume:null,classNow:{},cnMode:{},cnMeta:{},dien:{},school:{},kid:{name:'',g:'m'},seen:{},helpOn:true},stored);
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const NM=()=>esc(S.kid.name||(BOY()?'Jonas':'Ema'));
 const BOY=()=>T&&T.boy!==undefined?T.boy:S.kid.g==='b';
@@ -234,14 +249,29 @@ const TOPICS={
 const SERIES={
  taip:{n:'„Taip!“',note:'I pusmečio tvarka pagal vienos 2 klasės dienyną (2026 m. rugsėjis - gruodis). Toliau - pagal NŠA ilgalaikio plano tvarką, su vadovėlio turiniu nepatikrinta.',
   1:['sk100','sa100','det1','mase','laik','daug','lent','dal','lyg','det2','tvark'],
-  2:['sk1000','sa1000','dalys','pin','sek','algo','temp','ilg','plot','turis','sim','figur','diag'],now:'det2'},
+  2:['sk1000','sa1000','dalys','pin','sek','algo','temp','ilg','plot','turis','sim','figur','diag'],now:''},
  mm:{n:'„Maži milžinai“',note:'Tvarka pagal NŠA ilgalaikio plano pavyzdį 2 klasei. Su „Maži milžinai“ vadovėlio turiniu nepatikrinta.',
   1:['sk100','sa100','sk1000','sa1000','det1','daug','lent','dal','lyg','det2','tvark'],
   2:['dalys','pin','sek','algo','mase','temp','laik','ilg','plot','turis','sim','figur','diag'],now:''},
 };
 const topicsFor=s=>SERIES[S.series][s].filter(t=>!S.off[t]);
 const order=()=>[...SERIES[S.series][1],...SERIES[S.series][2]];
-const classNow=()=>S.classNow[S.series]!==undefined?S.classNow[S.series]:SERIES[S.series].now;
+const cnMode=()=>S.cnMode[S.series]||'rank';
+const classNow=()=>cnMode()==='dienynas'?((S.dien[S.series]||{}).t||''):(S.classNow[S.series]!==undefined?S.classNow[S.series]:SERIES[S.series].now);
+const weakApp=t=>{const s=S.stats[t];return!!s&&s.n>=5&&s.ok1/s.n<.5};
+const weakSchool=t=>!!S.school[t]&&S.school[t].lvl==='s';
+const repeatList=()=>order().filter(t=>!S.off[t]&&(weakSchool(t)||weakApp(t)));
+function importHash(){
+ const m=location.hash.match(/^#dienynas=([A-Za-z0-9_-]+)/);if(!m)return;
+ try{
+  const b=atob(m[1].replace(/-/g,'+').replace(/_/g,'/'));const j=JSON.parse(new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0))));
+  const ser=j.s&&SERIES[j.s]?j.s:S.series;S.series=ser;
+  if(j.t&&TOPICS[j.t]){S.dien[ser]={t:j.t,d:j.d||'',src:j.src||'',upd:today()};S.cnMode[ser]='dienynas'}
+  let k=0;if(j.m)Object.entries(j.m).forEach(([t,v])=>{if(!TOPICS[t]||!'gvs'.includes(v[0]))return;const c=S.school[t];if(c&&c.by==='tėvai')return;S.school[t]={lvl:v[0],by:'dienynas',d:v[1]||'',note:v[2]||''};k++});
+  save();history.replaceState(null,'',location.pathname+location.search);
+  setTimeout(()=>modal('📥 Atnaujinta iš dienyno',[['📍','Einama tema: '+(TOPICS[j.t]?TOPICS[j.t].n:'nepakeista')],['🏫','Mokyklos įvertinimų atnaujinta: '+k]],[['Gerai']]),300);
+ }catch(e){setTimeout(()=>modal('Nuoroda netinka',[['⚠️','Dienyno nuorodos nepavyko perskaityti. Paprašyk naujos.']],[['Gerai']]),300)}
+}
 
 /* ---------- paaiškinimai ---------- */
 const HELP={
@@ -838,17 +868,20 @@ function show(id){['home','play','parent'].forEach(x=>$(x).classList.toggle('hid
 function mastery(t){const s=S.stats[t];if(!s)return'☆☆☆';const k=Math.min(3,Math.floor(s.ok1/5));return'⭐'.repeat(k)+'☆'.repeat(3-k)}
 const lvl=t=>{const s=S.stats[t];if(!s||!s.n)return'';const k=Math.floor(s.ok1/5);return k>=3?'m3':k>=1?'m2':'m1'};
 function nodes(list){const ord=order(),cn=ord.indexOf(classNow());
- return list.map((t,j)=>{const i=ord.indexOf(t);return(j?'<div class="plink"></div>':'')+`<div class="pnode ${lvl(t)} ${i===cn?'now':''} ${S.off[t]?'locked':''}" data-p="${t}" title="${i+1}. ${TOPICS[t].n}">${i===cn?'<span class="pin">📍</span>':''}${TOPICS[t].ic}<span class="pn">${i+1}</span></div>`}).join('')}
+ return list.map((t,j)=>{const i=ord.indexOf(t);return(j?'<div class="plink"></div>':'')+`<div class="pnode ${lvl(t)} ${i===cn?'now':''} ${S.off[t]?'locked':''}" data-p="${t}" title="${i+1}. ${TOPICS[t].n}">${i===cn?'<span class="pin">📍</span>':''}${weakSchool(t)?'<span class="bad">!</span>':''}${TOPICS[t].ic}<span class="pn">${i+1}</span></div>`}).join('')}
 function pathHTML(){return [1,2].map(s=>`<div class="prow ${S.sem===s?'on':''}" data-sem="${s}"><span class="plab">${s===1?'I':'II'} pusmetis</span><div class="path">${nodes(SERIES[S.series][s])}</div></div>`).join('')}
 function drawHome(){
  $('stars').textContent='⭐ '+S.stars;$('calm').style.width=S.calm*10+'%';
  $('zoo').innerHTML=ANIMALS.map((a,i)=>`<span class="${i<Math.floor(S.stars/3)?'':'locked'}">${a}</span>`).join('');
  $('semtitle').textContent=(S.sem===1?'I':'II')+' pusmečio temos';
  const ord=order(),cn=ord.indexOf(classNow()),list=topicsFor(S.sem);
+ const rl=repeatList();
+ $('rep').innerHTML=rl.length?`<div class="rep"><b>Verta pakartoti</b>${rl.map(t=>`<button class="chip" data-r="${t}">${TOPICS[t].ic} ${TOPICS[t].n}<span class="src">${[weakSchool(t)?'mokykla':'',weakApp(t)?'čia':''].filter(Boolean).join(' · ')}</span></button>`).join('')}</div>`:'';
+ $('rep').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>startTopic(b.dataset.r));
  $('path').innerHTML=pathHTML();
  $('path').querySelectorAll('[data-sem]').forEach(b=>b.onclick=()=>{S.sem=+b.dataset.sem;save();drawHome()});
  $('path').querySelectorAll('[data-p]').forEach(e=>e.onclick=ev=>{ev.stopPropagation();if(S.off[e.dataset.p])return;S.sem=SERIES[S.series][1].includes(e.dataset.p)?1:2;save();startTopic(e.dataset.p)});
- $('topics').innerHTML=list.map(t=>{const i=ord.indexOf(t);return`<div class="topic ${cn>=0&&i<cn?'past':''}" data-t="${t}"><span class="no">${i+1}</span><span class="ic">${TOPICS[t].ic}</span>${TOPICS[t].n}<div class="m">${mastery(t)}</div>${i===cn?'<div class="cls">📍 einama tema</div>':cn>=0&&i<cn?'<div class="cls">✓ jau išeita</div>':''}</div>`}).join('')||'<p class="note">Šiame pusmetyje visos temos išjungtos (Tėvams).</p>';
+ $('topics').innerHTML=list.map(t=>{const i=ord.indexOf(t);return`<div class="topic ${cn>=0&&i<cn?'past':''}" data-t="${t}"><span class="no">${i+1}</span><span class="ic">${TOPICS[t].ic}</span>${TOPICS[t].n}<div class="m">${mastery(t)}</div>${i===cn?'<div class="cls">📍 einama tema</div>':cn>=0&&i<cn?'<div class="cls">✓ jau išeita</div>':''}${weakSchool(t)?'<div class="schoolcls">🏫 mokykloje sunkiau</div>':''}</div>`}).join('')||'<p class="note">Šiame pusmetyje visos temos išjungtos (Tėvams).</p>';
  document.querySelectorAll('.topic').forEach(e=>e.onclick=()=>startTopic(e.dataset.t));
  const r=S.resume&&TOPICS[S.resume.t]&&!S.off[S.resume.t]?S.resume:null;
  const first=r?r.t:(classNow()&&!S.off[classNow()]?classNow():(list[0]||topicsFor(1)[0]));
@@ -884,14 +917,21 @@ function drawParent(){
  <h3>Vadovėlio serija</h3>
  ${Object.entries(SERIES).map(([k,s])=>`<label><input type="radio" name="ser" value="${k}" ${S.series===k?'checked':''}> ${s.n}</label>`).join('')}
  <p class="note">${SERIES[S.series].note}</p>
- <h3>Einama tema</h3><p class="note">Paspausk temą, kurią klasė eina dabar. Ji bus pažymėta 📍, ankstesnės - „jau išeita“, o mygtukas „Pradėti“ siūlys ją. Dabar: <b>${cn?(all.indexOf(cn)+1)+'. '+TOPICS[cn].n:'nepasirinkta'}</b>. <button class="sec" id="cnClear" style="font-size:13px;padding:4px 10px">Nežinau</button></p>
+ <h3>Einama tema</h3>
+ <div class="seg2"><button data-cm="rank" class="${cnMode()==='rank'?'on':''}">Rankiniu būdu</button><button data-cm="dienynas" class="${cnMode()==='dienynas'?'on':''}">Iš dienyno</button></div>
+ <div class="stbox"><b>Dabar: ${cn?(all.indexOf(cn)+1)+'. '+TOPICS[cn].n:'nepasirinkta'}</b><br>${cnMode()==='dienynas'?(S.dien[S.series]?`Šaltinis: dienynas, ${esc(S.dien[S.series].d)} pamoka „${esc(S.dien[S.series].src)}“<br>Atnaujinta: ${esc(S.dien[S.series].upd)}`:'Dienyno duomenų dar nėra. Jie atsiras atidarius nuorodą iš dienyno laiško.'):(S.cnMeta[S.series]?`Nustatė: tėvai, ${esc(S.cnMeta[S.series].d)}`:'Nustatė: niekas (pasirink temą take)')}</div>
  <div class="path" id="ppath">${pathHTML()}</div>
- <h3>Silpniausios temos</h3><p>${weak.length?weak.map(t=>`${TOPICS[t].ic} ${TOPICS[t].n} (${pct(S.stats[t].ok1,S.stats[t].n)} iš pirmo karto)`).join('<br>'):'<span class="note">Dar per mažai duomenų: reikia bent 5 uždavinių vienoje temoje.</span>'}</p>
+ <p class="note">Paspaudus temą take, ji pasirenkama rankiniu būdu. 📍 rodo einamą temą, ankstesnės pažymimos „jau išeita“, o mygtukas „Pradėti“ siūlo ją. <button class="sec" id="cnClear" style="font-size:13px;padding:4px 10px">Nežinau, nerodyti</button></p>
+ <h3>Silpniausios temos</h3>
+ <p><b style="font-size:15px">Čia, programėlėje:</b><br>${weak.length?weak.map(t=>`${TOPICS[t].ic} ${TOPICS[t].n} (${pct(S.stats[t].ok1,S.stats[t].n)} iš pirmo karto)`).join('<br>'):'<span class="note">Dar per mažai duomenų: reikia bent 5 uždavinių vienoje temoje.</span>'}</p>
+ <p><b style="font-size:15px">Mokykloje:</b><br>${all.filter(weakSchool).map(t=>`${TOPICS[t].ic} ${TOPICS[t].n} <span class="note">(${S.school[t].by==='dienynas'?'dienynas '+esc(S.school[t].d):'pažymėta ranka'})</span>`).join('<br>')||'<span class="note">Nepažymėta. Pažymėk lentelėje „Temos“, stulpelyje „Mokykloje“.</span>'}</p>
+ <p class="note">Temos, kurios silpnos čia (mažiau nei pusė iš pirmo karto) arba mokykloje („sunkiai“), rodomos pradžios ekrane bloke „Verta pakartoti“.</p>
  <h3>Paskutinės dienos</h3>
  <table><tr><th>Diena</th><th>Uždavinių</th><th>Iš pirmo karto</th></tr>${days.map(d=>`<tr><td>${d}</td><td>${S.days[d].n}</td><td>${S.days[d].ok1} (${pct(S.days[d].ok1,S.days[d].n)})</td></tr>`).join('')||'<tr><td colspan="3" class="note">Dar nebuvo</td></tr>'}</table>
  <h3>Temos</h3><p class="note">Nuimta varnelė - tema vaikui nerodoma.</p>
- <table><tr><th>Rodyti</th><th>Tema</th><th>Pusm.</th><th>Uždavinių</th><th>Iš pirmo karto</th><th>Paskutinį kartą</th></tr>
- ${all.map((t,i)=>{const s=S.stats[t]||{n:0,ok1:0,last:''};return`<tr><td><input type="checkbox" data-t="${t}" ${S.off[t]?'':'checked'}></td><td>${i+1}. ${TOPICS[t].ic} ${TOPICS[t].n}</td><td>${SERIES[S.series][1].includes(t)?'I':'II'}</td><td>${s.n}</td><td>${s.ok1} (${pct(s.ok1,s.n)})</td><td>${s.last||'-'}</td></tr>`}).join('')}</table>
+ <table><tr><th>Rodyti</th><th>Tema</th><th>Mokykloje</th><th>Uždavinių</th><th>Iš pirmo karto</th><th>Paskutinį kartą</th></tr>
+ ${all.map((t,i)=>{const s=S.stats[t]||{n:0,ok1:0,last:''},sc=S.school[t];return`<tr><td><input type="checkbox" data-t="${t}" ${S.off[t]?'':'checked'}></td><td>${i+1}. ${TOPICS[t].ic} ${TOPICS[t].n}</td><td><span class="lv">${[['g','gerai'],['v','vidut.'],['s','sunkiai']].map(([k,l])=>`<button class="${k} ${sc&&sc.lvl===k?'on':''}" data-sc="${t}" data-l="${k}">${l}</button>`).join('')}</span>${sc?`<br><span class="note">${sc.by==='dienynas'?'dienynas '+esc(sc.d)+(sc.note?': „'+esc(sc.note)+'“':''):'pažymėta ranka'}</span>`:''}</td><td>${s.n}</td><td>${s.ok1} (${pct(s.ok1,s.n)})</td><td>${s.last||'-'}</td></tr>`}).join('')}</table>
+ <p class="note">Stulpelis „Mokykloje“: kaip šios temos sekasi mokykloje. Paspaudus tą patį dar kartą - žymė nuimama.</p>
  <h3>Paskutinės klaidos</h3>
  <table><tr><th>Diena</th><th>Tema</th><th>Uždavinys</th><th>Atsakė</th><th>Teisinga</th></tr>${S.log.slice(0,20).map(l=>`<tr><td>${l.d}</td><td>${TOPICS[l.t]?TOPICS[l.t].ic:''}</td><td>${esc(l.q)}</td><td>${esc(l.a)}</td><td>${esc(l.c)}</td></tr>`).join('')||'<tr><td colspan="5" class="note">Klaidų dar nėra</td></tr>'}</table>
  <h3>Paaiškinimai „Kaip žaisti“</h3>
@@ -899,7 +939,7 @@ function drawParent(){
  <button class="sec" id="seenReset" style="font-size:15px;padding:8px 14px;margin-top:6px">Rodyti visus paaiškinimus dar kartą nuo pradžių</button>
  <p class="note">Mygtukas „?“ žaidime paaiškinimą rodo visada, nepriklausomai nuo šio nustatymo.</p>
  <h3>Ištrinti statistiką</h3>
- <p class="note">Bus ištrinta: statistika, klaidos, žvaigždutės, zoologijos sodas. Liks: vardas, serija, einama tema, paslėptos temos. Atkurti nebus galima.</p>
+ <p class="note">Bus ištrinta: statistika, klaidos, žvaigždutės, zoologijos sodas. Liks: vardas, serija, einama tema, mokyklos žymės, paslėptos temos. Atkurti nebus galima.</p>
  <label>Įrašyk žodį <b>TRINTI</b>: <input type="text" id="delWord" maxlength="10" style="width:140px"></label>
  <button class="sec" id="reset" style="margin-top:6px">Ištrinti</button> <span class="note" id="delMsg"></span>
  <p class="note">Duomenys saugomi tik šiame įrenginyje ir šioje naršyklėje.</p>`;
@@ -907,14 +947,17 @@ function drawParent(){
  $('kname').onchange=()=>{S.kid.name=$('kname').value.trim();save()};
  document.querySelectorAll('[name=g]').forEach(r=>r.onchange=()=>{S.kid.g=r.value;save()});
  document.querySelectorAll('[name=ser]').forEach(r=>r.onchange=()=>{S.series=r.value;save();drawParent()});
- $('ppath').querySelectorAll('[data-p]').forEach(e=>e.onclick=()=>{S.classNow[S.series]=e.dataset.p;save();drawParent()});
- $('cnClear').onclick=()=>{S.classNow[S.series]='';save();drawParent()};
+ $('ppath').querySelectorAll('[data-p]').forEach(e=>e.onclick=ev=>{ev.stopPropagation();S.classNow[S.series]=e.dataset.p;S.cnMode[S.series]='rank';S.cnMeta[S.series]={d:today()};save();drawParent()});
+ $('cnClear').onclick=()=>{S.classNow[S.series]='';S.cnMode[S.series]='rank';S.cnMeta[S.series]=null;save();drawParent()};
+ $('pbody').querySelectorAll('[data-cm]').forEach(b=>b.onclick=()=>{S.cnMode[S.series]=b.dataset.cm;save();drawParent()});
+ $('pbody').querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>{const t=b.dataset.sc,l=b.dataset.l,c=S.school[t];if(c&&c.lvl===l&&c.by==='tėvai')delete S.school[t];else S.school[t]={lvl:l,by:'tėvai',d:today()};save();drawParent()});
  $('pbody').querySelectorAll('[data-t]').forEach(c=>c.onchange=()=>{if(c.checked)delete S.off[c.dataset.t];else S.off[c.dataset.t]=1;save()});
  $('helpOn').onchange=()=>{S.helpOn=$('helpOn').checked;save()};
  $('seenReset').onclick=()=>{S.seen={};S.helpOn=true;save();drawParent()};
  $('reset').onclick=()=>{if($('delWord').value.trim().toUpperCase()!=='TRINTI'){$('delMsg').textContent='Pirma įrašyk žodį TRINTI.';return}
-  S=Object.assign({stars:0,calm:0,stats:{},days:{},log:[],resume:null,seen:S.seen,helpOn:S.helpOn},{series:S.series,sem:S.sem,off:S.off,classNow:S.classNow,kid:S.kid});save();drawParent();$('delMsg').textContent='Ištrinta.'};
+  S=Object.assign({stars:0,calm:0,stats:{},days:{},log:[],resume:null,seen:S.seen,helpOn:S.helpOn},{series:S.series,sem:S.sem,off:S.off,classNow:S.classNow,cnMode:S.cnMode,cnMeta:S.cnMeta,dien:S.dien,school:S.school,kid:S.kid});save();drawParent();$('delMsg').textContent='Ištrinta.'};
 }
+importHash();
 show('home');
 </script>
 </body>
