@@ -262,15 +262,14 @@ const weakApp=t=>{const s=S.stats[t];return!!s&&s.n>=5&&s.ok1/s.n<.5};
 const weakSchool=t=>!!S.school[t]&&S.school[t].lvl==='s';
 const repeatList=()=>order().filter(t=>!S.off[t]&&(weakSchool(t)||weakApp(t)));
 function importHash(){
- const m=location.hash.match(/^#dienynas=([A-Za-z0-9_-]+)/);if(!m)return;
- try{
-  const b=atob(m[1].replace(/-/g,'+').replace(/_/g,'/'));const j=JSON.parse(new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0))));
-  const ser=j.s&&SERIES[j.s]?j.s:S.series;S.series=ser;
-  if(j.t&&TOPICS[j.t]){S.dien[ser]={t:j.t,d:j.d||'',src:j.src||'',upd:today()};S.cnMode[ser]='dienynas'}
-  let k=0;if(j.m)Object.entries(j.m).forEach(([t,v])=>{if(!TOPICS[t]||!'gvs'.includes(v[0]))return;const c=S.school[t];if(c&&c.by==='tėvai')return;S.school[t]={lvl:v[0],by:'dienynas',d:v[1]||'',note:v[2]||''};k++});
-  save();history.replaceState(null,'',location.pathname+location.search);
-  setTimeout(()=>modal('📥 Atnaujinta iš dienyno',[['📍','Einama tema: '+(TOPICS[j.t]?TOPICS[j.t].n:'nepakeista')],['🏫','Mokyklos įvertinimų atnaujinta: '+k]],[['Gerai']]),300);
- }catch(e){setTimeout(()=>modal('Nuoroda netinka',[['⚠️','Dienyno nuorodos nepavyko perskaityti. Paprašyk naujos.']],[['Gerai']]),300)}
+ const m=location.hash.match(/^#dienynas=([a-z0-9]*)\.(\d{4}-\d{2}-\d{2})((?:\.[a-z0-9]+-[gvs])*)$/);
+ if(!location.hash.startsWith('#dienynas='))return;
+ if(!m){history.replaceState(null,'',location.pathname+location.search);setTimeout(()=>modal('Nuoroda netinka',[['⚠️','Dienyno nuorodos nepavyko perskaityti. Paprašyk naujos.']],[['Gerai']]),300);return}
+ const [,t,d,zs]=m,ser=S.series;
+ if(TOPICS[t]){S.dien[ser]={t,d,src:'',upd:today()};S.cnMode[ser]='dienynas'}
+ let k=0;zs.split('.').filter(Boolean).forEach(z=>{const [tp,l]=z.split('-');if(!TOPICS[tp])return;const c=S.school[tp];if(c&&c.by==='tėvai')return;S.school[tp]={lvl:l,by:'dienynas',d,note:''};k++});
+ save();history.replaceState(null,'',location.pathname+location.search);
+ setTimeout(()=>modal('📥 Atnaujinta iš dienyno',[['📍','Einama tema: '+(TOPICS[t]?TOPICS[t].n:'nepakeista')],['🏫','Mokyklos įvertinimų atnaujinta: '+k]],[['Gerai']]),300);
 }
 
 /* ---------- paaiškinimai ---------- */
@@ -919,7 +918,7 @@ function drawParent(){
  <p class="note">${SERIES[S.series].note}</p>
  <h3>Einama tema</h3>
  <div class="seg2"><button data-cm="rank" class="${cnMode()==='rank'?'on':''}">Rankiniu būdu</button><button data-cm="dienynas" class="${cnMode()==='dienynas'?'on':''}">Iš dienyno</button></div>
- <div class="stbox"><b>Dabar: ${cn?(all.indexOf(cn)+1)+'. '+TOPICS[cn].n:'nepasirinkta'}</b><br>${cnMode()==='dienynas'?(S.dien[S.series]?`Šaltinis: dienynas, ${esc(S.dien[S.series].d)} pamoka „${esc(S.dien[S.series].src)}“<br>Atnaujinta: ${esc(S.dien[S.series].upd)}`:'Dienyno duomenų dar nėra. Jie atsiras atidarius nuorodą iš dienyno laiško.'):(S.cnMeta[S.series]?`Nustatė: tėvai, ${esc(S.cnMeta[S.series].d)}`:'Nustatė: niekas (pasirink temą take)')}</div>
+ <div class="stbox"><b>Dabar: ${cn?(all.indexOf(cn)+1)+'. '+TOPICS[cn].n:'nepasirinkta'}</b><br>${cnMode()==='dienynas'?(S.dien[S.series]?`Šaltinis: dienynas, ${esc(S.dien[S.series].d)} pamoka<br>Atnaujinta: ${esc(S.dien[S.series].upd)}`:'Dienyno duomenų dar nėra. Jie atsiras atidarius nuorodą iš dienyno laiško.'):(S.cnMeta[S.series]?`Nustatė: tėvai, ${esc(S.cnMeta[S.series].d)}`:'Nustatė: niekas (pasirink temą take)')}</div>
  <div class="path" id="ppath">${pathHTML()}</div>
  <p class="note">Paspaudus temą take, ji pasirenkama rankiniu būdu. 📍 rodo einamą temą, ankstesnės pažymimos „jau išeita“, o mygtukas „Pradėti“ siūlo ją. <button class="sec" id="cnClear" style="font-size:13px;padding:4px 10px">Nežinau, nerodyti</button></p>
  <h3>Silpniausios temos</h3>
