@@ -96,3 +96,25 @@ footer p { margin: 0 0 6px; }
   50% { opacity: 1; box-shadow: 0 0 10px 4px rgba(255, 30, 30, .85); }
 }
 @media (prefers-reduced-motion: reduce) { .halloween .brand .eye { animation: none; } }
+
+/* Pagrindinis puslapis (V 2026-12-06): grupės, kortelė - ikona prie pavadinimo, aprašas per visą plotį; PC du stulpeliai. */
+.pagr .grupe { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 28px 0 10px; }
+.pagr .products li { display: grid; grid-template-columns: 40px 1fr; grid-template-rows: auto 1fr auto; column-gap: 12px; row-gap: 8px; padding: 14px; }
+.pagr .products li > div { display: contents; }
+.pagr .products li > a { grid-column: 1; grid-row: 1; }
+.pagr .products img { width: 40px; height: 40px; border-radius: 10px; }
+.pagr .products h2 { grid-column: 2; grid-row: 1; align-self: center; margin: 0; }
+.pagr .products li p:not(.links) { grid-column: 1 / -1; grid-row: 2; margin: 0; }
+.pagr .products .links { grid-column: 1 / -1; grid-row: 3; }
+@media (min-width: 760px) {
+  main.pagr { max-width: 1000px; }
+  .pagr .products { grid-template-columns: 1fr 1fr; gap: 14px; }
+  .pagr .products li { grid-template-columns: 48px 1fr; column-gap: 14px; row-gap: 10px; padding: 18px; }
+  .pagr .products img { width: 48px; height: 48px; border-radius: 12px; }
+  .pagr .products .eil { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 759px) {
+  .pagr .products { gap: 10px; }
+  .pagr .products h2 { font-size: 17px; }
+  .pagr .products p { font-size: 14px; }
+}

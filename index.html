@@ -7,11 +7,11 @@
 <meta name="description" content="TinyOwl makes small tools for the things at home: Wear OS and Android apps for home ventilation and 3D printers, and open-source firmware for printers and laser engravers.">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/style.css?v=20261202b">
+<link rel="stylesheet" href="/style.css?v=20261206">
 <script>try{var q=new URLSearchParams(location.search).get("theme");if(q==="light"||q==="dark")localStorage.setItem("tema",q);var m=localStorage.getItem("tema");if(m==="light"||m==="dark")document.documentElement.dataset.theme=m;}catch(e){}</script>
 </head>
 <body>
-<main>
+<main class="pagr">
 <header class="top">
   <div class="brand"><span class="owlwrap"><img class="owl owl-l" src="/logo-sviesiai.png" alt=""><img class="owl owl-d" src="/logo-tamsiai.png" alt=""><span class="eye" style="left:36.1%"></span><span class="eye" style="left:63.9%"></span></span><div><b>TinyOwl</b><span class="motto">Software born at night.</span></div></div>
   <div class="theme" role="group" aria-label="Theme">
@@ -24,6 +24,7 @@
 <h1>Small tools for the things at home</h1>
 <p class="lead">Apps and firmware that keep an eye on the machines in your home, so you don't have to walk over and look.</p>
 
+<h2 class="grupe">Home, phone and watch</h2>
 <ul class="products">
 <li>
   <a href="/wristcontrol/"><img src="/ikonos/wristcontrol.png" alt=""></a>
@@ -31,14 +32,6 @@
     <h2><a href="/wristcontrol/">Wrist Control for Vallox</a></h2>
     <p>Your Vallox heat recovery ventilation on a Wear OS watch: air quality at a glance, modes in two taps.</p>
     <p class="links eil"><span><a href="/wristcontrol/">About</a> · <a href="/wristcontrol/guide/">User guide</a> · <a href="/wristcontrol/demo/">Live demo</a> · <a href="/wristcontrol/privacy/">Privacy</a></span><span class="testui"><span class="soon">Coming to Google Play</span><a href="mailto:hello@tinyowllabs.com?subject=Wrist%20Control%20tester&amp;body=Google%20account%20email%20on%20my%20watch%3A%20%0AWatch%20model%3A%20%0AVallox%20unit%20model%3A%20%0A" target="_blank" rel="noopener">Apply to test</a></span></p>
-  </div>
-</li>
-<li>
-  <a href="/tinyspools/"><img src="/ikonos/tinyspools.png" alt=""></a>
-  <div>
-    <h2><a href="/tinyspools/">TinySpools</a></h2>
-    <p>Your 3D printer filament on your phone: what you have, how much is left and on which shelf. Scan a box barcode, print a QR label or tap an NFC sticker to find a spool.</p>
-    <p class="links eil"><span><a href="/tinyspools/">About</a> · <a href="/tinyspools/guide/">User guide</a> · <a href="/tinyspools/demo/">Live demo</a> · <a href="/tinyspools/privacy/">Privacy</a></span><span class="testui"><span class="soon">Coming to Google Play</span><a href="mailto:hello@tinyowllabs.com?subject=TinySpools%20tester&amp;body=Google%20account%20email%20on%20my%20phone%3A%20%0APhone%20model%3A%20%0A" target="_blank" rel="noopener">Apply to test</a></span></p>
   </div>
 </li>
 <li>
@@ -57,14 +50,9 @@
     <p class="links eil"><span><a href="/tinybridge/">About</a> · <a href="/tinybridge/guide/">User guide</a> · <a href="/tinybridge/privacy/">Privacy</a></span><span class="testui"><span class="soon">Coming to Google Play</span></span></p>
   </div>
 </li>
-<li>
-  <a href="/tinystatus/"><img src="/ikonos/tinystatus.png" alt=""></a>
-  <div>
-    <h2><a href="/tinystatus/">TinyStatus</a></h2>
-    <p>Your TinyMaker and Bambu Lab 3D printers on a Wear OS watch: progress, time left and a nudge when the print is done.</p>
-    <p class="links eil"><span><a href="/tinystatus/">About</a> · <a href="/tinystatus/guide/">User guide</a> · <a href="/tinystatus/demo/">Live demo</a> · <a href="/tinystatus/privacy/">Privacy</a></span><span class="testui"><span class="soon">Coming to Google Play</span><a href="mailto:hello@tinyowllabs.com?subject=TinyStatus%20tester&amp;body=Google%20account%20email%20on%20my%20watch%3A%20%0AWatch%20model%3A%20%0APrinter%20%28TinyMaker%20/%20Bambu%20Lab%20model%29%3A%20%0A" target="_blank" rel="noopener">Apply to test</a></span></p>
-  </div>
-</li>
+</ul>
+<h2 class="grupe">3D printing and making</h2>
+<ul class="products">
 <li>
   <a href="https://tinymakerwifi.com/"><img src="/ikonos/tinymakerwifi.png" alt=""></a>
   <div>
@@ -74,11 +62,27 @@
   </div>
 </li>
 <li>
+  <a href="/tinystatus/"><img src="/ikonos/tinystatus.png" alt=""></a>
+  <div>
+    <h2><a href="/tinystatus/">TinyStatus</a></h2>
+    <p>Your TinyMaker and Bambu Lab 3D printers on a Wear OS watch: progress, time left and a nudge when the print is done.</p>
+    <p class="links eil"><span><a href="/tinystatus/">About</a> · <a href="/tinystatus/guide/">User guide</a> · <a href="/tinystatus/demo/">Live demo</a> · <a href="/tinystatus/privacy/">Privacy</a></span><span class="testui"><span class="soon">Coming to Google Play</span><a href="mailto:hello@tinyowllabs.com?subject=TinyStatus%20tester&amp;body=Google%20account%20email%20on%20my%20watch%3A%20%0AWatch%20model%3A%20%0APrinter%20%28TinyMaker%20/%20Bambu%20Lab%20model%29%3A%20%0A" target="_blank" rel="noopener">Apply to test</a></span></p>
+  </div>
+</li>
+<li>
   <a href="https://tinymakerwifi.com/resin/"><img src="/ikonos/tinymakerresin.png?v=1" alt=""></a>
   <div>
     <h2><a href="https://tinymakerwifi.com/resin/">TinyMaker resin library</a></h2>
     <p>Print settings dialled in on the TinyMaker itself: exposure, base layers, lift and density for each resin, with the test prints they came from.</p>
     <p class="links"><a href="https://tinymakerwifi.com/resin/">Resin profiles</a></p>
+  </div>
+</li>
+<li>
+  <a href="/tinyspools/"><img src="/ikonos/tinyspools.png" alt=""></a>
+  <div>
+    <h2><a href="/tinyspools/">TinySpools</a></h2>
+    <p>Your 3D printer filament on your phone: what you have, how much is left and on which shelf. Scan a box barcode, print a QR label or tap an NFC sticker to find a spool.</p>
+    <p class="links eil"><span><a href="/tinyspools/">About</a> · <a href="/tinyspools/guide/">User guide</a> · <a href="/tinyspools/demo/">Live demo</a> · <a href="/tinyspools/privacy/">Privacy</a></span><span class="testui"><span class="soon">Coming to Google Play</span><a href="mailto:hello@tinyowllabs.com?subject=TinySpools%20tester&amp;body=Google%20account%20email%20on%20my%20phone%3A%20%0APhone%20model%3A%20%0A" target="_blank" rel="noopener">Apply to test</a></span></p>
   </div>
 </li>
 <li>
