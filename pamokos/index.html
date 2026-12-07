@@ -152,12 +152,22 @@ button:disabled{opacity:.4;cursor:default}
 .mbox h3{margin:0 44px 12px 0;font-size:22px}
 .mx{position:absolute;top:10px;right:10px;width:44px;height:44px;padding:0;border-radius:50%;background:#EFE3CF;color:#5A4630;font-size:22px;font-weight:700}
 .bk{font-size:17px;padding:9px 16px;background:#EFE3CF;color:#5A4630;font-weight:600}
-.subjs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.rink{display:inline-block;font-size:15px;font-weight:600;color:#2E6B3B;background:#F3F9EE;border:2px solid #CFE6C4;border-radius:999px;padding:4px 14px}
+.subjs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
 .subj{border:3px solid #F1E2C8;border-radius:22px;background:#fff;padding:22px 14px;text-align:center;cursor:pointer;font-size:22px;font-weight:700}
 .subj:hover{border-color:#E8A93A}
-.subj .ic{font-size:64px;display:block;margin-bottom:6px}
-.subj .sub{display:block;font-size:14px;font-weight:400;color:#8A7660;margin-top:4px}
-.pic{font-size:96px;text-align:center;line-height:1.15;margin:6px 0}
+.subj .ic{font-size:64px;height:80px;display:flex;align-items:center;justify-content:center;margin-bottom:6px}
+.subj .nm{display:flex;align-items:flex-start;justify-content:center;min-height:2.6em;line-height:1.3}
+.subj .sub{display:block;font-size:14px;font-weight:400;color:#8A7660;margin-top:10px}
+.ltb{display:inline-flex;width:1em;height:1em;border-radius:.22em;background:linear-gradient(#FFB74D,#F57C00);color:#fff;align-items:center;justify-content:center;vertical-align:-.12em;box-shadow:inset 0 -.06em 0 #0002;line-height:1}
+.ltb b{font-size:.5em;font-weight:800;letter-spacing:-.02em}
+.sw{display:inline-block;width:1.1em;height:0.8em;border-radius:3px;vertical-align:-0.05em;box-shadow:0 0 0 1px #0002}
+.pic{font-size:96px;text-align:center;line-height:1.15;margin:6px 0;min-height:120px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap}
+/* Pastovus išdėstymas: klausimas ir paveikslėlis užima tą patį aukštį, todėl mygtukai nešokinėja (V 2026-12-07) */
+#stage .story{min-height:3.8em}
+.choices.col{display:grid;grid-template-columns:1fr;max-width:540px;margin:12px auto}
+.choices.col button{width:100%;min-height:60px;font-size:20px;line-height:1.25;padding:10px 16px}
+.slot{min-height:2.6em;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.25}
 .dot{display:inline-block;width:96px;height:96px;border-radius:50%;border:3px solid #0002}
 .word{font-size:34px;text-align:center;letter-spacing:2px;margin:8px 0;font-weight:700}
 .word .gap{display:inline-block;min-width:34px;border-bottom:4px solid #E8A93A;color:#E8A93A}
@@ -196,6 +206,31 @@ button:disabled{opacity:.4;cursor:default}
 .lv{white-space:nowrap}
 .lv button{font-size:12px;padding:4px 8px;border-radius:999px;background:#F1E8D8;color:#5A4630;margin:1px}
 .lv button.g.on{background:#A8DB8F;color:#27500A}.lv button.v.on{background:#FFD666;color:#633806}.lv button.s.on{background:#F7C1C1;color:#791F1F}
+.pk{display:flex;gap:10px;margin-top:12px}
+.pk div{flex:1;background:#F7F1E6;border-radius:14px;padding:10px 6px;text-align:center;font-size:13px;color:#6E5C47}
+.pk b{display:block;font-size:30px;font-weight:800;color:#2E6B3B;line-height:1.1}
+.psj{border:2px solid #F1E2C8;border-radius:16px;padding:10px 12px;margin-bottom:8px;cursor:pointer}
+.psj.on{border-color:#7CB98B;background:#F3F9EE}
+.psj .h{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:700}
+.psj .h span{margin-left:auto;font-size:14px;font-weight:600;color:#2E6B3B}
+.pbar{display:flex;height:16px;border-radius:8px;overflow:hidden;background:#E7DCC8;margin:8px 0 2px}
+.pbar i{display:block;height:100%}.pbar .g{background:#4CAF50}.pbar .y{background:#FFD666}
+.pleg{font-size:13px;color:#6E5C47;display:flex;gap:12px;flex-wrap:wrap}
+.pleg b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}
+.trow{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid #F1E6D4;font-size:16px;cursor:pointer}
+.trow .ic{font-size:22px;width:28px;text-align:center}.trow .nm{flex:1}.trow .nm small{display:block;font-size:13px;color:#8A7660}
+.trow.off{opacity:.45}
+.tdet{background:#F7F1E6;border-radius:12px;padding:10px 12px;margin:4px 0 8px;font-size:15px}
+.rbad{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#E24B4A;color:#fff;font-size:12px;font-weight:700;vertical-align:1px}
+.pill{font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.p-g{background:#DFF1DF;color:#1F5A2C}.p-y{background:#FFF0C2;color:#6A4A00}.p-x{background:#F1E8D8;color:#8A7660}
+.wk{display:flex;gap:8px;align-items:flex-end;height:100px;margin-top:6px}
+.wk div{flex:1;text-align:center;font-size:12px;color:#6E5C47}
+.wk i{display:block;background:#9ED2A8;border-radius:6px 6px 0 0;margin-bottom:4px;min-height:2px}
+.parent details{margin-top:14px;border:2px dashed #E0CFAF;border-radius:14px;padding:10px 14px}
+.parent summary{font-size:17px;font-weight:600;cursor:pointer;color:#5A4630}
+.parent .sec2{background:#fff;border-radius:18px;padding:14px;margin-top:12px;border:2px solid #F1E2C8}
+.parent .sec2 h3{margin:0 0 10px}
 .schoolcls{font-size:12px;color:#B44A1E;margin-top:2px}
 </style>
 </head>
@@ -210,6 +245,7 @@ button:disabled{opacity:.4;cursor:default}
 
 <section id="subj" class="hidden">
   <div class="card">
+    <p class="center" style="margin:0 0 6px"><span class="rink" id="rink"></span></p>
     <p class="story center" style="margin-top:0">Ką šiandien mokomės?</p>
     <div class="subjs" id="subjs"></div>
   </div>
@@ -262,7 +298,7 @@ const ANIMALS=['🐶','🐱','🐰','🦊','🐻','🐼','🐨','🐯','🦁','�
 /* ---------- būsena ---------- */
 const KEY='sraige-matematika-v2';
 let stored={};try{stored=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
-let S=Object.assign({stars:0,calm:0,series:'taip',sem:1,off:{},stats:{},days:{},log:[],resume:null,classNow:{},cnMode:{},cnMeta:{},dien:{},school:{},kid:{name:'',g:'m'},seen:{},helpOn:true,subj:'mat',serBy:{},semBy:{},resBy:{},voice:{g:'f',name:''}},stored);
+let S=Object.assign({stars:0,calm:0,series:'taip',sem:1,off:{},stats:{},days:{},log:[],resume:null,classNow:{},cnMode:{},cnMeta:{},dien:{},school:{},kid:{name:'',g:'m'},seen:{},helpOn:true,subj:'mat',serBy:{},semBy:{},resBy:{},voice:{g:'f',name:''},recent:{},items:{},hist:{},skipLearned:true},stored);
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const NM=()=>esc(S.kid.name||(BOY()?'Vytautas':'Elena'));
 const BOY=()=>T&&T.boy!==undefined?T.boy:S.kid.g==='b';
@@ -285,6 +321,11 @@ const TOPICS={
  en_u6:{n:'6 skyrius: šeima',ic:'👪'},en_u7:{n:'7 skyrius: drabužiai',ic:'👕'},en_u8:{n:'8 skyrius: namai',ic:'🏠'},
  en_u9:{n:'9 skyrius: pietūs',ic:'🍎'},en_u11:{n:'11 skyrius: zoologijos sodas',ic:'🦁'},en_u12:{n:'12 skyrius: vakarienė',ic:'🍚'},
  en_u14:{n:'14 skyrius: aš galiu (can)',ic:'🏃'},en_u15:{n:'15 skyrius: sportas',ic:'⚽'},
+ pp_kiti:{n:'Aš ir kiti: elgesys',ic:'🤝',gr:'Visuomenė'},pp_liet:{n:'Lietuva: simboliai ir žemėlapis',ic:'<svg viewBox="0 0 5 3" width="1.4em" height="0.84em" style="vertical-align:-0.08em;border-radius:3px;box-shadow:0 0 0 1px #0002"><rect width="5" height="1" fill="#FDB913"/><rect y="1" width="5" height="1" fill="#006A44"/><rect y="2" width="5" height="1" fill="#C1272D"/></svg>',gr:'Visuomenė'},pp_vietove:{n:'Mano gyvenamoji vietovė',ic:'🏘️',gr:'Visuomenė'},
+ pp_orai:{n:'Orai ir metų laikai',ic:'🌦️',gr:'Visuomenė'},pp_istor:{n:'Istorijos šaltiniai ir Vilniaus legenda',ic:'📜',gr:'Visuomenė'},pp_seima:{n:'Šeima, giminė ir šventės',ic:'👪',gr:'Visuomenė'},
+ pp_augalai:{n:'Augalai ir jų dalys',ic:'🌳',gr:'Gamta'},pp_auga:{n:'Ko reikia augalui',ic:'🌱',gr:'Gamta'},pp_sekla:{n:'Sėklų kelionės',ic:'🌼',gr:'Gamta'},pp_medz:{n:'Daiktai ir medžiagos',ic:'🧲',gr:'Gamta'},
+ pp_pinigai:{n:'Pinigai: norai ir reikmės',ic:'💶',gr:'Visuomenė'},pp_praeitis:{n:'Praeitis: akmuo, metalai, pilys',ic:'🏰',gr:'Visuomenė'},
+ pp_mityba:{n:'Mityba, sveikata ir šiluma',ic:'🍏',gr:'Gamta'},pp_saugu:{n:'Elektra ir pavojai gamtoje',ic:'⚡',gr:'Gamta'},pp_gyv:{n:'Gyvūnai ir Raudonoji knyga',ic:'🦔',gr:'Gamta'},
 };
 const SERIES={
  taip:{n:'„Taip!“',note:'I pusmečio tvarka pagal vienos 2 klasės dienyną (2026 m. rugsėjis - gruodis). Toliau - pagal NŠA ilgalaikio plano tvarką, su vadovėlio turiniu nepatikrinta.',
@@ -296,15 +337,24 @@ const SERIES={
  ltaip:{n:'„Taip!“',note:'Temų tvarka pagal leidyklos „Šviesa“ ugdomosios veiklos planą 2 klasei („Taip!“, 3 dalys). Žodžiai, sakiniai ir tekstai sukurti programėlei, ne nukopijuoti iš vadovėlio.',
   1:['lt_sak','lt_bp','lt_vard','lt_iy','lt_isid','lt_maz','lt_rim','lt_skait','lt_eile'],
   2:['lt_uu','lt_ee','lt_abc','lt_laik','lt_kl'],now:''},
+ pptaip:{n:'„Taip!“',note:'Temos pagal leidyklos „Šviesa“ ilgalaikį planą („Pasaulio pažinimas. Gamtos mokslai ir visuomeninis ugdymas“, 2 klasė, 2024): I pusmetis - vadovėlio 1 dalis, II - 2 dalis. Klausimai sukurti programėlei, ne iš vadovėlio.',
+  1:['pp_kiti','pp_liet','pp_vietove','pp_orai','pp_istor','pp_seima','pp_augalai','pp_auga','pp_sekla','pp_medz'],
+  2:['pp_pinigai','pp_praeitis','pp_mityba','pp_saugu','pp_gyv'],now:''},
  ff1:{n:'Family and Friends 1',note:'Skyriai pagal Oxford „Family and Friends 1“ (2 leidimas). Žodžiai parinkti pagal skyrių temas, su vadovėliu žodis į žodį nesutikrinti. 10 ir 13 skyrių kol kas nėra.',
   1:['en_hi','en_u1','en_u2','en_u3','en_u4','en_u5'],
   2:['en_u6','en_u7','en_u8','en_u9','en_u11','en_u12','en_u14','en_u15'],now:''},
 };
 const SUBJ={
  mat:{n:'Matematika',ic:'🔢',ser:['taip','mm']},
- lt:{n:'Lietuvių kalba',ic:'✏️',ser:['ltaip']},
+ lt:{n:'Lietuvių kalba',ic:'<span class="ltb"><b>Ąė</b></span>',ser:['ltaip']},
  en:{n:'Anglų kalba',ic:'🔤',ser:['ff1']},
+ pp:{n:'Pasaulio pažinimas',ic:'🌍',ser:['pptaip']},
 };
+/* Rinkinys - kurios klasės ir kurių mokslo metų pratybos. Kol rinkinys vienas, pasirinkimo nėra, rodoma tik žymė.
+   Naujai klasei ar metams: naujas įrašas su savo dalykais ir serijomis; temų id turi nesikartoti tarp rinkinių. */
+const RINK=[{id:'2kl-2026',kl:2,mm:'2026-2027',subj:['mat','lt','pp','en']}];
+const rink=()=>RINK[0];
+const rinkTxt=()=>`${rink().kl} klasė · ${rink().mm} m. m.`;
 const subjOf=t=>Object.keys(SUBJ).find(k=>SUBJ[k].ser.some(s=>SERIES[s][1].includes(t)||SERIES[s][2].includes(t)));
 const topicsFor=s=>SERIES[S.series][s].filter(t=>!S.off[t]);
 const order=()=>[...SERIES[S.series][1],...SERIES[S.series][2]];
@@ -368,6 +418,7 @@ const HELP={
 const ENHELP=[['👀','Pažiūrėk į paveikslėlį ir pasirink angliškai parašytą žodį.'],['🔊','Mygtukas 🔊 ištaria žodį. Pirma paklausyk, tada rask paveikslėlį.'],['🔤','Kartais reikia rasti, kokia raide žodis prasideda.']];
 ['en_u1','en_u2','en_u3','en_u4','en_u6','en_u7','en_u8','en_u9','en_u11','en_u12','en_u14','en_u15'].forEach(t=>HELP[t]=ENHELP);
 HELP.en_hi=[['🎨','Spalvos ir skaičiai: pasirink angliškai parašytą žodį.'],['💬','Kartais reikia atsakyti į klausimą, pvz. What\'s your name?'],['🔊','Mygtukas 🔊 ištaria angliškai.']];
+Object.keys(TOPICS).filter(t=>t.startsWith('pp_')).forEach(t=>HELP[t]=[['👀','Perskaityk klausimą ir visus atsakymus, tik tada rink.'],['🗂️','Kartais reikia priskirti daiktą ar gyvūną vienai iš dviejų grupių.'],['🔢','Kartais reikia sudėti eilės tvarka: spausk iš eilės.']]);
 HELP.en_u5=[['📦','Žiūrėk, kur kamuolys: in - dėžėje, on - ant dėžės, under - po dėže.'],['🔊','Mygtukas 🔊 ištaria angliškai.']];
 const HOMEHELP={
  stars:['Žvaigždutės',[['⭐','Žvaigždutę gauni, kai atsakai teisingai iš pirmo karto.'],['🦊','Už kas 3 žvaigždutes zoologijos sode atsiranda naujas gyvūnas.'],['🎁','Jei per 5 uždavinius surinksi bent 3 žvaigždutes - gausi mini žaidimą.']]],
@@ -398,7 +449,14 @@ function confetti(){const set=['🎉','⭐','🌟','✨','🍬','🎈'];for(let 
 
 /* ---------- uždavinio eiga ---------- */
 let G=null,T=null,PAD=null,lastMini=null;
+/* Išmokimas: uždavinys išmoktas po 2 teisingų iš pirmo karto iš eilės; tema išmokta, kai paskutiniai 10 - visi iš pirmo karto. */
+const LEARN=2,MASTER=10;
+const learned=(t,key)=>((S.items[t]||{})[key]||0)>=LEARN;
+const mastered=t=>{const h=S.hist[t]||[];return h.length>=MASTER&&h.every(Boolean)};
 function record(ok1){
+ const key=T.k||T.q,it=S.items[G.t]=S.items[G.t]||{};it[key]=ok1?(it[key]||0)+1:0;
+ const ks=Object.keys(it);if(ks.length>300)ks.slice(0,ks.length-300).forEach(x=>delete it[x]);
+ S.hist[G.t]=[...(S.hist[G.t]||[]),ok1?1:0].slice(-MASTER);
  const st=S.stats[G.t]=S.stats[G.t]||{n:0,ok1:0,last:''};st.n++;if(ok1)st.ok1++;st.last=today();
  const d=S.days[today()]=S.days[today()]||{n:0,ok1:0};d.n++;if(ok1)d.ok1++;
 }
@@ -421,22 +479,32 @@ function success(extra){
 }
 function startTopic(t,i){
  const go=()=>{S.seen[t]=1;save();G={t,i:i||0,ok1:0};show('play');nextTask()};
+ if(mastered(t)&&!i){modal(`✅ ${TOPICS[t].n}`,[['🏆','Šią temą jau moki puikiai: paskutiniai 10 uždavinių - visi iš pirmo karto!'],['🔁','Gali pakartoti arba pasirinkti kitą temą.']],[['Kartojam ▶',go],['← Kita tema']]);return}
  if(S.helpOn&&!S.seen[t]&&HELP[t])modal(`${TOPICS[t].ic} Kaip žaisti: ${TOPICS[t].n}`,HELP[t],[['Supratau, pradedam! ▶',go],['← Atgal']]);else go();
 }
 function nextTask(){
  G.i++;S.resume={t:G.t,i:G.i-1};save();
- T={missed:false,done:false,q:'',c:'',boy:S.kid.g==='b'||(S.kid.g==='x'&&Math.random()<.5)};PAD=null;
- $('round').textContent=`${TOPICS[G.t].ic} ${TOPICS[G.t].n} · ${G.i} iš ${ROUND}`;$('phelp').classList.remove('hidden');
- $('stage').innerHTML='';say('');GEN[G.t]();
+ const boy=S.kid.g==='b'||(S.kid.g==='x'&&Math.random()<.5),rec=S.recent[G.t]||[];
+ $('round').innerHTML=`${TOPICS[G.t].ic} ${TOPICS[G.t].n} · ${G.i} iš ${ROUND}`;$('phelp').classList.remove('hidden');
+ /* Neseniai buvęs uždavinys generuojamas iš naujo: pirma vengiami paskutiniai 10 temoje, jei tema maža - paskutiniai 5. */
+ for(let k=0;k<30;k++){T={missed:false,done:false,q:'',c:'',k:'',boy};PAD=null;$('stage').innerHTML='';say('');GEN[G.t]();const key=T.k||T.q;
+  if(!rec.slice(0,k<15?10:5).includes(key)&&!(S.skipLearned&&k<25&&learned(G.t,key)))break}
+ const key=T.k||T.q;S.recent[G.t]=[key,...rec.filter(x=>x!==key)].slice(0,10);save();
 }
 function roundEnd(){
  S.resume={t:G.t,i:0};save();const k=G.ok1;
+ if(mastered(G.t)){confetti();boom('🏆');tone([523,659,784,1046],.14);
+  $('round').textContent=TOPICS[G.t].n;
+  $('stage').innerHTML=`<div class="center"><div style="font-size:64px">🏆</div><p class="story"><b>Tu viską moki šioje temoje!</b><br>Paskutiniai 10 uždavinių - visi iš pirmo karto.</p>
+  <div class="choices"><button id="bonus" class="go">🎁 Premija: mini žaidimas</button></div>
+  <div class="choices"><button id="again" class="sec">Vis tiek kartoti</button><button id="home2" class="sec">Kita tema</button></div></div>`;
+  say('Šita tema jau išmokta. Tėvai tai matys.');$('bonus').onclick=playMini;$('again').onclick=()=>{G={t:G.t,i:0,ok1:0};nextTask()};$('home2').onclick=()=>show('home');return}
  $('round').textContent=TOPICS[G.t].n;
  $('stage').innerHTML=`<div class="center"><div style="font-size:60px">${'⭐'.repeat(k)||'🐌'}</div>
  <p class="story">Iš pirmo karto: <b>${k} iš ${ROUND}</b></p>
  <div class="choices">${k>=3?'<button id="bonus" class="go">🎁 Premija: mini žaidimas</button>':''}</div>
  <div class="choices"><button id="again" class="sec">Dar kartą</button><button id="home2" class="sec">Į pradžią</button></div></div>`;
- say(k===ROUND?`Visi iš pirmo karto! ${BOY()?'Tikras':'Tikra'} ${{mat:'skaičių',lt:'žodžių',en:'anglų kalbos'}[S.subj]} ${BOY()?'čempionas':'čempionė'}!`:k>=3?'Gerai padirbėta! Užsidirbai premiją.':'Ramiai ir lėtai - ir kitą kartą bus daugiau žvaigždučių.');
+ say(k===ROUND?`Visi iš pirmo karto! ${BOY()?'Tikras':'Tikra'} ${{mat:'skaičių',lt:'žodžių',en:'anglų kalbos',pp:'pasaulio pažinimo'}[S.subj]} ${BOY()?'čempionas':'čempionė'}!`:k>=3?'Gerai padirbėta! Užsidirbai premiją.':'Ramiai ir lėtai - ir kitą kartą bus daugiau žvaigždučių.');
  if(k>=3){confetti();$('bonus').onclick=playMini}
  $('again').onclick=()=>startTopic(G.t);$('home2').onclick=()=>show('home');
 }
@@ -459,7 +527,8 @@ function ask(label,correct,hint,after,unit){
 }
 function choose(opts,correct,hint,after){
  T.c=correct;
- const d=add(`<div class="choices">${opts.map(o=>`<button>${o}</button>`).join('')}</div>`);
+ const long=opts.some(o=>String(o).replace(/<[^>]*>/g,'').length>14);
+ const d=add(`<div class="choices${long?' col':''}">${opts.map(o=>`<button>${o}</button>`).join('')}</div>`);
  d.querySelectorAll('button').forEach(b=>b.onclick=()=>{
   if(b.textContent===String(correct)){d.querySelectorAll('button').forEach(x=>{x.disabled=true;x.classList.toggle('pick',x===b)});(after||success)()}
   else miss(typeof hint==='function'?hint(b.textContent):hint,b.textContent)});
@@ -479,13 +548,13 @@ function placeTask(max){
  const n=max===100?rnd(11,99):rnd(101,999);const h=Math.floor(n/100),t=Math.floor(n/10)%10,u=n%10;
  if(Math.random()<.5){
   T.q=`Kokį skaičių rodo kaladėlės? (${n})`;
-  add(`<p class="story center">Kokį skaičių rodo kaladėlės?</p><div class="blocks">${blocksHTML(h,t,u)}</div>`);
+  add(`<p class="story center">Kokį skaičių rodo kaladėlės?</p><div class="blocks" style="min-height:${max===100?170:390}px">${blocksHTML(h,t,u)}</div>`);
   ask('',n,k=>k===1?'Suskaičiuok atskirai: kiek šimtų, kiek dešimčių, kiek vienetų.':`Čia ${h?h+' šimtai, ':''}${t} dešimtys ir ${u} vienetai.`);
   say(max>100?'Pirma suskaičiuok šimtus, tada dešimtis, tada vienetus.':'Pirma suskaičiuok dešimtis, tada vienetus.');
  }else{
   T.q=`Sudėk skaičių ${n} iš kaladėlių`;T.c=n;const c=[0,0,0];
   const kinds=[['🟧 šimtai',9],['🟦 dešimtys',12],['🟩 vienetai',9]].map((x,i)=>[...x,i]).filter(x=>max>100||x[2]>0);
-  add(`<p class="story center">Sudėk skaičių <b>${n}</b> iš kaladėlių.</p><div class="blocks" id="bl"></div>
+  add(`<p class="story center">Sudėk skaičių <b>${n}</b> iš kaladėlių.</p><div class="blocks" id="bl" style="min-height:${max===100?170:390}px"></div>
   <div class="steppers">${kinds.map(([l,m,i])=>`<div class="row"><button class="pm minus" data-k="${i}" data-d="-1">➖</button><span class="lbl">${l}</span><button class="pm" data-k="${i}" data-d="1">➕</button></div>`).join('')}</div>
   <div class="center"><button id="ok">Tikrinti</button></div>`);
   const draw=()=>$('bl').innerHTML=blocksHTML(...c);
@@ -615,7 +684,7 @@ GEN.daug=()=>{
 };
 GEN.lent=()=>{
  const a=rnd(2,10),b=rnd(2,10);T.q=`${a} · ${b}`;
- add(`<p class="story center">Daugybos lentelė</p><div class="center" style="font-size:20px;line-height:1.15;letter-spacing:4px">${Array(a).fill('●'.repeat(b)).join('<br>')}</div><p class="note center">${a} eilės po ${b}</p>`);
+ add(`<p class="story center">Daugybos lentelė</p><div class="center" style="font-size:20px;line-height:1.15;letter-spacing:4px;min-height:235px;display:flex;align-items:center;justify-content:center"><div>${Array(a).fill('●'.repeat(b)).join('<br>')}</div></div><p class="note center">${a} eilės po ${b}</p>`);
  ask(`${a} · ${b} =`,a*b,k=>k===1?`Skaičiuok po ${b}: ${b}, ${2*b}, ${3*b}...`:`${Array.from({length:a},(_,i)=>(i+1)*b).join(', ')}`);
  say('Neskubėk. Jei nežinai mintinai - skaičiuok eilutėmis.');
 };
@@ -790,7 +859,7 @@ GEN.ilg=()=>{
 GEN.plot=()=>{
  const f=new Set(),target=rnd(4,12);let r=rnd(1,4),c=rnd(1,4);f.add(r*6+c);
  while(f.size<target){const d=pick([[0,1],[1,0],[0,-1],[-1,0]]);r=Math.max(0,Math.min(5,r+d[0]));c=Math.max(0,Math.min(5,c+d[1]));f.add(r*6+c)}
- T.q=`Figūra iš ${f.size} langelių`;
+ T.q=`Figūra iš ${f.size} langelių`;T.k=[...f].sort((a,b)=>a-b).join();
  add(`<p class="story center">Kiek langelių užima mėlyna figūra? Tiek ir yra jos plotas.</p><div class="grid6">${Array.from({length:36},(_,i)=>`<div class="${f.has(i)?'f':''}"></div>`).join('')}</div>`);
  ask('Plotas =',f.size,k=>k===1?'Skaičiuok eilutėmis iš kairės į dešinę, eilutę po eilutės.':'Paliesk pirštu kiekvieną mėlyną langelį ir skaičiuok garsiai.');
  say('Skaičiuok po vieną eilutę, kad nė vieno nepraleistum.');
@@ -883,16 +952,16 @@ function speak(t){try{speechSynthesis.cancel();const {v,pitch}=pickVoice();
 try{speechSynthesis.onvoiceschanged=()=>{if(VIEW==='parent')drawParent()}}catch(e){}
 const canSpeak=()=>'speechSynthesis' in window;
 function tapOrder(items,right,hint,after,vertical){
- const d=add(`<div class="ncards"></div><div class="slabel">Eilė:</div><div class="line" ${vertical?'style="flex-direction:column;align-items:stretch"':''}></div>`);
+ const d=add(`<div class="ncards"></div><div class="slabel">Eilė:</div><div class="line" style="${vertical?`flex-direction:column;align-items:stretch;min-height:${items.length*46+16}px;justify-content:flex-start`:''}"></div>`);
  const src=d.querySelector('.ncards'),ln=d.querySelector('.line');let seq=[],dead=false;
  const draw=()=>{
-  src.innerHTML=items.map((x,i)=>seq.includes(i)?'':`<button data-i="${i}" ${vertical?'style="font-size:20px;text-align:left"':'style="font-size:24px"'}>${x}</button>`).join('');
+  src.innerHTML=items.map((x,i)=>`<button data-i="${i}" ${seq.includes(i)?'disabled ':''}style="${vertical?'font-size:20px;text-align:left':'font-size:24px'}${seq.includes(i)?';visibility:hidden':''}">${x}</button>`).join('');
   ln.innerHTML=seq.map((i,j)=>`<span data-j="${j}" style="cursor:pointer;${vertical?'font-size:19px':''}">${vertical?(j+1)+'. ':''}${items[i]}</span>`).join('')||'<span class="note" style="background:none;color:#8A7660">Spausk viršuje</span>';
-  src.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(dead)return;seq.push(+b.dataset.i);draw();if(seq.length===items.length)check()});
+  src.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(dead||seq.includes(+b.dataset.i))return;seq.push(+b.dataset.i);draw();if(seq.length===items.length)check()});
   ln.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{if(dead)return;seq.splice(+b.dataset.j,1);draw()});
  };
  const check=()=>{const got=seq.map(i=>items[i]);
-  if(right(got)){dead=true;src.remove();(after||success)()}
+  if(right(got)){dead=true;src.style.visibility='hidden';(after||success)()}
   else{miss(hint(got),got.join(' '));anim(ln,'shake');setTimeout(()=>{seq=[];draw()},700)}};
  draw();return d;
 }
@@ -911,6 +980,16 @@ const SAK=[
  [['Kada','prasidės','pamoka'],'?',['Kada pamoka prasidės']],
  [['Saulė','šviečia','ryškiai'],'.',['Saulė ryškiai šviečia']],
  [['Kaip','smagu','žaisti'],'!',['Kaip žaisti smagu']],
+ [['Močiutė','mezga','šiltas','kojines'],'.',['Močiutė šiltas kojines mezga']],
+ [['Kodėl','tu','verki'],'?',[]],
+ [['Kokia','didelė','žuvis'],'!',[]],
+ [['Tėtis','taiso','dviratį'],'.',['Tėtis dviratį taiso']],
+ [['Ką','tu','valgei','pusryčiams'],'?',['Ką valgei tu pusryčiams','Ką tu pusryčiams valgei']],
+ [['Paukščiai','skrenda','į','pietus'],'.',['Paukščiai į pietus skrenda']],
+ [['Ar','lauke','lyja'],'?',['Ar lyja lauke']],
+ [['Kaip','gražiai','sninga'],'!',[]],
+ [['Sesė','skaito','knygą'],'.',['Sesė knygą skaito']],
+ [['Kur','gyvena','ežiukas'],'?',['Kur ežiukas gyvena']],
 ];
 GEN.lt_sak=()=>{
  const [ws,mark,alts]=pick(SAK),ok=[ws.join(' '),...alts];
@@ -935,7 +1014,7 @@ GEN.lt_bp=()=>{
   say('Ištark žodį lėtai. Balses galima ilgai dainuoti: aaa, ooo.');
  }else{
   const v=pick([...VOW]),cons=shuffle([...'bcčdgjklmnprsštvzž']).slice(0,3),opts=shuffle([v,...cons]);
-  T.q='Kuri raidė balsė?';add(`<p class="story center">Kuri raidė - <b>balsė</b>?</p>`);
+  T.q='Kuri raidė balsė?';T.k='balse:'+v;add(`<p class="story center">Kuri raidė - <b>balsė</b>?</p>`);
   choose(opts,v,'Balsę galima ilgai dainuoti: aaa. Priebalsio - ne.');
   say('Pabandyk kiekvieną raidę padainuoti.');
  }
@@ -944,7 +1023,7 @@ const NAMES=['elena','vytautas','mikas','rūta','tomas','gabija','lukas','ona','
 const COMMON=['šuo','katė','upė','miestas','mergaitė','berniukas','namas','mokykla','medis','gatvė','draugas','jūra','kalnas','sesė'];
 GEN.lt_vard=()=>{
  const nm=pick(NAMES),opts=shuffle([nm,...shuffle(COMMON).slice(0,3)]);
- T.q='Kurį žodį rašome didžiąja raide?';
+ T.q='Kurį žodį rašome didžiąja raide?';T.k=nm;
  add(`<p class="story center">Kurį žodį rašome <b>didžiąja raide</b>?</p>`);
  choose(opts,nm,'Didžiąja raide rašome vardus: žmonių, gyvūnų, miestų, upių.',()=>success(`Rašome: ${cap(nm)}.`));
  say('Ieškok vardo: žmogaus, gyvūno, miesto ar upės.');
@@ -957,7 +1036,7 @@ const EE=[['g_lė','ė','🌷'],['pel_','ė','🐭'],['l_lė','ė','🪆'],['k_d
  ['m_dis','e','🌳'],['_glė','e','🎄'],['_žys','e','🦔'],['_žeras','e','🏞️'],['d_besis','e','☁️'],['b_ržas','e','🌳'],['s_nelis','e','👴'],['l_das','e','🧊'],['m_dus','e','🍯']];
 function missLetter(list,pair){
  const [pt,a,e]=pick(list),full=pt.replace('_',a);
- T.q=pt.replace('_','?');T.c=a;
+ T.q=pt.replace('_','?');T.c=a;T.k=pt;
  add(`<div class="pic">${e}</div><div class="word">${pt.replace('_','<span class="gap">?</span>')}</div>`);
  choose(pair,a,()=>`Ištark lėtai: ar garsas ilgas, ar trumpas? Čia - ${a===pair[1]?'ilgas':'trumpas'}.`,()=>success(`Teisingai rašome: ${full}.`));
  say('Ištark žodį lėtai ir paklausyk.');
@@ -967,7 +1046,9 @@ GEN.lt_uu=()=>missLetter(UU,['u','ū']);
 GEN.lt_ee=()=>missLetter(EE,['e','ė']);
 const ISID=[['Palauk ___!','manęs','manes'],['Ar tu ___ girdi?','mane','manę'],['Aš ___ labai myliu.','tave','tavę'],['Mama ___ laukia.','tavęs','taves'],
  ['Kodėl tu ___ nepakvietei?','manęs','manes'],['Draugas ___ aplankė.','mane','manę'],['Sesė ___ apkabino.','tave','tavę'],['Katinas laižo ___.','save','savę'],
- ['Pažiūrėk į ___ veidrodyje.','save','savę'],['Be ___ neisiu.','tavęs','taves'],['Ar ___ niekas nematė?','manęs','manes'],['Senelis ___ pagyrė.','tave','tavę']];
+ ['Pažiūrėk į ___ veidrodyje.','save','savę'],['Be ___ neisiu.','tavęs','taves'],['Ar ___ niekas nematė?','manęs','manes'],['Senelis ___ pagyrė.','tave','tavę'],
+ ['Ar tu ___ pasiilgai?','manęs','manes'],['Mokytoja ___ pakvietė prie lentos.','mane','manę'],['Mes ___ lauksime prie vartų.','tavęs','taves'],['Šuniukas ___ labai myli.','tave','tavę'],
+ ['Nepamiršk ___!','manęs','manes'],['Draugai ___ pasveikino.','tave','tavę'],['Jis nupiešė ___ patį.','save','savę'],['Mama apkabino ___.','mane','manę']];
 GEN.lt_isid=()=>{
  const [sn,c,bad]=pick(ISID);T.q=sn;
  add(`<p class="story center">Kuris žodis tinka?</p><p class="story center"><b>${sn.replace('___','<span class="gap" style="display:inline-block;min-width:80px;border-bottom:3px solid #E8A93A">&nbsp;</span>')}</b></p>`);
@@ -980,7 +1061,7 @@ GEN.lt_maz=()=>{
  const [a,b]=pick(MAZ),o=shuffle(MAZ.filter(x=>x[0]!==a));
  if(Math.random()<.5){T.q=`Mažybinis žodis: ${a}`;add(`<p class="story center">Kaip meiliai pasakyti apie mažą daiktą?<br><b>${a}</b> → ?</p>`);
   choose(shuffle([b,a,o[0][1]]),b,x=>x===a?'Čia tas pats žodis. Reikia meilesnio, mažesnio.':`„${x}“ - apie visai kitą daiktą.`);}
- else{T.q='Kuris žodis mažybinis?';add(`<p class="story center">Kuris žodis <b>mažybinis</b>?</p>`);
+ else{T.q='Kuris žodis mažybinis?';T.k='maz:'+b;add(`<p class="story center">Kuris žodis <b>mažybinis</b>?</p>`);
   choose(shuffle([b,o[0][0],o[1][0]]),b,'Mažybiniai žodžiai baigiasi -elis, -ukas, -ytė, -utė...');}
  say('Mažybinis žodis skamba meiliai: namas - namelis.');
 };
@@ -1013,7 +1094,7 @@ GEN.lt_skait=()=>{
  const st=step(`<p class="story center">${q}</p>`);
  const b=add(`<div class="center"><button id="rd">Perskaičiau ✓</button></div>`);
  const ch=choose(shuffle([c,...bad]),c,'Grįžk į tekstą ir surask atsakymą.');ch.classList.add('step');
- $('rd').onclick=()=>{b.remove();st.classList.add('on');ch.classList.add('on')};
+ $('rd').onclick=()=>{b.style.visibility='hidden';st.classList.add('on');ch.classList.add('on')};
  say('Pirma perskaityk tekstą iki galo. Klausimas atsiras po to.');
 };
 const STORY=[
@@ -1025,6 +1106,12 @@ const STORY=[
  ['Pelytė rado grūdą.','Ji nunešė grūdą į urvelį.','Pelytė sumalė grūdą į miltus.','Iš miltų iškepė duonelę.'],
  ['Berniukas pasiėmė meškerę.','Jis nuėjo prie ežero.','Ilgai laukė, kol užkibs.','Pagaliau ištraukė žuvį.'],
  ['Rytą suskambo žadintuvas.','Mergaitė atsikėlė ir apsirengė.','Ji pavalgė pusryčius.','Su kuprine išėjo į mokyklą.'],
+ ['Pavasarį sodininkas pasodino obelį.','Vasarą obelis sužydėjo.','Rudenį ant šakų sunoko obuoliai.','Sodininkas obuolius surinko į krepšį.'],
+ ['Višta padėjo kiaušinį.','Ji ilgai jį perėjo.','Kiaušinio lukštas suskilo.','Iš jo išlindo geltonas viščiukas.'],
+ ['Vaikai nusipirko bilietus.','Jie įlipo į autobusą.','Autobusas atvažiavo prie zoologijos sodo.','Vaikai pamatė dramblį ir žirafą.'],
+ ['Tėtis atnešė eglutę.','Visi ją papuošė žaisliukais.','Vakare atėjo Kalėdų senelis.','Po eglute atsirado dovanų.'],
+ ['Kamuolys įriedėjo į balą.','Šuniukas puolė jo ištraukti.','Šuniukas išsimurzino purvu.','Mama jį išmaudė vonioje.'],
+ ['Gabija sudėjo daiktus į kuprinę.','Ji išėjo į stotelę.','Atvažiavo troleibusas.','Gabija nuvažiavo pas močiutę.'],
 ];
 GEN.lt_eile=()=>{
  const st=pick(STORY);T.q='Pasakojimo eilė: '+st[0];T.c=st.join(' ');
@@ -1079,9 +1166,47 @@ const ENV={
 };
 const spkBtn=t=>{const d=add(`<div class="center"><button class="spk">🔊 Klausyk</button></div>`);d.querySelector('button').onclick=()=>speak(t);return d};
 function enSuccess(word){return()=>{success(`${word}`);setTimeout(()=>speak(word),450)}}
-function enVocab(list){
- const [wd,e]=pick(list),others=shuffle(list.filter(x=>x[0]!==wd)),mode=rnd(0,2);
- T.q=`${e} = ?`;
+const art=w=>/^[aeiou]/i.test(w)?'an':'a';
+const PLW=new Set(['eyes','trousers','shoes','socks','gloves','boots']);
+const FOODPL={apple:'apples',banana:'bananas',egg:'eggs',sandwich:'sandwiches'};
+const this_=w=>PLW.has(w)?`These are my ${w}.`:`This is my ${w}.`;
+/* Kiekvieno skyriaus sakinio šablonas: žodis -> anglų sakinys. */
+const ENF={
+ en_u1:w=>w==='teacher'?`This is my teacher.`:`It's ${art(w)} ${w}.`, en_u2:w=>`It's my ${w}.`, en_u3:this_, en_u4:w=>`I'm ${art(w)} ${w}.`,
+ en_u5:w=>`I can see ${art(w)} ${w}.`, en_u6:this_, en_u7:this_, en_u8:w=>w==='house'?`This is my house.`:`Grandma is in the ${w}.`,
+ en_u9:w=>`I like ${FOODPL[w]||w}.`, en_u11:w=>`I like ${w}s.`, en_u12:w=>`I like ${w}.`, en_u14:w=>`I can ${w}.`, en_u15:w=>`I like ${w}.`,
+};
+const CUNITS=['en_u1','en_u2','en_u7'];
+function enSentence(t,wd,e){
+ const sen=ENF[t](wd),tiles=sen.split(' ');T.q='Sakinys: '+sen;T.c=sen;T.k='s:'+wd;
+ add(`<div class="pic">${e}</div><p class="story center">Sudėk sakinį angliškai.</p>`);spkBtn(sen);
+ tapOrder(shuffle(tiles),g=>g.join(' ')===sen,g=>g[0]!==tiles[0]?`Sakinys prasideda didžiąja raide: „${tiles[0]}“.`:'Paspausk 🔊 ir paklausyk sakinio dar kartą.',enSuccess(sen));
+ say('Paspausk 🔊 ir klausyk. Pirmas žodis - su didžiąja raide.');
+}
+function enListenSentence(t,list,wd,e){
+ const sen=ENF[t](wd),others=shuffle(list.filter(x=>x[0]!==wd)).slice(0,2);T.q='Klausyk sakinio: '+sen;T.c=wd;T.k='ls:'+wd;
+ add(`<p class="story center">Paklausyk sakinio ir rask paveikslėlį.</p>`);
+ const sb=spkBtn(sen);const ch=add(`<div class="choices">${shuffle([[wd,e],...others]).map(([x,em])=>`<button data-w="${x}" style="font-size:54px;padding:8px 18px">${em}</button>`).join('')}</div>`);ch.classList.add('step');
+ sb.querySelector('button').addEventListener('click',()=>ch.classList.add('on'));
+ ch.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.w===wd){ch.querySelectorAll('button').forEach(x=>{x.disabled=true;x.classList.toggle('pick',x===b)});success(sen)}else{miss('Ne tas. Paklausyk sakinio dar kartą.',b.dataset.w)}});
+ say('Pirma paspausk 🔊 ir klausyk viso sakinio.');
+}
+const CCOL=COLORS.slice(0,7);
+function enColour(list,wd,e){
+ const [c,hx]=pick(CCOL),c2=pick(CCOL.filter(x=>x[0]!==c))[0],w2=pick(list.filter(x=>x[0]!==wd&&x[0]!=='teacher'))[0];
+ const ok=`${art(c)} ${c} ${wd}`,opts=[ok,`${art(c2)} ${c2} ${wd}`,`${art(c)} ${c} ${w2}`];
+ T.q='Spalva ir daiktas: '+ok;T.c=ok;T.k='c:'+c+':'+wd;
+ add(`<div class="center"><div style="display:inline-flex;width:140px;height:140px;border-radius:50%;background:${hx};align-items:center;justify-content:center;font-size:84px;border:3px solid #0002">${e}</div></div><p class="story center">What is it?</p>`);
+ choose(shuffle(opts),ok,x=>x.includes(wd)?'Pažiūrėk į spalvą dar kartą.':'Pažiūrėk, koks daiktas paveikslėlyje.',enSuccess(ok));
+ say('Žiūrėk ir į spalvą, ir į daiktą.');
+}
+function enVocab(t){
+ const list=ENV[t];const [wd,e]=pick(list),others=shuffle(list.filter(x=>x[0]!==wd));
+ const modes=[0,1,2,3,3,4];if(CUNITS.includes(t)&&wd!=='teacher')modes.push(5,5);const mode=pick(modes);
+ if(mode===3)return enSentence(t,wd,e);
+ if(mode===4&&canSpeak())return enListenSentence(t,list,wd,e);
+ if(mode===5)return enColour(list,wd,e);
+ T.q=`${e} = ?`;T.k=mode+':'+wd;
  if(mode===1&&canSpeak()){
   T.q=`Klausyk: ${wd}`;add(`<p class="story center">Paklausyk žodžio ir rask paveikslėlį.</p>`);
   const sb=spkBtn(wd);const ch=add(`<div class="choices">${shuffle([[wd,e],...others.slice(0,2)]).map(([x,em])=>`<button data-w="${x}" style="font-size:54px;padding:8px 18px">${em}</button>`).join('')}</div>`);ch.classList.add('step');T.c=wd;
@@ -1099,7 +1224,7 @@ function enVocab(list){
   say('Perskaityk visus žodžius, tik tada rink.');
  }
 }
-Object.keys(ENV).forEach(t=>{if(t!=='en_u5')GEN[t]=()=>enVocab(ENV[t])});
+Object.keys(ENV).forEach(t=>{if(t!=='en_u5')GEN[t]=()=>enVocab(t)});
 const HI=()=>[["What's your name?",`My name's ${NM()}.`,["I'm eight.","Goodbye!"]],["How old are you?","I'm eight.",[`My name's ${NM()}.`,"Thank you."]],["How are you?","I'm fine, thank you.",["I'm a pen.","Goodbye!"]],
  ["What's this?","It's a book.",["I'm fine.","I'm eight."]],["Is it a ball?","Yes, it is.",["I'm eight.","My name's Rosy."]],["Goodbye!","Goodbye!",["I'm eight.","It's a pen."]]];
 GEN.en_hi=()=>{
@@ -1116,7 +1241,7 @@ GEN.en_hi=()=>{
  say('Skaityk lėtai. 🔊 ištaria angliškai.');
 };
 GEN.en_u5=()=>{
- if(Math.random()<.4)return enVocab(ENV.en_u5);
+ if(Math.random()<.4)return enVocab('en_u5');
  const P={on:[28,1],under:[154,1],in:[86,1]},k=pick(Object.keys(P)),[top,op]=P[k],ans=`It's ${k} the box.`;
  T.q='Where is the ball? ('+k+')';
  add(`<div class="scene"><span class="bx">📦</span><span class="bl" style="top:${top}px;opacity:${op};z-index:1">⚽</span></div><p class="story center">Where's the ball?</p>`);
@@ -1124,10 +1249,208 @@ GEN.en_u5=()=>{
  say('Žiūrėk, kur kamuolys: ant, po ar dėžėje?');
 };
 
+/* ---------- pasaulio pažinimas ---------- */
+/* Bankas: {q,e,a,b} - klausimas su pasirinkimu; {sort:[kairė,dešinė],items:[[tekstas,0|1],...]} - rūšiavimas;
+   {ord:'užduotis',seq:[...]} - sudėti eilės tvarka. */
+const PPB={
+ pp_kiti:[
+  {q:'Draugas nukrito ir susitrenkė. Ką darai?',e:'🤕',a:'Padedu atsikelti ir pakviečiu mokytoją',b:['Juokiuosi','Nueinu žaisti toliau']},
+  {q:'Du vaikai nori to paties kamuolio. Kaip geriausia susitarti?',e:'⚽',a:'Žaisti pakaitomis arba kartu',b:['Atimti jėga','Verkti ir rėkti']},
+  {q:'Nepažįstamas žmogus internete klausia tavo adreso. Ką darai?',e:'💻',a:'Nesakau ir pasakau tėvams',b:['Parašau adresą','Nusiunčiu nuotrauką']},
+  {q:'Kam galima pasakyti savo slaptažodį?',e:'🔒',a:'Tik tėvams',b:['Visiems draugams','Nepažįstamam internete']},
+  {q:'Į klasę atėjo naujokas, jis vienas. Ką darai?',e:'🧒',a:'Pakviečiu jį žaisti',b:['Nekalbinu','Iš jo pasijuokiu']},
+  {q:'Kas yra bendruomenė?',e:'🏘️',a:'Žmonės, kurie gyvena ar veikia kartu',b:['Viena didelė parduotuvė','Tik mano šeima']},
+  {q:'Kas yra savanoris?',e:'🤝',a:'Žmogus, kuris padeda kitiems be atlygio',b:['Žmogus, kuris tik žaidžia','Parduotuvės savininkas']},
+  {q:'Ką daryti, jei kilo ginčas?',e:'😠',a:'Nusiraminti ir pasikalbėti',b:['Stumdytis','Užsigauti ir nekalbėti visada']},
+  {sort:['Gražus elgesys','Negražus elgesys'],items:[['🙋 Pakelti ranką ir laukti',0],['🗑️ Išmesti šiukšlę į šiukšliadėžę',0],['🙏 Padėkoti',0],['👋 Pasisveikinti',0],['🤫 Klausytis, kai kalba kitas',0],['😝 Erzinti draugą',1],['📢 Šaukti per pamoką',1],['🚮 Mėtyti šiukšles ant žemės',1],['✋ Stumdytis eilėje',1],['🙉 Pertraukinėti kalbantį',1]]},
+ ],
+ pp_liet:[
+  {ord:'Sudėk Lietuvos vėliavos spalvas iš viršaus į apačią.',seq:['<i class="sw" style="background:#FDB913"></i> geltona','<i class="sw" style="background:#006A44"></i> žalia','<i class="sw" style="background:#C1272D"></i> raudona']},
+  {q:'Kas pavaizduota Lietuvos herbe?',e:'🛡️',a:'Vytis - raitelis ant balto žirgo',b:['Geležinis vilkas','Gandras']},
+  {q:'Kokia Lietuvos sostinė?',e:'🏛️',a:'Vilnius',b:['Kaunas','Klaipėda']},
+  {q:'Kaip vadinasi Lietuvos himnas?',e:'🎶',a:'„Tautiška giesmė“',b:['„Ant kalno karklai siūbavo“','„Kiškelis“']},
+  {q:'Kas sukūrė Lietuvos himną?',e:'✍️',a:'Vincas Kudirka',b:['Maironis','Gediminas']},
+  {q:'Kokia jūra skalauja Lietuvą?',e:'🌊',a:'Baltijos jūra',b:['Juodoji jūra','Viduržemio jūra']},
+  {q:'Kuri upė - ilgiausia Lietuvoje?',e:'🏞️',a:'Nemunas',b:['Neris','Šventoji']},
+  {q:'Kuris miestas yra prie jūros?',e:'⚓',a:'Klaipėda',b:['Vilnius','Kaunas']},
+  {q:'Kuris Lietuvos ežeras didžiausias?',e:'💧',a:'Drūkšiai',b:['Galvė','Plateliai']},
+  {q:'Kada švenčiame Lietuvos valstybės atkūrimo dieną?',e:'🇱🇹',a:'Vasario 16-ąją',b:['Gruodžio 24-ąją','Birželio 1-ąją']},
+  {q:'Kokie trys didžiausi Lietuvos miestai?',e:'🏙️',a:'Vilnius, Kaunas, Klaipėda',b:['Trakai, Nida, Biržai','Kernavė, Druskininkai, Anykščiai']},
+  {sort:['Miestas','Upė'],items:[['🏙️ Vilnius',0],['🏙️ Kaunas',0],['🏙️ Klaipėda',0],['🏙️ Šiauliai',0],['🏙️ Panevėžys',0],['🏞️ Nemunas',1],['🏞️ Neris',1],['🏞️ Šventoji',1],['🏞️ Nevėžis',1],['🏞️ Minija',1]]},
+ ],
+ pp_vietove:[
+  {q:'Kas įrašoma į adresą?',e:'✉️',a:'Miestas, gatvė, namo numeris',b:['Mėgstamas patiekalas','Augintinio vardas']},
+  {q:'Kur eisi, jei reikia pasiskolinti knygą?',e:'📚',a:'Į biblioteką',b:['Į vaistinę','Į paštą']},
+  {q:'Kur nusipirksi vaistų?',e:'💊',a:'Vaistinėje',b:['Bibliotekoje','Kirpykloje']},
+  {q:'Kur išsiųsi laišką ar siuntinį?',e:'📦',a:'Pašte',b:['Ligoninėje','Mokykloje']},
+  {q:'Kas gesina gaisrus?',e:'🚒',a:'Ugniagesiai',b:['Paštininkai','Kirpėjai']},
+  {q:'Kokiu numeriu skambinti, kai reikia pagalbos?',e:'☎️',a:'112',b:['123','555']},
+  {q:'Kur gydomi sunkiai susirgę žmonės?',e:'🏥',a:'Ligoninėje',b:['Parduotuvėje','Kine']},
+  {sort:['Mieste','Kaime'],items:[['🏢 Daugiaaukščiai namai',0],['🚎 Troleibusai',0],['🚦 Daug šviesoforų',0],['🛍️ Didelės parduotuvės',0],['🐄 Ganosi karvės',1],['🌾 Dideli laukai',1],['🚜 Traktorius',1],['🏡 Toli vienas nuo kito namai',1]]},
+ ],
+ pp_orai:[
+  {q:'Koks oras paveikslėlyje?',e:'🌧️',a:'Lyja',b:['Sninga','Saulėta']},
+  {q:'Koks oras paveikslėlyje?',e:'❄️',a:'Sninga',b:['Lyja','Karšta']},
+  {q:'Koks oras paveikslėlyje?',e:'⛈️',a:'Perkūnija',b:['Rūkas','Saulėta']},
+  {q:'Koks oras paveikslėlyje?',e:'🌫️',a:'Rūkas',b:['Perkūnija','Sninga']},
+  {q:'Koks oras paveikslėlyje?',e:'☀️',a:'Saulėta',b:['Lyja','Rūkas']},
+  {q:'Lyja. Ką apsiausi?',e:'☔',a:'Guminius batus',b:['Basutes','Šlepetes']},
+  {q:'Spaudžia šaltis. Ką užsidėsi?',e:'🥶',a:'Kepurę ir pirštines',b:['Saulės akinius','Maudymosi kostiumėlį']},
+  {q:'Kuo matuojama oro temperatūra?',e:'🌡️',a:'Termometru',b:['Liniuote','Svarstyklėmis']},
+  {sort:['Žiema','Vasara'],items:[['❄️ Sninga',0],['⛸️ Čiuožiame',0],['🎄 Kalėdos',0],['☃️ Lipdome senį besmegenį',0],['🏖️ Maudomės ežere',1],['🍓 Noksta braškės',1],['☀️ Karšta',1],['🌻 Žydi saulėgrąžos',1]]},
+  {ord:'Sudėk metų laikus nuo žiemos.',seq:['❄️ žiema','🌷 pavasaris','☀️ vasara','🍂 ruduo']},
+  {q:'Kuriam metų laikui priklauso gruodis, sausis ir vasaris?',e:'📅',a:'Žiemai',b:['Vasarai','Rudeniui']},
+  {q:'Kuriam metų laikui priklauso rugsėjis, spalis ir lapkritis?',e:'📅',a:'Rudeniui',b:['Pavasariui','Žiemai']},
+ ],
+ pp_istor:[
+  {q:'Kas yra istorijos šaltinis?',e:'📜',a:'Tai, iš ko sužinome apie praeitį',b:['Upė, iš kurios geriame','Pasaka apie drakoną']},
+  {q:'Kuris daiktas - istorijos šaltinis?',e:'🔍',a:'Sena senelio nuotrauka',b:['Rytojaus orų prognozė','Naujas žaislas']},
+  {q:'Kas, pasak legendos, įkūrė Vilnių?',e:'🏰',a:'Kunigaikštis Gediminas',b:['Karalius Mindaugas','Vincas Kudirka']},
+  {q:'Ką Gediminas susapnavo ant kalno?',e:'🐺',a:'Geležinį vilką',b:['Baltą žirgą','Auksinę žuvelę']},
+  {q:'Kas išaiškino Gedimino sapną?',e:'🔮',a:'Žynys Lizdeika',b:['Riteris Vytis','Karalienė Morta']},
+  {q:'Kam Gediminas rašė laiškus?',e:'✉️',a:'Kvietė amatininkus ir pirklius atvykti į Lietuvą',b:['Draugams per atostogas','Kalėdų seneliui']},
+  {sort:['Praeitis','Dabartis'],items:[['🏰 Riteriai pilyje',0],['🕯️ Šviečia žvakėmis',0],['🐎 Keliauja arkliais',0],['🪶 Rašo plunksna',0],['📱 Skambina telefonu',1],['💡 Šviečia elektros lempos',1],['🚗 Važiuoja automobiliu',1],['💻 Rašo kompiuteriu',1]]},
+  {q:'Kuris žodis reiškia „tai, kas jau buvo“?',e:'⏳',a:'Praeitis',b:['Dabartis','Ateitis']},
+ ],
+ pp_seima:[
+  {q:'Mamos mama tau yra...',e:'👵',a:'močiutė',b:['teta','sesuo']},
+  {q:'Tėčio tėtis tau yra...',e:'👴',a:'senelis',b:['dėdė','brolis']},
+  {q:'Mamos brolis tau yra...',e:'🧔',a:'dėdė',b:['senelis','pusbrolis']},
+  {q:'Tėčio sesuo tau yra...',e:'👩',a:'teta',b:['močiutė','sesuo']},
+  {q:'Dėdės sūnus tau yra...',e:'👦',a:'pusbrolis',b:['brolis','senelis']},
+  {q:'Senelio tėtis tau yra...',e:'🧓',a:'prosenelis',b:['dėdė','pusbrolis']},
+  {ord:'Sudėk kartas nuo vyriausio iki jauniausio.',seq:['🧓 prosenelis','👴 senelis','👨 tėtis','🧒 aš']},
+  {q:'Kada kepame blynus ir dėvime kaukes?',e:'🥞',a:'Per Užgavėnes',b:['Per Joninės','Per Vėlines']},
+  {q:'Kada marginame kiaušinius?',e:'🥚',a:'Per Velykas',b:['Per Kūčias','Per Užgavėnes']},
+  {q:'Kada ant stalo būna 12 patiekalų?',e:'🍽️',a:'Per Kūčias',b:['Per Velykas','Per Jonines']},
+  {q:'Kada ieškome paparčio žiedo ir kūrename laužus?',e:'🔥',a:'Per Jonines',b:['Per Kalėdas','Per Vėlines']},
+  {q:'Kada uždegame žvakutes ant artimųjų kapų?',e:'🕯️',a:'Per Vėlines',b:['Per Užgavėnes','Per Jonines']},
+ ],
+ pp_augalai:[
+  {q:'Kuri augalo dalis siurbia vandenį iš žemės?',e:'🌱',a:'Šaknis',b:['Žiedas','Lapas']},
+  {q:'Kuri augalo dalis laiko lapus ir neša vandenį aukštyn?',e:'🌿',a:'Stiebas',b:['Šaknis','Vaisius']},
+  {q:'Iš kurios augalo dalies išauga vaisius?',e:'🌸',a:'Iš žiedo',b:['Iš šaknies','Iš stiebo']},
+  {q:'Kur yra sėklos?',e:'🍎',a:'Vaisiaus viduje',b:['Šaknyje','Ant lapų viršaus']},
+  {q:'Kas tai?',e:'🌲',a:'Eglė',b:['Beržas','Ąžuolas']},
+  {q:'Kokio medžio vaisius yra gilė?',e:'🌰',a:'Ąžuolo',b:['Eglės','Beržo']},
+  {sort:['Spygliuotis','Lapuotis'],items:[['🌲 Eglė',0],['🌲 Pušis',0],['🌲 Kadagys',0],['🌳 Ąžuolas',1],['🌳 Beržas',1],['🍁 Klevas',1],['🌳 Liepa',1],['🍎 Obelis',1]]},
+  {sort:['Medis','Gėlė'],items:[['🌳 Ąžuolas',0],['🌳 Beržas',0],['🌲 Pušis',0],['🍁 Klevas',0],['🌷 Tulpė',1],['🌻 Saulėgrąža',1],['🌹 Rožė',1],['🌼 Ramunė',1]]},
+ ],
+ pp_auga:[
+  {q:'Ko reikia augalui augti?',e:'🪴',a:'Šviesos, vandens ir šilumos',b:['Saldainių ir pieno','Tamsos ir šalčio']},
+  {q:'Augalas ilgai stovėjo tamsoje. Kas nutiko?',e:'🌑',a:'Jis pagelto ir sunyko',b:['Jis pražydo','Jis užaugo didžiausias']},
+  {q:'Augalo niekas nelaistė dvi savaites. Kas nutiks?',e:'🥀',a:'Jis nuvys',b:['Jis sužaliuos','Jis duos vaisių']},
+  {q:'Iš ko augalas gauna vandens?',e:'💧',a:'Iš dirvožemio per šaknis',b:['Iš oro per žiedus','Iš saulės']},
+  {q:'Kur geriau augs kambarinė gėlė?',e:'🪟',a:'Ant šviesios palangės',b:['Tamsioje spintoje','Šaldytuve']},
+  {ord:'Sudėk, kaip auga pupelė.',seq:['🫘 sėkla','🌱 daigas','🌿 augalas','🌸 žiedas']},
+  {sort:['Augalui reikia','Augalui nereikia'],items:[['💧 Vanduo',0],['☀️ Šviesa',0],['🌡️ Šiluma',0],['🟤 Dirvožemis',0],['🍬 Saldainiai',1],['🥛 Pienas',1],['🎵 Muzika',1],['🧊 Ledas',1]]},
+ ],
+ pp_sekla:[
+  {q:'Kaip keliauja kiaulpienės sėklos?',e:'🌬️',a:'Vėjas neša pūkelius',b:['Jas neša skruzdėlės','Plaukia upe']},
+  {q:'Kaip keliauja varnalėšos sėklos?',e:'🐕',a:'Prikimba prie gyvūnų kailio',b:['Skrenda kaip lėktuvas','Rieda nuo kalno']},
+  {q:'Kaip keliauja klevo sėklos su sparneliais?',e:'🍁',a:'Sukasi ir skrenda vėjyje',b:['Jas suvalgo žuvys','Jas neša sraigės']},
+  {q:'Kas išnešioja ir užkasa giles bei riešutus?',e:'🐿️',a:'Voverės',b:['Varlės','Žuvys']},
+  {q:'Kas išnešioja šermukšnio uogų sėklas?',e:'🐦',a:'Paukščiai',b:['Kurmiai','Sraigės']},
+  {q:'Kaip keliauja kokoso riešutas?',e:'🥥',a:'Plaukia jūros vandeniu',b:['Skrenda vėjyje','Prikimba prie kailio']},
+  {sort:['Vėjas','Gyvūnai'],items:[['🌼 Kiaulpienė',0],['🍁 Klevas',0],['🌳 Beržas',0],['🌺 Aguona',0],['🌰 Ąžuolo gilė',1],['🔴 Šermukšnio uogos',1],['🟤 Varnalėša',1],['🌰 Lazdyno riešutas',1]]},
+ ],
+ pp_medz:[
+  {q:'Iš ko pagamintas langas?',e:'🪟',a:'Iš stiklo',b:['Iš vilnos','Iš popieriaus']},
+  {q:'Iš ko pagamintas šaukštas?',e:'🥄',a:'Iš metalo',b:['Iš stiklo','Iš vilnos']},
+  {q:'Iš ko pagamintas pieštukas?',e:'✏️',a:'Iš medžio',b:['Iš stiklo','Iš metalo']},
+  {q:'Iš ko pagamintas sąsiuvinis?',e:'📓',a:'Iš popieriaus',b:['Iš akmens','Iš metalo']},
+  {q:'Iš ko numegztas megztinis?',e:'🧶',a:'Iš vilnos',b:['Iš stiklo','Iš akmens']},
+  {q:'Ką pritrauks magnetas?',e:'🧲',a:'Vinį',b:['Pieštuką','Popieriaus lapą']},
+  {q:'Kur mesti tuščią stiklainį?',e:'🫙',a:'Į žalią stiklo konteinerį',b:['Į mišką','Į upę']},
+  {q:'Kodėl rūšiuojame atliekas?',e:'♻️',a:'Kad iš jų būtų pagaminta naujų daiktų',b:['Kad būtų daugiau šiukšlių','Kad konteineriai būtų gražūs']},
+  {sort:['Plastikas','Natūrali medžiaga'],items:[['🧴 Šampūno buteliukas',0],['🪣 Smėlio kibirėlis',0],['🥤 Vienkartinis puodelis',0],['🧸 Žaislinis kubelis',0],['🪵 Malka',1],['🪨 Akmuo',1],['🧶 Vilnos kamuolys',1],['🐚 Kriauklė',1]]},
+  {sort:['Plūduriuoja','Skęsta'],items:[['🍾 Kamštis',0],['🪵 Medžio šakelė',0],['🍎 Obuolys',0],['🪶 Plunksna',0],['🪨 Akmenukas',1],['🔑 Raktas',1],['🪙 Moneta',1],['🔩 Vinis',1]]},
+ ],
+ pp_pinigai:[
+  {q:'Kaip žmonės užsidirba pinigų?',e:'💶',a:'Dirbdami darbą',b:['Juos randa medžiuose','Juos pasidaro patys namie']},
+  {q:'Ką reikia nupirkti pirmiausia?',e:'🛒',a:'Duonos ir pieno',b:['Naują žaidimą','Dar vieną žaislą']},
+  {q:'Kas kepa duoną?',e:'🍞',a:'Kepėjas',b:['Gydytojas','Vairuotojas']},
+  {q:'Kas siuva drabužius?',e:'🧵',a:'Siuvėja',b:['Kepėjas','Ugniagesys']},
+  {q:'Kas augina daržoves ir gyvulius?',e:'🚜',a:'Ūkininkas',b:['Pilotas','Kirpėja']},
+  {q:'Kas yra verslininkas?',e:'💼',a:'Žmogus, kuris turi savo įmonę ir ką nors parduoda',b:['Žmogus, kuris visada atostogauja','Mokinys']},
+  {q:'Kodėl bananai atvežami iš kitų šalių?',e:'🍌',a:'Lietuvoje jie neauga, nes per šalta',b:['Lietuvoje draudžiama valgyti bananus','Jie auga tik parduotuvėse']},
+  {sort:['Reikmė','Noras'],items:[['🍞 Maistas',0],['💧 Vanduo',0],['🧥 Šilta striukė',0],['💊 Vaistai',0],['🎮 Žaidimų pultas',1],['🍭 Saldainiai',1],['🧸 Dar vienas žaislas',1],['🍦 Ledai',1]]},
+  {sort:['Gali užaugti Lietuvoje','Atvežama iš šiltų šalių'],items:[['🥔 Bulvės',0],['🍎 Obuoliai',0],['🥕 Morkos',0],['🍓 Braškės',0],['🍌 Bananai',1],['🍍 Ananasai',1],['☕ Kava',1],['🥥 Kokosai',1]]},
+ ],
+ pp_praeitis:[
+  {ord:'Sudėk laikotarpius nuo seniausio.',seq:['🪨 akmens amžius','⚒️ metalų laikotarpis','🏰 pilių laikai','📱 dabartis']},
+  {q:'Iš ko akmens amžiaus žmonės darė įrankius?',e:'🪨',a:'Iš akmens, kaulo ir medžio',b:['Iš plastiko','Iš stiklo']},
+  {q:'Kaip akmens amžiaus žmonės gaudavo maisto?',e:'🏹',a:'Medžiojo, žvejojo ir rinko uogas',b:['Pirko parduotuvėje','Užsisakydavo internetu']},
+  {q:'Kas kaldavo metalinius įrankius?',e:'⚒️',a:'Kalvis',b:['Žvejys','Siuvėja']},
+  {q:'Kodėl metaliniai įrankiai buvo geresni už akmeninius?',e:'🪓',a:'Jie tvirtesni ir aštresni',b:['Jie lengvai sudūžta','Jie skanesni']},
+  {q:'Kodėl senovėje statė pilis?',e:'🏰',a:'Kad apsigintų nuo priešų',b:['Kad būtų kur žiūrėti filmus','Kad turėtų kur laikyti automobilius']},
+  {q:'Kuri garsi pilis stovi ežero saloje?',e:'🏝️',a:'Trakų salos pilis',b:['Klaipėdos uostas','Vilniaus televizijos bokštas']},
+  {sort:['Akmens amžius','Pilių laikai'],items:[['🪨 Akmeninis kirvis',0],['🦴 Kaulinis kabliukas',0],['🔥 Laužas urve',0],['🦣 Mamuto medžioklė',0],['🛡️ Riterio skydas',1],['⚔️ Kardas',1],['👑 Kunigaikštis',1],['🏰 Mūrinis bokštas',1]]},
+ ],
+ pp_mityba:[
+  {q:'Kuris užkandis sveikesnis?',e:'🍏',a:'Obuolys',b:['Traškučiai','Saldainiai']},
+  {q:'Kokį gėrimą sveikiausia gerti, kai trokšti?',e:'💧',a:'Vandenį',b:['Saldų gazuotą gėrimą','Kavą']},
+  {q:'Kada būtina nusiplauti rankas?',e:'🧼',a:'Prieš valgį ir grįžus iš lauko',b:['Tik per gimtadienį','Niekada']},
+  {q:'Kiek kartų per dieną valytis dantis?',e:'🪥',a:'Du kartus: ryte ir vakare',b:['Kartą per savaitę','Tik kai skauda']},
+  {q:'Kiek valandų antrokui reikia miegoti?',e:'😴',a:'Apie 10 valandų',b:['2 valandas','20 valandų']},
+  {q:'Kas šildo Žemę?',e:'☀️',a:'Saulė',b:['Mėnulis','Debesys']},
+  {sort:['Sveika kasdien','Tik kartais'],items:[['🥕 Morka',0],['🥣 Košė',0],['🐟 Žuvis',0],['🥦 Brokolis',0],['🍫 Šokoladas',1],['🍟 Bulvytės fri',1],['🍩 Spurga',1],['🥤 Saldus gazuotas gėrimas',1]]},
+  {sort:['Šildo','Šaldo'],items:[['🔥 Laužas',0],['☀️ Saulė',0],['♨️ Radiatorius',0],['🧣 Šalikas',0],['🧊 Ledas',1],['❄️ Sniegas',1],['🧃 Gėrimas iš šaldytuvo',1],['🌬️ Šaltas vėjas',1]]},
+ ],
+ pp_saugu:[
+  {q:'Ar galima kišti pirštus į elektros lizdą?',e:'🔌',a:'Ne, tai labai pavojinga',b:['Taip, jei greitai','Taip, jei niekas nemato']},
+  {q:'Kodėl negalima liesti elektros prietaisų šlapiomis rankomis?',e:'💦',a:'Gali nutrenkti elektra',b:['Prietaisas sušals','Nieko neatsitiks']},
+  {q:'Grįžus iš miško, ką reikia apžiūrėti?',e:'🌲',a:'Ar neprisisiurbė erkė',b:['Ar nepasimetė pieštukas','Ar nepasikeitė oras']},
+  {q:'Koks grybas nuodingas?',e:'🍄',a:'Musmirė',b:['Baravykas','Voveraitė']},
+  {q:'Kur negalima slėptis per perkūniją?',e:'⛈️',a:'Po aukštu vienišu medžiu',b:['Namuose','Automobilyje']},
+  {q:'Ar galima eiti ant plono ledo?',e:'🧊',a:'Ne, jis gali įlūžti',b:['Taip, visada','Taip, jei bėgi']},
+  {q:'Ką daryti miške radus nepažįstamų uogų?',e:'🫐',a:'Neragauti ir paklausti suaugusiųjų',b:['Suvalgyti visas','Duoti draugams']},
+  {q:'Kuri Lietuvos gyvatė yra nuodinga?',e:'🐍',a:'Angis',b:['Žaltys','Smilinė gyvatė']},
+  {sort:['Veikia su elektra','Veikia be elektros'],items:[['💡 Lempa',0],['🧊 Šaldytuvas',0],['📺 Televizorius',0],['🧺 Skalbimo mašina',0],['🚲 Dviratis',1],['✂️ Žirklės',1],['📖 Knyga',1],['🪁 Aitvaras',1]]},
+ ],
+ pp_gyv:[
+  {q:'Kur žiemą būna gandras?',e:'🪶',a:'Išskrenda į šiltus kraštus',b:['Miega urve','Lieka ant stogo']},
+  {q:'Ką žiemą daro ežys?',e:'🦔',a:'Miega - žiemoja',b:['Skrenda į pietus','Plaukioja ežere']},
+  {q:'Kodėl kiškio kailis žiemą pabąla?',e:'🐇',a:'Kad sniege jo nepastebėtų plėšrūnai',b:['Nes jis sensta','Nes jį nudažo sniegas']},
+  {q:'Kodėl voverė rudenį slepia riešutus?',e:'🐿️',a:'Kad žiemą turėtų ką valgyti',b:['Kad su jais žaistų','Kad jie sudygtų']},
+  {q:'Kas įrašoma į Raudonąją knygą?',e:'📕',a:'Retos ir nykstančios gyvūnų bei augalų rūšys',b:['Visi naminiai gyvūnai','Gražiausios gėlės parduotuvėje']},
+  {q:'Kuris gyvūnas įrašytas į Lietuvos Raudonąją knygą?',e:'🐈',a:'Lūšis',b:['Karvė','Katė']},
+  {q:'Kuris paukštis įrašytas į Lietuvos Raudonąją knygą?',e:'🪶',a:'Juodasis gandras',b:['Žvirblis','Višta']},
+  {sort:['Naminis gyvūnas','Laukinis gyvūnas'],items:[['🐄 Karvė',0],['🐑 Avis',0],['🐖 Kiaulė',0],['🐓 Višta',0],['🐎 Arklys',0],['🐺 Vilkas',1],['🦊 Lapė',1],['🦌 Briedis',1],['🐗 Šernas',1],['🦔 Ežys',1]]},
+  {sort:['Žiemą lieka Lietuvoje','Rudenį išskrenda'],items:[['🐦 Zylė',0],['🐦 Žvirblis',0],['🐦 Varna',0],['🐦 Sniegena',0],['🪶 Gandras',1],['🐦 Kregždė',1],['🐦 Lakštingala',1],['🐦 Varnėnas',1]]},
+ ],
+};
+function ppChoose(it){
+ T.q=it.q;T.c=it.a;
+ add(`<div class="pic" style="font-size:80px">${it.e||''}</div><p class="story center">${it.q}</p>`);
+ choose(shuffle([it.a,...it.b]),it.a,'Pagalvok dar kartą ir perskaityk visus atsakymus.',()=>success(it.a));
+ say('Perskaityk visus atsakymus, tik tada rink.');
+}
+function ppSort(it){
+ const items=shuffle(it.items).slice(0,4);let i=0;T.q='Rūšiuok: '+it.sort.join(' / ');T.c=items.map(x=>x[0]+' → '+it.sort[x[1]]).join('; ');
+ add(`<p class="story center">Kur priskirsi? <span id="ppn"></span></p>`);
+ const card=add(`<div class="word slot" style="letter-spacing:0"></div><div class="choices">${it.sort.map((s,k)=>`<button data-k="${k}" style="font-size:22px;min-width:170px;padding:16px 20px">${s}</button>`).join('')}</div>`);
+ const show=()=>{card.querySelector('.word').textContent=items[i][0];$('ppn').textContent=`(${i+1} iš ${items.length})`};
+ card.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(T.done)return;
+  if(+b.dataset.k===items[i][1]){tone([600+i*80],.08);anim(card.querySelector('.word'),'jump');i++;if(i===items.length){card.querySelectorAll('button').forEach(x=>x.disabled=true);success()}else show()}
+  else{miss(`„${items[i][0].replace(/^\S+\s/,'')}“ - ne čia. Pagalvok dar kartą.`,it.sort[+b.dataset.k]);anim(card.querySelector('.word'),'shake')}});
+ show();say('Skaityk ir spausk tinkamą grupę.');
+}
+function ppOrder(it){
+ T.q=it.ord;T.c=it.seq.join(', ');
+ add(`<p class="story center">${it.ord}</p>`);
+ tapOrder(shuffle(it.seq),g=>g.join('|')===it.seq.join('|'),g=>{const k=g.findIndex((x,i)=>x!==it.seq[i]);return k===0?'Pagalvok, kas būna pirmas.':`Pirmi ${k} - gerai. Kas eina toliau?`},null,true);
+ say('Pagalvok, kas būna pirma, kas paskui.');
+}
+Object.keys(PPB).forEach(t=>{GEN[t]=()=>{const bank=PPB[t],j=rnd(0,bank.length-1),it=bank[j];
+ if(it.sort){ppSort(it);T.k='s'+j+':'+T.c}else if(it.ord){ppOrder(it);T.k='o'+j}else{ppChoose(it);T.k='q'+j}}});
+
 /* ---------- mini žaidimai ---------- */
 function miniEnd(msg,e){confetti();boom(e);tone([523,659,784,1046],.14);say(msg);add('<div class="center" style="margin-top:14px"><button id="h3" class="go">Į pradžią <span class="arr">➜</span></button></div>');$('h3').onclick=()=>show('home')}
-function playMini(){const all=S.subj==='mat'?[miniMemory,miniBalloons,miniFish,miniOrder,miniTower]:[miniMemory,miniBalloons,miniFish,miniOrder];let f;do{f=pick(all)}while(f===lastMini);lastMini=f;f()}
+function playMini(){const all=S.subj==='mat'?[miniMemory,miniBalloons,miniFish,miniOrder,miniTower]:S.subj==='pp'?[miniBalloons,miniFish]:[miniMemory,miniBalloons,miniFish,miniOrder];let f;do{f=pick(all)}while(f===lastMini);lastMini=f;f()}
 function catchRule(){
+ if(S.subj==='pp'){const own=(PPB[G&&G.t]||[]).filter(x=>x.sort),all=Object.values(PPB).flat().filter(x=>x.sort),it=pick(own.length?own:all),k=rnd(0,1);
+  return{title:`Gaudyk: <b>${it.sort[k]}</b>!`,good:()=>pick(it.items.filter(x=>x[1]===k))[0],bad:()=>pick(it.items.filter(x=>x[1]!==k))[0]}}
  if(S.subj==='lt')return pick([
   ()=>({title:'Gaudyk žodžius, kurie atsako į klausimą <b>ką veikia?</b>',good:()=>pick(KL['ką veikia?']),bad:()=>pick([...KL['kas?'],...KL['koks? kokia?']])}),
   ()=>({title:'Gaudyk <b>mažybinius</b> žodžius!',good:()=>pick(MAZ)[1],bad:()=>pick(MAZ)[0]}),
@@ -1225,7 +1548,7 @@ function show(id){
  ['subj','home','play','parent'].forEach(x=>$(x).classList.toggle('hidden',x!==id));PAD=null;
  if(id!=='play'){$('stage').innerHTML='';try{speechSynthesis.cancel()}catch(e){}}
  VIEW=id;
- if(id==='subj')drawSubj();if(id==='home')drawHome();if(id==='parent')drawParent();
+ if(id==='subj')drawSubj();if(id==='home')drawHome();if(id==='parent'){PT=null;PD=false;drawParent()}
  if(id!=='subj'&&!SENT){history.pushState({s:1},'');SENT=true}
  window.scrollTo(0,0);
 }
@@ -1237,19 +1560,21 @@ function setSubj(k){
 }
 function drawSubj(){
  $('stars').textContent='⭐ '+S.stars;
- $('subjs').innerHTML=Object.entries(SUBJ).map(([k,v])=>{const ser=k===S.subj?S.series:(S.serBy[k]||v.ser[0]),all=[...SERIES[ser][1],...SERIES[ser][2]],tried=all.filter(t=>S.stats[t]).length;
-  return`<div class="subj" data-s="${k}"><span class="ic">${v.ic}</span>${v.n}<span class="sub">${SERIES[ser].n} · išbandyta ${tried} iš ${all.length}</span></div>`}).join('');
+ $('rink').textContent=rinkTxt();
+ $('subjs').innerHTML=rink().subj.map(k=>[k,SUBJ[k]]).map(([k,v])=>{const ser=k===S.subj?S.series:(S.serBy[k]||v.ser[0]),all=[...SERIES[ser][1],...SERIES[ser][2]],tried=all.filter(t=>S.stats[t]).length;
+  return`<div class="subj" data-s="${k}"><span class="ic">${v.ic}</span><span class="nm">${v.n}</span><span class="sub">${SERIES[ser].n} · išbandyta ${tried} iš ${all.length}</span></div>`}).join('');
  $('subjs').querySelectorAll('[data-s]').forEach(e=>e.onclick=()=>{setSubj(e.dataset.s);show('home')});
 }
 function mastery(t){const s=S.stats[t];if(!s)return'☆☆☆';const k=Math.min(3,Math.floor(s.ok1/5));return'⭐'.repeat(k)+'☆'.repeat(3-k)}
-const lvl=t=>{const s=S.stats[t];if(!s||!s.n)return'';const k=Math.floor(s.ok1/5);return k>=3?'m3':k>=1?'m2':'m1'};
+const lvl=t=>{const s=S.stats[t];if(!s||!s.n)return'';if(mastered(t))return'm3';return Math.floor(s.ok1/5)>=1?'m2':'m1'};
+const statusTxt=t=>!S.stats[t]||!S.stats[t].n?'nepradėta':mastered(t)?'išmokta':'mokosi';
 function nodes(list){const ord=order(),cn=ord.indexOf(classNow());
  return list.map((t,j)=>{const i=ord.indexOf(t);return(j?'<div class="plink"></div>':'')+`<div class="pnode ${lvl(t)} ${i===cn?'now':''} ${S.off[t]?'locked':''}" data-p="${t}" title="${i+1}. ${TOPICS[t].n}">${i===cn?'<span class="pin">📍</span>':''}${weakSchool(t)?'<span class="bad">!</span>':''}${TOPICS[t].ic}<span class="pn">${i+1}</span></div>`}).join('')}
 function pathHTML(){return [1,2].map(s=>`<div class="prow ${S.sem===s?'on':''}" data-sem="${s}"><span class="plab">${s===1?'I':'II'} pusmetis</span><div class="path">${nodes(SERIES[S.series][s])}</div></div>`).join('')}
 function drawHome(){
  $('stars').textContent='⭐ '+S.stars;$('calm').style.width=S.calm*10+'%';
  $('zoo').innerHTML=ANIMALS.map((a,i)=>`<span class="${i<Math.floor(S.stars/3)?'':'locked'}">${a}</span>`).join('');
- $('subjName').textContent=SUBJ[S.subj].ic+' '+SUBJ[S.subj].n;
+ $('subjName').innerHTML=`${SUBJ[S.subj].ic} ${SUBJ[S.subj].n}<br><span style="font-size:13px;font-weight:400;color:#8A7660">${rinkTxt()}</span>`;
  $('semtitle').textContent=(S.sem===1?'I':'II')+' pusmečio temos';
  const ord=order(),cn=ord.indexOf(classNow()),list=topicsFor(S.sem);
  const rl=repeatList();
@@ -1258,11 +1583,11 @@ function drawHome(){
  $('path').innerHTML=pathHTML();
  $('path').querySelectorAll('[data-sem]').forEach(b=>b.onclick=()=>{S.sem=+b.dataset.sem;save();drawHome()});
  $('path').querySelectorAll('[data-p]').forEach(e=>e.onclick=ev=>{ev.stopPropagation();if(S.off[e.dataset.p])return;S.sem=SERIES[S.series][1].includes(e.dataset.p)?1:2;save();startTopic(e.dataset.p)});
- $('topics').innerHTML=list.map(t=>{const i=ord.indexOf(t);return`<div class="topic ${cn>=0&&i<cn?'past':''}" data-t="${t}"><span class="no">${i+1}</span><span class="ic">${TOPICS[t].ic}</span>${TOPICS[t].n}<div class="m">${mastery(t)}</div>${i===cn?'<div class="cls">📍 einama tema</div>':cn>=0&&i<cn?'<div class="cls">✓ jau išeita</div>':''}${weakSchool(t)?'<div class="schoolcls">🏫 mokykloje sunkiau</div>':''}</div>`}).join('')||'<p class="note">Šiame pusmetyje visos temos išjungtos (Tėvams).</p>';
+ $('topics').innerHTML=list.map(t=>{const i=ord.indexOf(t);return`<div class="topic ${cn>=0&&i<cn?'past':''}" data-t="${t}"><span class="no">${i+1}</span><span class="ic">${TOPICS[t].ic}</span>${TOPICS[t].n}<div class="m">${mastery(t)}</div>${TOPICS[t].gr?`<div class="cls" style="color:#6E5C47">${TOPICS[t].gr==='Gamta'?'🌿':'🏛️'} ${TOPICS[t].gr}</div>`:''}${mastered(t)?'<div class="cls" style="color:#2E6B3B">✅ išmokta</div>':''}${i===cn?'<div class="cls">📍 einama tema</div>':cn>=0&&i<cn?'<div class="cls">✓ jau išeita</div>':''}${weakSchool(t)?'<div class="schoolcls">🏫 mokykloje sunkiau</div>':''}</div>`}).join('')||'<p class="note">Šiame pusmetyje visos temos išjungtos (Tėvams).</p>';
  document.querySelectorAll('.topic').forEach(e=>e.onclick=()=>startTopic(e.dataset.t));
  const r=S.resume&&TOPICS[S.resume.t]&&!S.off[S.resume.t]?S.resume:null;
  const first=r?r.t:(classNow()&&!S.off[classNow()]?classNow():(list[0]||topicsFor(1)[0]));
- $('cont').textContent=r?`▶ Tęsti: ${TOPICS[r.t].ic} ${TOPICS[r.t].n}${r.i?` (nuo ${r.i+1} uždavinio)`:''}`:`▶ Pradėti: ${TOPICS[first].ic} ${TOPICS[first].n}`;
+ $('cont').innerHTML=r?`▶ Tęsti: ${TOPICS[r.t].ic} ${TOPICS[r.t].n}${r.i?` (nuo ${r.i+1} uždavinio)`:''}`:`▶ Pradėti: ${TOPICS[first].ic} ${TOPICS[first].n}`;
  $('cont').onclick=()=>startTopic(first,r?r.i:0);
 }
 $('back').onclick=goBack;
@@ -1295,12 +1620,30 @@ function voiceBind(){
  $('vname').onchange=()=>{S.voice.name=$('vname').value;save();drawParent();speak("Hello! It's a table.")};
  $('vtest').onclick=()=>speak("Hello! What's this? It's a table.");
 }
+let PT=null,PD=false;
 function drawParent(){
  const all=order(),pct=(a,b)=>b?Math.round(a/b*100)+' %':'-';
- const days=Object.keys(S.days).sort().reverse().slice(0,7);
- const weak=all.filter(t=>S.stats[t]&&S.stats[t].n>=5).sort((a,b)=>S.stats[a].ok1/S.stats[a].n-S.stats[b].ok1/S.stats[b].n).slice(0,3);
- const cn=classNow();
- $('pbody').innerHTML=`<div class="top"><button class="bk" id="pback">← Atgal</button><h2 style="margin:0;flex:1;text-align:right">Tėvams · ${SUBJ[S.subj].n}</h2></div>
+ const cn=classNow(),serOf=k=>k===S.subj?S.series:(S.serBy[k]||SUBJ[k].ser[0]),tlist=k=>[...SERIES[serOf(k)][1],...SERIES[serOf(k)][2]];
+ const wd=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');wd.push([['S','Pr','An','Tr','Kt','Pn','Š'][d.getDay()],S.days[k]||{n:0,ok1:0}])}
+ const wn=wd.reduce((a,x)=>a+x[1].n,0),wo=wd.reduce((a,x)=>a+x[1].ok1,0),wmax=Math.max(1,...wd.map(x=>x[1].n));
+ const allT=rink().subj.flatMap(tlist),nM=allT.filter(mastered).length;
+ const cnt=k=>{const l=tlist(k),m=l.filter(mastered).length,y=l.filter(t=>statusTxt(t)==='mokosi').length;return{l:l.length,m,y}};
+ const pillC={'išmokta':'p-g','mokosi':'p-y','nepradėta':'p-x'};
+ const errs=t=>S.log.filter(l=>l.t===t).slice(0,5);
+ $('pbody').innerHTML=`<div class="top"><button class="bk" id="pback">← Atgal</button><h2 style="margin:0">${NM()}</h2></div>
+ <div class="pk"><div><b>${wn}</b>uždaviniai per 7 dienas</div><div><b>${pct(wo,wn)}</b>iš pirmo karto</div><div><b>${nM}</b>${nM===1?'tema išmokta':'temos išmoktos'}</div></div>
+ <div class="sec2"><h3>Dalykai</h3>
+ ${rink().subj.map(k=>{const c=cnt(k);return`<div class="psj ${k===S.subj?'on':''}" data-ps="${k}"><div class="h">${SUBJ[k].ic} ${SUBJ[k].n}<span>${c.m} iš ${c.l} išmokta</span></div><div class="pbar"><i class="g" style="width:${c.m/c.l*100}%"></i><i class="y" style="width:${c.y/c.l*100}%"></i></div></div>`}).join('')}
+ <div class="pleg"><span><b style="background:#4CAF50"></b>išmokta</span><span><b style="background:#FFD666"></b>mokosi</span><span><b style="background:#E7DCC8"></b>nepradėta</span><span><span class="rbad">!</span> mokykloje sunkiau</span></div></div>
+ <div class="sec2"><h3>${SUBJ[S.subj].ic} ${SUBJ[S.subj].n}: temos</h3><p class="note" style="margin:-6px 0 6px">${SERIES[S.series].n} · ${rinkTxt()} · paspaudus temą - klaidos ir nustatymai</p>
+ ${all.map(t=>{const st=S.stats[t]||{n:0,ok1:0},stx=statusTxt(t),sc=S.school[t],ph=t===SERIES[S.series][1][0]?'I pusmetis':t===SERIES[S.series][2][0]?'II pusmetis':'';
+  return`${ph?`<div class="slabel" style="font-weight:600;margin-top:${ph[1]===' '?4:16}px">${ph}</div>`:''}<div class="trow ${S.off[t]?'off':''}" data-tr="${t}"><span class="ic">${TOPICS[t].ic}</span><span class="nm">${TOPICS[t].n}${weakSchool(t)?'<span class="rbad" style="margin-left:6px">!</span>':''}<small>${st.n?`${w(st.n,'uždavinys','uždaviniai','uždavinių')} · ${pct(st.ok1,st.n)} iš pirmo karto`:'dar nebandyta'}${S.off[t]?' · vaikui nerodoma':''}</small></span><span class="pill ${pillC[stx]}">${stx}</span></div>
+  ${PT===t?`<div class="tdet"><b>Mokykloje:</b> <span class="lv">${[['g','gerai'],['v','vidut.'],['s','sunkiai']].map(([k,l])=>`<button class="${k} ${sc&&sc.lvl===k?'on':''}" data-sc="${t}" data-l="${k}">${l}</button>`).join('')}</span>${sc?` <span class="note">${sc.by==='dienynas'?'dienynas '+esc(sc.d):'pažymėta ranka'}</span>`:''}
+   <label style="margin-top:6px"><input type="checkbox" data-t="${t}" ${S.off[t]?'':'checked'}> Rodyti vaikui</label>
+   <b>Paskutinės klaidos:</b> ${errs(t).length?'<br>'+errs(t).map(l=>`${l.d}: ${esc(l.q)} - atsakė ${esc(l.a)}, teisinga ${esc(l.c)}`).join('<br>'):'nėra'}</div>`:''}`}).join('')}</div>
+ ${repeatList().length?`<div class="sec2"><h3>Verta pakartoti</h3>${repeatList().map(t=>`<span class="chip">${TOPICS[t].ic} ${TOPICS[t].n}</span>`).join('')}</div>`:''}
+ <div class="sec2"><h3>Paskutinės 7 dienos</h3><div class="wk">${wd.map(([l,d])=>`<div title="${d.n} uždav."><i style="height:${Math.round(d.n/wmax*80)}px"></i>${l}<br>${d.n||''}</div>`).join('')}</div></div>
+ <details id="pdet" ${PD?'open':''}><summary>⚙️ Daugiau: vaikas, vadovėlis, einama tema, nustatymai, klaidos, trynimas</summary>
  <h3>Vaikas</h3>
  <label>Vaiko vardas (naudojamas uždaviniuose): <input type="text" id="kname" value="${esc(S.kid.name)}" maxlength="20" placeholder="Elena"></label>
  <label><input type="radio" name="g" value="m" ${S.kid.g==='m'?'checked':''}> Mergaitė (daržai, skanėstai, šokiai)</label>
@@ -1315,19 +1658,11 @@ function drawParent(){
  <div class="stbox"><b>Dabar: ${cn?(all.indexOf(cn)+1)+'. '+TOPICS[cn].n:'nepasirinkta'}</b><br>${cnMode()==='dienynas'?(S.dien[S.series]?`Šaltinis: dienynas, ${esc(S.dien[S.series].d)} pamoka<br>Atnaujinta: ${esc(S.dien[S.series].upd)}`:'Dienyno duomenų dar nėra. Jie atsiras atidarius nuorodą iš dienyno laiško.'):(S.cnMeta[S.series]?`Nustatė: tėvai, ${esc(S.cnMeta[S.series].d)}`:'Nustatė: niekas (pasirink temą take)')}</div>
  <div class="path" id="ppath">${pathHTML()}</div>
  <p class="note">Paspaudus temą take, ji pasirenkama rankiniu būdu. 📍 rodo einamą temą, ankstesnės pažymimos „jau išeita“, o mygtukas „Pradėti“ siūlo ją. <button class="sec" id="cnClear" style="font-size:13px;padding:4px 10px">Nežinau, nerodyti</button></p>
- <h3>Silpniausios temos</h3>
- <p><b style="font-size:15px">Čia, programėlėje:</b><br>${weak.length?weak.map(t=>`${TOPICS[t].ic} ${TOPICS[t].n} (${pct(S.stats[t].ok1,S.stats[t].n)} iš pirmo karto)`).join('<br>'):'<span class="note">Dar per mažai duomenų: reikia bent 5 uždavinių vienoje temoje.</span>'}</p>
- <p><b style="font-size:15px">Mokykloje:</b><br>${all.filter(weakSchool).map(t=>`${TOPICS[t].ic} ${TOPICS[t].n} <span class="note">(${S.school[t].by==='dienynas'?'dienynas '+esc(S.school[t].d):'pažymėta ranka'})</span>`).join('<br>')||'<span class="note">Nepažymėta. Pažymėk lentelėje „Temos“, stulpelyje „Mokykloje“.</span>'}</p>
- <p class="note">Temos, kurios silpnos čia (mažiau nei pusė iš pirmo karto) arba mokykloje („sunkiai“), rodomos pradžios ekrane bloke „Verta pakartoti“.</p>
- <h3>Paskutinės dienos</h3>
- <table><tr><th>Diena</th><th>Uždavinių</th><th>Iš pirmo karto</th></tr>${days.map(d=>`<tr><td>${d}</td><td>${S.days[d].n}</td><td>${S.days[d].ok1} (${pct(S.days[d].ok1,S.days[d].n)})</td></tr>`).join('')||'<tr><td colspan="3" class="note">Dar nebuvo</td></tr>'}</table>
- <h3>Temos</h3><p class="note">Nuimta varnelė - tema vaikui nerodoma.</p>
- <table><tr><th>Rodyti</th><th>Tema</th><th>Mokykloje</th><th>Uždavinių</th><th>Iš pirmo karto</th><th>Paskutinį kartą</th></tr>
- ${all.map((t,i)=>{const s=S.stats[t]||{n:0,ok1:0,last:''},sc=S.school[t];return`<tr><td><input type="checkbox" data-t="${t}" ${S.off[t]?'':'checked'}></td><td>${i+1}. ${TOPICS[t].ic} ${TOPICS[t].n}</td><td><span class="lv">${[['g','gerai'],['v','vidut.'],['s','sunkiai']].map(([k,l])=>`<button class="${k} ${sc&&sc.lvl===k?'on':''}" data-sc="${t}" data-l="${k}">${l}</button>`).join('')}</span>${sc?`<br><span class="note">${sc.by==='dienynas'?'dienynas '+esc(sc.d)+(sc.note?': „'+esc(sc.note)+'“':''):'pažymėta ranka'}</span>`:''}</td><td>${s.n}</td><td>${s.ok1} (${pct(s.ok1,s.n)})</td><td>${s.last||'-'}</td></tr>`}).join('')}</table>
- <p class="note">Stulpelis „Mokykloje“: kaip šios temos sekasi mokykloje. Paspaudus tą patį dar kartą - žymė nuimama.</p>
  <h3>Paskutinės klaidos</h3>
  <table><tr><th>Diena</th><th>Tema</th><th>Uždavinys</th><th>Atsakė</th><th>Teisinga</th></tr>${S.log.slice(0,20).map(l=>`<tr><td>${l.d}</td><td>${TOPICS[l.t]?TOPICS[l.t].ic:''}</td><td>${esc(l.q)}</td><td>${esc(l.a)}</td><td>${esc(l.c)}</td></tr>`).join('')||'<tr><td colspan="5" class="note">Klaidų dar nėra</td></tr>'}</table>
- <h3>Paaiškinimai „Kaip žaisti“</h3>
+ <h3>Išmokti uždaviniai</h3>
+ <label><input type="checkbox" id="skipL" ${S.skipLearned?'checked':''}> Nesiūlyti išmoktų uždavinių (išmoktas - 2 kartus iš eilės teisingai iš pirmo karto)</label>
+ <p class="note">Tema laikoma išmokta, kai paskutiniai 10 jos uždavinių išspręsti iš pirmo karto. Tada vaikas pamato „Tu viską moki!“, o take tema tampa žalia.</p>
  <label><input type="checkbox" id="helpOn" ${S.helpOn?'checked':''}> Rodyti paaiškinimą, kai tema atidaroma pirmą kartą</label>
  <button class="sec" id="seenReset" style="font-size:15px;padding:8px 14px;margin-top:6px">Rodyti visus paaiškinimus dar kartą nuo pradžių</button>
  <p class="note">Mygtukas „?“ žaidime paaiškinimą rodo visada, nepriklausomai nuo šio nustatymo.</p>
@@ -1335,8 +1670,11 @@ function drawParent(){
  <p class="note">Bus ištrinta visų dalykų statistika, klaidos, žvaigždutės, zoologijos sodas. Liks: vardas, serija, einama tema, mokyklos žymės, paslėptos temos. Atkurti nebus galima.</p>
  <label>Įrašyk žodį <b>TRINTI</b>: <input type="text" id="delWord" maxlength="10" style="width:140px"></label>
  <button class="sec" id="reset" style="margin-top:6px">Ištrinti</button> <span class="note" id="delMsg"></span>
- <p class="note">Duomenys saugomi tik šiame įrenginyje ir šioje naršyklėje.</p>`;
+ <p class="note">Duomenys saugomi tik šiame įrenginyje ir šioje naršyklėje.</p></details>`;
  $('pback').onclick=goBack;
+ $('pdet').ontoggle=()=>{PD=$('pdet').open};
+ $('pbody').querySelectorAll('[data-ps]').forEach(e=>e.onclick=()=>{setSubj(e.dataset.ps);PT=null;drawParent()});
+ $('pbody').querySelectorAll('[data-tr]').forEach(e=>e.onclick=()=>{PT=PT===e.dataset.tr?null:e.dataset.tr;const y=window.scrollY;drawParent();window.scrollTo(0,y)});
  $('kname').onchange=()=>{S.kid.name=$('kname').value.trim();save()};
  document.querySelectorAll('[name=g]').forEach(r=>r.onchange=()=>{S.kid.g=r.value;save()});
  document.querySelectorAll('[name=ser]').forEach(r=>r.onchange=()=>{S.series=r.value;save();drawParent()});
@@ -1346,10 +1684,11 @@ function drawParent(){
  $('pbody').querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>{const t=b.dataset.sc,l=b.dataset.l,c=S.school[t];if(c&&c.lvl===l&&c.by==='tėvai')delete S.school[t];else S.school[t]={lvl:l,by:'tėvai',d:today()};save();drawParent()});
  $('pbody').querySelectorAll('[data-t]').forEach(c=>c.onchange=()=>{if(c.checked)delete S.off[c.dataset.t];else S.off[c.dataset.t]=1;save()});
  if(S.subj==='en')voiceBind();
+ $('skipL').onchange=()=>{S.skipLearned=$('skipL').checked;save()};
  $('helpOn').onchange=()=>{S.helpOn=$('helpOn').checked;save()};
  $('seenReset').onclick=()=>{S.seen={};S.helpOn=true;save();drawParent()};
  $('reset').onclick=()=>{if($('delWord').value.trim().toUpperCase()!=='TRINTI'){$('delMsg').textContent='Pirma įrašyk žodį TRINTI.';return}
-  S=Object.assign({stars:0,calm:0,stats:{},days:{},log:[],resume:null,seen:S.seen,helpOn:S.helpOn},{series:S.series,sem:S.sem,off:S.off,classNow:S.classNow,cnMode:S.cnMode,cnMeta:S.cnMeta,dien:S.dien,school:S.school,kid:S.kid,subj:S.subj,serBy:S.serBy,semBy:S.semBy,resBy:{},voice:S.voice});save();drawParent();$('delMsg').textContent='Ištrinta.'};
+  S=Object.assign({stars:0,calm:0,stats:{},days:{},log:[],resume:null,items:{},hist:{},recent:{},seen:S.seen,helpOn:S.helpOn},{series:S.series,sem:S.sem,off:S.off,classNow:S.classNow,cnMode:S.cnMode,cnMeta:S.cnMeta,dien:S.dien,school:S.school,kid:S.kid,subj:S.subj,serBy:S.serBy,semBy:S.semBy,resBy:{},voice:S.voice,skipLearned:S.skipLearned});save();drawParent();$('delMsg').textContent='Ištrinta.'};
 }
 importHash();
 show('subj');
