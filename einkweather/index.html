@@ -11,7 +11,8 @@
 <script>try{var q=new URLSearchParams(location.search).get("theme");if(q==="light"||q==="dark")localStorage.setItem("tema",q);var m=localStorage.getItem("tema");if(m==="light"||m==="dark")document.documentElement.dataset.theme=m;}catch(e){}</script>
 <style>
 /* Faktai - ESP32/eInkWeather README.md (English skyrius); vaizdai - assets/iranginys.jpg, docs/mockup_pilnas.svg, docs/mockup_zmonos.png. */
-.foto { display: block; width: 100%; height: auto; margin: 0 0 8px; border-radius: 14px; }
+.mat { background: #2B2B30; border-radius: 14px; padding: 7% 6%; margin: 0 0 8px; }
+.foto { display: block; width: 100%; height: auto; }
 .ekr { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line, #ddd); }
 .cap { font-size: 14px; color: var(--muted); margin: 6px 0 22px; }
 </style>
@@ -31,7 +32,7 @@
 <h1>A weather station that tells you what to wear.</h1>
 <p class="lead">A battery-powered e-ink display for the hallway. It shows how warm it actually feels outside and what to put on, and learns from a tap in Telegram whether the advice was right. It refreshes every 30 minutes, sleeps at night and runs for months on one battery.</p>
 
-<img class="foto" src="img/device.jpg?v=2" alt="eInkWeather: feels like -3°, today's high and low, a down jacket with a hood, morning, day and evening" loading="lazy">
+<div class="mat"><img class="foto" src="img/device.png?v=1" alt="eInkWeather: feels like -3°, today's high and low, a down jacket with a hood, morning, day and evening" loading="lazy"></div>
 <p class="cap">The real device in simple mode on a winter evening. The screen text is in Lithuanian.</p>
 
 <ul class="products">
