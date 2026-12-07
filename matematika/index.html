@@ -8,38 +8,39 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="ikona-192.png">
 <meta name="theme-color" content="#FFF8EC">
-<script>if(location.hash.startsWith('#dienynas='))location.replace('../pamokos/'+location.hash);</script>
+<script>
+// Vaiko duomenys (žvaigždutės, statistika) iš šio adreso naršyklės perkeliami į naują adresą per # dalį - jos serveris negauna.
+var NEW='https://pamokos.tinyowllabs.com/';
+function target(){var d='';try{var s=localStorage.getItem('sraige-matematika-v2');if(s&&s.length<1500000)d='#perkelti='+btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_')}catch(e){}
+ // Dienyno nuoroda perduodama kaip yra; duomenys persikels, kai tėvai atidarys seną adresą be jos.
+ return location.hash.indexOf('#dienynas=')===0?NEW+location.hash:NEW+d}
+if(location.hash.indexOf('#dienynas=')===0)location.replace(target());
+</script>
 <style>
 body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:#FFF8EC;color:#3A2E22;font-size:19px}
 .box{max-width:560px;margin:6vh auto;background:#fff;border:2px solid #F1E2C8;border-radius:22px;padding:26px 24px;text-align:center}
 h1{font-size:26px;margin:6px 0 10px}
-.ic{font-size:64px}
-.subj{display:flex;justify-content:center;gap:18px;font-size:17px;margin:14px 0}
-.subj span{display:block;font-size:40px}
-.url{font-size:21px;font-weight:700;background:#F7F1E6;border-radius:12px;padding:10px;margin:14px 0;word-break:break-all}
+.url{font-size:21px;font-weight:700;background:#F7F1E6;border-radius:12px;padding:10px;margin:14px 0}
 a.go{display:inline-block;font-size:24px;font-weight:700;color:#fff;background:#F08A3C;border-radius:999px;padding:16px 34px;text-decoration:none}
-.note{font-size:15px;color:#8A7660;margin-top:16px;line-height:1.5;text-align:left}
-#cd{font-size:15px;color:#8A7660;margin-top:10px}
+.note{font-size:15px;color:#6E5C47;margin-top:16px;line-height:1.5;text-align:left}
+#cd{font-size:15px;color:#6E5C47;margin-top:10px}
 </style>
 </head>
 <body>
 <div class="box">
- <div class="ic">🐌</div>
+ <div style="font-size:64px">🐌</div>
  <h1>Sraigės matematika dabar - Sraigės pamokos</h1>
- <p>Be matematikos atsirado lietuvių ir anglų kalba.</p>
- <div class="subj"><div><span>🔢</span>Matematika</div><div><span>✏️</span>Lietuvių kalba</div><div><span>🔤</span>Anglų kalba</div></div>
- <p>Nuo šiol naujas adresas:</p>
- <div class="url">tinyowllabs.com/pamokos</div>
- <a class="go" id="go" href="../pamokos/">Eiti į Sraigės pamokas ➜</a>
+ <p>Be matematikos atsirado lietuvių kalba, pasaulio pažinimas ir anglų kalba. Vienas iš tėvų prisijungia su Google, ir vaiko pažanga matoma visuose jūsų įrenginiuose.</p>
+ <div class="url">pamokos.tinyowllabs.com</div>
+ <a class="go" id="go" href="https://pamokos.tinyowllabs.com/">Eiti į Sraigės pamokas ➜</a>
  <div id="cd"></div>
  <div class="note">
-  <p>✅ Žvaigždutės, zoologijos sodas ir statistika išlieka: jie saugomi šiame įrenginyje ir naujame adrese.</p>
-  <p id="inst">📲 Jei programėlę buvote įdiegę: atidarykite naują adresą, naršyklės meniu spauskite „Įdiegti programą“, o seną „Sraigės matematika“ piktogramą ištrinkite.</p>
-  <p>🔗 Jei nuorodą buvote kam nors davę - perduokite naują: <b>tinyowllabs.com/pamokos</b></p>
+  <p>✅ Šiame įrenginyje surinktos žvaigždutės ir statistika bus perkeltos į jūsų paskyrą, kai prisijungsite.</p>
+  <p id="inst">📲 Jei programėlę buvote įdiegę: atidarykite naują adresą, naršyklės meniu spauskite „Įdiegti programą“, o seną piktogramą ištrinkite.</p>
  </div>
 </div>
 <script>
-var go=document.getElementById('go');go.href='../pamokos/'+location.search+location.hash;
+var go=document.getElementById('go');go.href=target();
 if(matchMedia('(display-mode: standalone)').matches)document.getElementById('inst').innerHTML='📲 <b>Šią programėlę reikia įdiegti iš naujo.</b> Spauskite mygtuką viršuje, naršyklės meniu - „Įdiegti programą“, o šią seną piktogramą ištrinkite.';
 var n=15,cd=document.getElementById('cd');
 (function t(){cd.textContent='Persikelsime automatiškai po '+n+' s.';if(n--<=0)location.replace(go.href);else setTimeout(t,1000)})();
