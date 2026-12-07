@@ -11,7 +11,7 @@ a { color: var(--accent); }
 .brand { display: flex; align-items: center; gap: 12px; }
 .brand img { width: 48px; height: 48px; }
 a.brand { color: inherit; text-decoration: none; }
-.brand img[src^="/tiny"] { border-radius: 12px; }
+.brand img[src^="/tiny"], .brand img[src^="/einkweather"], .brand img[src^="/sraigespamokos"] { border-radius: 12px; }
 h2 { font-size: 20px; margin: 32px 0 8px; }
 /* Privacy blokeliai - kaip pagrindinio puslapio kortelės (V 2026-12-02). */
 .blk { background: var(--soft); border-radius: 14px; padding: 16px 18px; margin: 0 0 12px; }
