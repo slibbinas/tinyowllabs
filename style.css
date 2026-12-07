@@ -144,4 +144,3 @@ footer p { margin: 0 0 6px; }
   .pagr .products li .vaizdas { grid-row: 1 / 4; width: 240px; justify-self: center; }
   .pagr .products li .vaizdas.tm { width: auto; height: 210px; }
 }
-.pagr .privatus .links { color: var(--muted); font-style: italic; }
