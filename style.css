@@ -30,9 +30,9 @@ h2 { font-size: 20px; margin: 32px 0 8px; }
 .dt div span { color: var(--fg); }
 .brand b { display: block; font-size: 22px; line-height: 1.2; }
 .motto { display: block; font-size: 14px; color: var(--muted); font-style: italic; }
-.theme { display: flex; border: 1px solid var(--line); border-radius: 99px; padding: 3px; gap: 2px; flex: none; }
-.theme button { width: 32px; height: 28px; border: 0; border-radius: 99px; background: none; color: var(--muted); cursor: pointer; display: grid; place-items: center; padding: 0; }
-.theme button[aria-pressed="true"] { background: var(--soft); color: var(--fg); }
+.theme, .kalba { display: flex; border: 1px solid var(--line); border-radius: 99px; padding: 3px; gap: 2px; flex: none; }
+.theme button, .kalba button { width: 32px; height: 28px; border: 0; border-radius: 99px; background: none; color: var(--muted); cursor: pointer; display: grid; place-items: center; padding: 0; }
+.theme button[aria-pressed="true"], .kalba button[aria-pressed="true"] { background: var(--soft); color: var(--fg); }
 .theme svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 h1 { font-size: clamp(28px, 6vw, 42px); line-height: 1.1; margin: 36px 0 12px; }
 .lead { font-size: 18px; color: var(--muted); margin: 0 0 32px; }
@@ -144,3 +144,6 @@ footer p { margin: 0 0 6px; }
   .pagr .products li .vaizdas { grid-row: 1 / 4; width: 240px; justify-self: center; }
   .pagr .products li .vaizdas.tm { width: auto; height: 210px; }
 }
+.jungikliai { display: flex; gap: 8px; flex: none; }
+.kalba button { font-family: inherit; font-size: 12px; font-weight: 600; line-height: 1; }
+html[data-kalba="en"] .k-lt, html:not([data-kalba="en"]) .k-en { display: none; }
