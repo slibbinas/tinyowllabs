@@ -3,8 +3,8 @@
 //   <img src="..." alt="..." data-cap-lt="..." data-cap-en="...">            - skaidrė iš vieno vaizdo
 //   <div class="ekranai kar-skaidre" data-cap="..."><img ...><img ...></div>  - skaidrė iš kelių ekranų
 // </div></div><figcaption class="kar-cap"></figcaption></figure>
-// Vaizdas su data-light / data-dark keičiamas pagal temą (tema.js). Klasė "mini" - maža karuselė kortelėje:
-// be užrašo ir rodyklių, tik taškai. Rodyklės ir taškai sukuriami čia. Sukasi ratu (kraštuose kopijos), pati
+// Vaizdas su data-light / data-dark keičiamas pagal temą (tema.js). Klasė "mini" - maža karuselė kortelėje
+// (be užrašo, taškai po vaizdu; stilius karusele.css). Rodyklės ir taškai sukuriami čia. Sukasi ratu (kraštuose kopijos), pati
 // keičiasi kas 4 s, stoja užvedus pelę, po rankinio vartymo nebesisuka. Užrašas pagal <html data-kalba> (kalba.js).
 (function () {
   var h = document.documentElement;
@@ -24,15 +24,15 @@
 
   document.querySelectorAll(".karusele").forEach(function (g) {
     var t = g.querySelector(".kar-track"), box = g.querySelector(".kar-box"), cap = g.querySelector(".kar-cap");
-    var im = [].slice.call(t.children), N = im.length, hold = false, man = false, cur = 0, mini = g.classList.contains("mini");
+    var im = [].slice.call(t.children), N = im.length, hold = false, man = false, cur = 0;
     if (N < 2) return;
     function mygt(kl, zym, txt) {
       var b = document.createElement("button");
       b.type = "button"; b.className = kl; b.setAttribute("aria-label", zym); b.innerHTML = txt;
       box.appendChild(b); return b;
     }
-    var p = mini ? null : mygt("kar-btn prev", "Atgal / Previous", "&#8249;");
-    var n = mini ? null : mygt("kar-btn next", "Pirmyn / Next", "&#8250;");
+    var p = mygt("kar-btn prev", "Atgal / Previous", "&#8249;");
+    var n = mygt("kar-btn next", "Pirmyn / Next", "&#8250;");
     var dd = document.createElement("div"); dd.className = "kar-dots"; box.appendChild(dd);
     var d = im.map(function (x, j) {
       var b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", String(j + 1));
@@ -63,8 +63,8 @@
     function settle() { var q = pos(); if (q === 0) { jump(N); q = N; } else if (q === N + 1) { jump(1); q = 1; } s(q - 1); }
     function go(k) { s(((k % N) + N) % N); t.scrollTo({ left: (k + 1) * W(), behavior: "smooth" }); }
     function user(k) { man = true; go(k); }
-    if (p) p.onclick = function () { user(cur - 1); };
-    if (n) n.onclick = function () { user(cur + 1); };
+    p.onclick = function () { user(cur - 1); };
+    n.onclick = function () { user(cur + 1); };
     d.forEach(function (x, j) { x.onclick = function (e) { e.preventDefault(); user(j); }; });
     t.addEventListener("scroll", function () { clearTimeout(t._u); t._u = setTimeout(settle, 120); });
     t.addEventListener("keydown", function (e) { if (e.key === "ArrowLeft") user(cur - 1); if (e.key === "ArrowRight") user(cur + 1); });

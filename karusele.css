@@ -18,11 +18,14 @@
 /* Skaidrė iš kelių ekranų: išdėstymas - puslapio .ekranai taisyklės */
 .kar-track > .kar-skaidre { flex: 0 0 100%; scroll-snap-align: start; margin: 0; padding: 18px 0 40px; }
 .karusele.ekr .kar-box { border: 0; }
-/* Maža karuselė kortelėje: kvadratinis langas, vaizdas visas, tik taškai */
+/* Maža karuselė kortelėje: kvadratinis langas, vaizdas visas, mažesnės rodyklės, taškai po vaizdu (V 2026-12-07) */
 .karusele.mini { margin: 0; }
 .karusele.mini .kar-box { border: 0; border-radius: 10px; }
 .karusele.mini .kar-track > img { aspect-ratio: 1 / 1; object-fit: contain; }
-.karusele.mini .kar-dots { bottom: 2px; padding: 2px 6px; }
+.karusele.mini .kar-dots, .karusele.mini .kar-box.touch .kar-dots { position: static; transform: none; width: max-content; margin: 4px auto 0; padding: 2px 6px; background: none; border-color: transparent; }
+@media (hover: hover) { .karusele.mini .kar-box:hover .kar-dots { background: none; border-color: transparent; } }
+.karusele.mini .kar-btn { width: 28px; height: 28px; font-size: 18px; top: calc(50% - 10px); }
+.karusele.mini .kar-btn.prev { left: 4px; } .karusele.mini .kar-btn.next { right: 4px; }
 .karusele.mini .kar-dots button { width: 12px; height: 12px; }
 .karusele.mini .kar-dots button::before { width: 5px; height: 5px; }
 .karusele.mini .kar-dots button.on::before { width: 11px; }
