@@ -7,14 +7,14 @@
 <meta name="description" content="eInkWeather - baterija maitinama namų orų stotelė su LilyGo T5 4,7&quot; e-ink ekranu (ESP32-S3): OpenWeatherMap prognozė, pilnas ir paprastasis režimas, patarimas, ką apsirengti pagal jutiminę temperatūrą, kuris mokosi iš atsakymų Telegram, mėnesiai su viena baterija.">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/style.css?v=20261207c">
+<link rel="stylesheet" href="/style.css?v=20261207e">
+<link rel="stylesheet" href="/karusele.css?v=2">
 <script>try{var u=new URLSearchParams(location.search),q=u.get("theme");if(q==="light"||q==="dark")localStorage.setItem("tema",q);var m=localStorage.getItem("tema");if(m==="light"||m==="dark")document.documentElement.dataset.theme=m;var k=u.get("lang")||localStorage.getItem("kalba");if(k==="en")document.documentElement.dataset.kalba="en";}catch(e){}</script>
 <style>
 /* Faktai - ESP32/eInkWeather README.md ir src/main.cpp; vaizdai - V telefono nuotrauka 2026-12-07 (ištiesinta), docs/mockup_pilnas.svg, docs/mockup_zmonos.png. */
-.mat { background: #2B2B30; border-radius: 14px; padding: 7% 6%; margin: 0 0 8px; }
-.foto { display: block; width: 100%; height: auto; }
-.ekr { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line, #ddd); }
-.cap { font-size: 14px; color: var(--muted); margin: 6px 0 22px; }
+.karusele.ew .kar-box { background: #2B2B30; border: 0; }
+.karusele.ew .kar-skaidre { display: flex; align-items: center; justify-content: center; padding: 6% 6% 9%; }
+.karusele.ew .kar-skaidre img { width: 100%; height: auto; display: block; border-radius: 6px; }
 </style>
 </head>
 <body>
@@ -39,8 +39,11 @@
 <h1>Orų stotelė, kuri pasako, ką apsirengti.</h1>
 <p class="lead">Baterija maitinamas e-ink ekranėlis prieškambariui. Rodo, kaip šilta lauke iš tikrųjų jaučiasi ir ką apsirengti, o iš vieno paspaudimo Telegram mokosi, ar patarimas tiko. Atsinaujina kas 30 minučių, naktį miega ir su viena baterija veikia mėnesius.</p>
 
-<div class="mat"><img class="foto" src="img/device.png?v=2" alt="eInkWeather: jaučiasi kaip -3°, šiandienos aukščiausia ir žemiausia temperatūra, pūkinė su kapišonu, rytas, diena ir vakaras" loading="lazy"></div>
-<p class="cap">Tikras įrenginys paprastajame režime žiemos vakarą.</p>
+<figure class="karusele ew"><div class="kar-box"><div class="kar-track" tabindex="0" aria-label="eInkWeather">
+<div class="kar-skaidre" data-cap="Tikras įrenginys paprastajame režime žiemos vakarą."><img src="img/device.png?v=2" alt="eInkWeather: jaučiasi kaip -3°, šiandienos aukščiausia ir žemiausia temperatūra, pūkinė su kapišonu, rytas, diena ir vakaras"></div>
+<div class="kar-skaidre" data-cap="Pilnas režimas."><img src="img/full.png?v=1" alt="Pilnas režimas: vėjo rožė, saulė ir mėnulis, slėgis, prognozė kas 3 valandas ir keturi grafikai" loading="lazy"></div>
+<div class="kar-skaidre" data-cap="Paprastasis režimas."><img src="img/simple.png?v=1" alt="Paprastasis režimas: jutiminė temperatūra, ką apsirengti, rytas, diena ir vakaras" loading="lazy"></div>
+</div></div><figcaption class="kar-cap"></figcaption></figure>
 
 <ul class="products">
 <li><div><h2>Ką apsirengti, ne tik laipsniai</h2><p>Didelis skaičius - jutiminė temperatūra, šalia - tikroji. Patarimas parenka vieną iš septynių drabužių, nuo maikutės iki pūkinės, ir prideda šaliką stipriam vėjui, kapišoną smarkiam lietui, skėtį lietui ir neperšlampamus batus sniegui. Kiekvienai temperatūrai yra trys frazės, jos keičiasi kasdien.</p></div></li>
@@ -49,10 +52,6 @@
 <li><div><h2>Nustatoma iš telefono</h2><p>Palaikykite mygtuką kelias sekundes, prisijunkite prie įrenginio Wi-Fi ir naršyklėje suveskite namų Wi-Fi, OpenWeatherMap raktą, miestą, ryto ir nakties valandas bei Telegram duomenis. Instrukcijos rodomos pačiame e-ink ekrane. Nauja programinė įranga atkeliauja per Wi-Fi.</p></div></li>
 </ul>
 
-<img class="ekr" style="margin-top:28px" src="img/full.png?v=1" alt="Pilnas režimas: vėjo rožė, saulė ir mėnulis, slėgis, prognozė kas 3 valandas ir keturi grafikai" loading="lazy">
-<p class="cap">Pilnas režimas.</p>
-<img class="ekr" src="img/simple.png?v=1" alt="Paprastasis režimas: jutiminė temperatūra, ką apsirengti, rytas, diena ir vakaras" loading="lazy">
-<p class="cap">Paprastasis režimas.</p>
 
 <p class="lead" style="margin-top:28px">Veikia ant LilyGo T5 4,7" e-ink plokštės (ESP32-S3, 960×540) su baterija. Orai iš OpenWeatherMap su jūsų nemokamu raktu. Ekranas, patarimai ir Telegram botas - lietuviškai.</p>
 
@@ -66,8 +65,11 @@
 <h1>A weather station that tells you what to wear.</h1>
 <p class="lead">A battery-powered e-ink display for the hallway. It shows how warm it actually feels outside and what to put on, and learns from a tap in Telegram whether the advice was right. It refreshes every 30 minutes, sleeps at night and runs for months on one battery.</p>
 
-<div class="mat"><img class="foto" src="img/device.png?v=2" alt="eInkWeather: feels like -3°, today's high and low, a down jacket with a hood, morning, day and evening" loading="lazy"></div>
-<p class="cap">The real device in simple mode on a winter evening. The screen text is in Lithuanian.</p>
+<figure class="karusele ew"><div class="kar-box"><div class="kar-track" tabindex="0" aria-label="eInkWeather">
+<div class="kar-skaidre" data-cap="The real device in simple mode on a winter evening. The screen text is in Lithuanian."><img src="img/device.png?v=2" alt="eInkWeather: feels like -3°, today's high and low, a down jacket with a hood, morning, day and evening"></div>
+<div class="kar-skaidre" data-cap="Full mode."><img src="img/full.png?v=1" alt="Full mode: wind rose, astronomy, pressure, 3-hour forecast and four graphs" loading="lazy"></div>
+<div class="kar-skaidre" data-cap="Simple mode."><img src="img/simple.png?v=1" alt="Simple mode: feels-like temperature, what to wear, morning, day and evening" loading="lazy"></div>
+</div></div><figcaption class="kar-cap"></figcaption></figure>
 
 <ul class="products">
 <li><div><h2>What to wear, not just degrees</h2><p>The big number is the feels-like temperature, with the actual reading next to it. The advice picks one of seven garments, from a t-shirt to a down jacket, and adds a scarf for strong wind, a hood for heavy rain, an umbrella for rain and boots for snow. Three phrasings per band rotate daily.</p></div></li>
@@ -76,10 +78,6 @@
 <li><div><h2>Set up from your phone</h2><p>Hold the button for a few seconds, join the device's Wi-Fi and fill in your home Wi-Fi, OpenWeatherMap key, city, morning and night hours and Telegram details in the browser. The instructions appear on the e-ink screen. New firmware arrives over Wi-Fi.</p></div></li>
 </ul>
 
-<img class="ekr" style="margin-top:28px" src="img/full.png?v=1" alt="Full mode: wind rose, astronomy, pressure, 3-hour forecast and four graphs" loading="lazy">
-<p class="cap">Full mode.</p>
-<img class="ekr" src="img/simple.png?v=1" alt="Simple mode: feels-like temperature, what to wear, morning, day and evening" loading="lazy">
-<p class="cap">Simple mode.</p>
 
 <p class="lead" style="margin-top:28px">Runs on the LilyGo T5 4.7" e-ink board (ESP32-S3, 960×540) with a battery. Weather from OpenWeatherMap with your own free key. <b>Lithuanian only:</b> the screen, the clothing advice and the Telegram bot have no other languages yet.</p>
 
@@ -91,5 +89,6 @@
 </main>
 <script src="/tema.js?v=4"></script>
 <script src="/kalba.js?v=1"></script>
+<script src="/karusele.js?v=2"></script>
 </body>
 </html>

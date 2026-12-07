@@ -7,7 +7,8 @@
 <meta name="description" content="TinyOwl makes small tools for the things at home: Wear OS and Android apps for home ventilation and 3D printers, and open-source firmware for printers and laser engravers.">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/style.css?v=20261207a">
+<link rel="stylesheet" href="/style.css?v=20261207e">
+<link rel="stylesheet" href="/karusele.css?v=2">
 <script>try{var q=new URLSearchParams(location.search).get("theme");if(q==="light"||q==="dark")localStorage.setItem("tema",q);var m=localStorage.getItem("tema");if(m==="light"||m==="dark")document.documentElement.dataset.theme=m;}catch(e){}</script>
 </head>
 <body>
@@ -27,7 +28,7 @@
 <h2 class="grupe">Home, phone and watch</h2>
 <ul class="products">
 <li class="plati">
-  <img class="vaizdas" src="/wristcontrol/img/sensors.png?v=5" alt="Wrist Control on a Wear OS watch: fan, temperature, humidity and CO2">
+  <figure class="karusele mini vaizdas" data-delay="0"><div class="kar-box"><div class="kar-track" aria-label="Wrist Control screens"><img src="/wristcontrol/img/sensors.png?v=5" alt="Wrist Control on a Wear OS watch: fan, temperature, humidity and CO2"><img src="/wristcontrol/guide/img/ciferblatas.png" alt="Watch face with weather, time and unit readings" loading="lazy"><img src="/wristcontrol/guide/img/setmode.png" alt="Modes on the watch: Optimized, Boost and Away" loading="lazy"><img src="/wristcontrol/guide/img/optimize_page.png" alt="Optimize on the watch: CO2, indoor temperature and goal" loading="lazy"><img src="/wristcontrol/img/stats_page.png?v=5" alt="Statistics on the watch: fresh air, energy and fan" loading="lazy"><img src="/wristcontrol/guide/img/pranesimas_co2.png" alt="CO2 rising alert on the watch" loading="lazy"><img src="/wristcontrol/img/phone_pultas.png?v=2" alt="Wrist Control on the phone" loading="lazy"></div></div></figure>
   <a href="/wristcontrol/"><img src="/ikonos/wristcontrol.png" alt=""></a>
   <div>
     <h2><a href="/wristcontrol/">Wrist Control for Vallox</a> <span class="tag busena">Coming to Google Play</span></h2>
@@ -71,8 +72,7 @@
 <h2 class="grupe">3D printing and making</h2>
 <ul class="products">
 <li class="plati">
-  <img class="vaizdas tm v-sv" src="/img/tinymaker-sviesus.jpg?v=1" alt="The palm-sized TinyMaker resin printer">
-  <img class="vaizdas tm v-tm" src="/img/tinymaker-tamsus.jpg?v=1" alt="">
+  <figure class="karusele mini vaizdas" data-delay="2000"><div class="kar-box"><div class="kar-track" aria-label="TinyMaker photos and dashboard"><img src="https://tinymakerwifi.com/slide-combo-dark.jpg" data-light="https://tinymakerwifi.com/slide-combo-light.jpg" data-dark="https://tinymakerwifi.com/slide-combo-dark.jpg" alt="The TinyMaker printer and its wash and cure station"><img src="https://tinymakerwifi.com/slide-hand-dark.jpg" data-light="https://tinymakerwifi.com/slide-hand-light.jpg" data-dark="https://tinymakerwifi.com/slide-hand-dark.jpg" alt="The palm-sized TinyMaker resin printer in one hand" loading="lazy"><img src="https://tinymakerwifi.com/slide-g3-dark.jpg" data-light="https://tinymakerwifi.com/slide-g3-light.jpg" data-dark="https://tinymakerwifi.com/slide-g3-dark.jpg" alt="The TinyMaker printer with resin in the vat" loading="lazy"><img src="https://tinymakerwifi.com/hero-slicer-dark.png" data-light="https://tinymakerwifi.com/hero-slicer-light.png" data-dark="https://tinymakerwifi.com/hero-slicer-dark.png" alt="The web dashboard with the built-in slicer" loading="lazy"><img src="https://tinymakerwifi.com/dash-print-dark.jpg" data-light="https://tinymakerwifi.com/dash-print-light.jpg" data-dark="https://tinymakerwifi.com/dash-print-dark.jpg" alt="The dashboard during a print with a live 3D render" loading="lazy"></div></div></figure>
   <a href="https://tinymakerwifi.com/"><img src="/ikonos/tinymakerwifi.png" alt=""></a>
   <div>
     <h2><a href="https://tinymakerwifi.com/">TinyMakerWifi</a> <span class="tag">open source</span></h2>
@@ -123,5 +123,6 @@
 <script>/* Helovynas (V 2026-10-29): 10-24 - 11-01 pelėdos akys raudonos; ?halloween=1 - peržiūrai. */
 (function(){var d=new Date(),m=d.getMonth()+1,n=d.getDate();if(/[?&]halloween=1/.test(location.search)||(m===10&&n>=24)||(m===11&&n===1))document.documentElement.classList.add("halloween");})();</script>
 <script src="/tema.js?v=4"></script>
+<script src="/karusele.js?v=2"></script>
 </body>
 </html>

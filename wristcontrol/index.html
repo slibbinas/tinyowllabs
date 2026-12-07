@@ -7,6 +7,7 @@
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="style.css?v=20261202b">
+<link rel="stylesheet" href="/karusele.css?v=2">
 <script>try{var q=new URLSearchParams(location.search).get("theme");if(q==="light"||q==="dark")localStorage.setItem("tema",q);var m=localStorage.getItem("tema");if(m==="light"||m==="dark")document.documentElement.dataset.theme=m;}catch(e){}</script>
 </head>
 <body>
@@ -24,7 +25,13 @@
 <p class="lead">A Wear OS and phone app for Vallox heat recovery ventilation. See how fresh the air is,
 switch modes in two taps, and let the app run the air for you, or set every window yourself.</p>
 
-<div class="ekranai"><img src="img/sensors.png?v=5" alt="SENSORS page on the watch: fan, indoor temperature, humidity and CO2" loading="lazy"><img class="telefonas" src="img/phone_pultas.png?v=2" alt="Wrist Control on the phone: ventilation, sensors, temperatures, Optimize, statistics, filters and settings" loading="lazy"><img src="img/stats_page.png?v=5" alt="STATISTICS page on the watch: share of time in the green CO2 zone" loading="lazy"></div>
+<figure class="karusele ekr"><div class="kar-box"><div class="kar-track" tabindex="0" aria-label="Wrist Control screens">
+<div class="ekranai kar-skaidre" data-cap="Sensors and statistics on the watch, the whole remote on the phone."><img src="img/sensors.png?v=5" alt="SENSORS page on the watch: fan, indoor temperature, humidity and CO2" loading="lazy"><img class="telefonas" src="img/phone_pultas.png?v=2" alt="Wrist Control on the phone: ventilation, sensors, temperatures, Optimize, statistics, filters and settings" loading="lazy"><img src="img/stats_page.png?v=5" alt="STATISTICS page on the watch: share of time in the green CO2 zone" loading="lazy"></div>
+<div class="ekranai kar-skaidre" data-cap="Modes in two taps, on the watch or the phone."><img src="guide/img/setmode.png" alt="MODE page on the watch: Optimized, Boost and Away" loading="lazy"><img class="telefonas" src="guide/img/tel_ventilation.png" alt="Ventilation on the phone: Optimized, Boost, Away, At home, Custom and Auto" loading="lazy"><img src="guide/img/ventilation.png" alt="VENTILATION page on the watch: Boost time left and fan speeds" loading="lazy"></div>
+<div class="ekranai kar-skaidre" data-cap="Optimize learns from the last 7 days and tunes Automatic to your home."><img src="guide/img/optimize_page.png" alt="OPTIMIZE page on the watch: CO2, indoor temperature and goal" loading="lazy"><img class="telefonas" src="guide/img/tel_optimize.png" alt="Optimize on the phone: result, fan at rest and CO2 limit" loading="lazy"><img src="guide/img/opt_goal.png" alt="Optimize goal on the watch: Clean air or Balance" loading="lazy"></div>
+<div class="ekranai kar-skaidre" data-cap="A watch face, phone widgets and filter reminders."><img src="guide/img/ciferblatas.png" alt="Watch face with weather, time and unit readings" loading="lazy"><img class="telefonas" src="guide/img/tel_valdikliai.png" alt="Wrist Control widgets on the phone home screen: air, stats and a 7-day CO2 chart" loading="lazy"><img src="guide/img/filters.png" alt="FILTERS page on the watch: last replaced and next change" loading="lazy"></div>
+<div class="ekranai kar-skaidre" data-cap="Alerts on the watch, the week in statistics and 24-hour charts."><img src="guide/img/pranesimas_co2.png" alt="CO2 rising alert on the watch" loading="lazy"><img class="telefonas" src="guide/img/tel_statistics.png" alt="Statistics on the phone: fresh air, CO2, fan, energy and heat compared with last week" loading="lazy"><img src="guide/img/charts.png" alt="TEMPERATURES chart on the watch for the last 24 hours" loading="lazy"></div>
+</div></div><figcaption class="kar-cap"></figcaption></figure>
 
 <ul class="products">
 <li><div><h2>See your air</h2><p>CO2, humidity and temperatures at a glance, coloured green, yellow or red.</p></div></li>
@@ -50,5 +57,6 @@ supported by Vallox Oy. Vallox and MyVallox are trademarks of Vallox Oy.</p>
 </footer>
 </main>
 <script src="/tema.js?v=4"></script>
+<script src="/karusele.js?v=2"></script>
 </body>
 </html>

@@ -7,6 +7,7 @@
 <meta name="description" content="TinyStatus shows your TinyMaker and Bambu Lab 3D printers on your Wear OS watch: progress, time left, alerts, a tile and watch face complications.">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="stylesheet" href="/style.css?v=20261202b">
+<link rel="stylesheet" href="/karusele.css?v=2">
 <script>try{var q=new URLSearchParams(location.search).get("theme");if(q==="light"||q==="dark")localStorage.setItem("tema",q);var m=localStorage.getItem("tema");if(m==="light"||m==="dark")document.documentElement.dataset.theme=m;}catch(e){}</script>
 </head>
 <body>
@@ -24,7 +25,11 @@
 <h1>3D printers on your wrist.</h1>
 <p class="lead">See how the print is going without walking to the printer or opening your phone.</p>
 
-<div class="ekranai"><img src="img/plytele.png?v=3" alt="Printers tile: TinyMaker and Bambu Lab progress rings" loading="lazy"><img class="vidurys" src="img/bambu.png?v=3" alt="Bambu Lab printer printing: time left, layers and progress ring" loading="lazy"><img src="img/tinymaker.png?v=3" alt="TinyMaker printer page after a print" loading="lazy"></div>
+<figure class="karusele ekr"><div class="kar-box"><div class="kar-track" tabindex="0" aria-label="TinyStatus screens">
+<div class="ekranai kar-skaidre" data-cap="The printers tile and each printer's page."><img src="img/plytele.png?v=3" alt="Printers tile: TinyMaker and Bambu Lab progress rings" loading="lazy"><img class="vidurys" src="img/bambu.png?v=3" alt="Bambu Lab printer printing: time left, layers and progress ring" loading="lazy"><img src="img/tinymaker.png?v=3" alt="TinyMaker printer page after a print" loading="lazy"></div>
+<div class="ekranai kar-skaidre" data-cap="A watch face complication, an idle printer and a print in progress."><img src="guide/img/ciferblatas.png" alt="Watch face with the print time left" loading="lazy"><img class="vidurys" src="guide/img/tinymaker_idle.png" alt="TinyMaker page: printer idle" loading="lazy"><img src="guide/img/bambu_spausdina.png" alt="Bambu Lab page: printing, time left and progress" loading="lazy"></div>
+<div class="ekranai kar-skaidre" data-cap="Settings on the watch: summary, printers and TinyMaker."><img src="guide/img/nustatymai_santrauka.png" alt="Settings summary on the watch" loading="lazy"><img class="vidurys" src="guide/img/nustatymai_spausdintuvai.png" alt="Printers list: TinyMaker and Bambu Lab" loading="lazy"><img src="guide/img/nustatymai_tinymaker.png" alt="TinyMaker settings on the watch" loading="lazy"></div>
+</div></div><figcaption class="kar-cap"></figcaption></figure>
 
 <ul class="products">
 <li><div><h2>Progress and time left</h2><p>For TinyMaker resin printers and Bambu Lab printers.</p></div></li>
@@ -47,5 +52,6 @@
 </footer>
 </main>
 <script src="/tema.js?v=4"></script>
+<script src="/karusele.js?v=2"></script>
 </body>
 </html>
