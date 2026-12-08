@@ -16,6 +16,12 @@
 .busena { background: var(--soft); border-left: 3px solid var(--accent); border-radius: 8px; padding: 10px 14px; margin: 0 0 24px; font-size: 15px; }
 .karusele.tl .kar-skaidre { display: flex; align-items: center; justify-content: center; height: 420px; padding: 16px 0 44px; }
 .karusele.tl .kar-skaidre img { height: 100%; width: auto; max-width: 92%; display: block; }
+/* Gaminio nuotrauka be fono: tamsioje temoje šviesos dėmė už jo ir šviesus kontūras, šviesioje - šešėlis po juo (V 2026-12-08) */
+:root { --spot: transparent; --rim: drop-shadow(0 10px 12px rgba(0,0,0,.18)); }
+:root[data-theme="dark"] { --spot: rgba(255,255,255,.12); --rim: drop-shadow(0 0 1px rgba(255,255,255,.45)) drop-shadow(0 0 22px rgba(240,138,44,.22)); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --spot: rgba(255,255,255,.12); --rim: drop-shadow(0 0 1px rgba(255,255,255,.45)) drop-shadow(0 0 22px rgba(240,138,44,.22)); } }
+.karusele.tl .kar-skaidre.prod { background: radial-gradient(ellipse 42% 48% at 50% 46%, var(--spot), transparent 72%); }
+.karusele.tl .kar-skaidre.prod img { filter: var(--rim); }
 .planuojama { margin: 8px 0 0; padding-left: 20px; }
 .planuojama li { margin: 4px 0; }
 @media (max-width: 520px) { .karusele.tl .kar-skaidre { height: 340px; } }
@@ -39,7 +45,7 @@
 <p class="busena"><b>Running on real hardware, not released yet.</b> TinyLaser already runs on a T1 Pro: home Wi-Fi, its own web page (Control, Files with G-code preview, Job, Settings), updates over Wi-Fi and tilt protection. The first public release is on the way. The code is public on <a href="https://github.com/slibbinas/TinyLaser">GitHub</a>.</p>
 
 <figure class="karusele tl"><div class="kar-box"><div class="kar-track" tabindex="0" aria-label="TinyLaser">
-<div class="kar-skaidre" data-cap="Hanboost T1 Pro laser engraver."><img src="img/t1-pro.webp?v=1" alt="Hanboost T1 Pro laser engraver" loading="lazy"></div>
+<div class="kar-skaidre prod" data-cap="Hanboost T1 Pro laser engraver."><img src="img/t1-pro.webp?v=1" alt="Hanboost T1 Pro laser engraver" loading="lazy"></div>
 <div class="kar-skaidre" data-cap="Control: status, tilt, jog and framing. Screens: work in progress."><img src="img/ui-2-control.png?v=1" alt="TinyLaser control page: status, tilt, jog and framing" loading="lazy"></div>
 <div class="kar-skaidre" data-cap="Files on the TF card with a G-code preview. Screens: work in progress."><img src="img/ui-3-files.png?v=1" alt="Files on the TF card with a G-code preview" loading="lazy"></div>
 <div class="kar-skaidre" data-cap="A job running: progress, pause and stop. Screens: work in progress."><img src="img/ui-4-job.png?v=1" alt="A job running: progress, pause and stop" loading="lazy"></div>
