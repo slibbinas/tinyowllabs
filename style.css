@@ -72,6 +72,7 @@ footer p { margin: 0 0 6px; }
 .testui a { font-weight: 600; text-decoration: none; border: 1px solid var(--accent); border-radius: 99px; padding: 1px 10px; }
 /* Oficialus Google Play ženklelis (nekeičiamas); PNG turi permatomą paraštę, ją kompensuoja neigiama paraštė. */
 .play { display: inline-block; line-height: 0; }
+.products .eil > .play { margin-left: auto; }
 .play img, .products a.play img { height: 46px; width: auto; margin: -7px -8px; border-radius: 0; }
 .play.didelis img { height: 64px; margin: -10px -11px; }
 /* Kilmes eilute apacioje (V 2026-10-29: ES duoda pasitikejimo). */
