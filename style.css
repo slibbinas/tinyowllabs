@@ -121,6 +121,9 @@ footer p { margin: 0 0 6px; }
 .pagr .products h2 .play img { height: 40px; margin: -6px -7px; }
 .pagr .products h2:has(.busena) { padding-right: 150px; }
 .pagr .products h2:has(.busena.kuriama), .pagr .products h2:has(.play) { padding-right: 112px; }
+/* Atviro kodo projektams kampe - GitHub ženklelis (ikonos/github.svg, tokio pat aukščio kaip Google Play); būsena tada lieka šalia pavadinimo. */
+.pagr .products h2 .play.gh img { height: 27px; margin: 0; }
+.pagr .products h2 .tag.busena.salia { position: static; margin-left: 4px; }
 @media (min-width: 760px) {
   .pagr .products h2 .tag.busena, .pagr .products h2 .play { top: 18px; right: 18px; }
   .pagr .products li.plati .karusele.vaizdas { margin-top: 30px; }
