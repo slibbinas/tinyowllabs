@@ -124,6 +124,12 @@ footer p { margin: 0 0 6px; }
 /* Atviro kodo projektams kampe - GitHub ženklelis (ikonos/github.svg, tokio pat aukščio kaip Google Play); būsena tada lieka šalia pavadinimo. */
 .pagr .products h2 .play.gh img { height: 27px; margin: 0; }
 .pagr .products h2 .tag.busena.salia { position: static; margin-left: 4px; }
+/* Interneto programėlei - „Open in Browser“ ženklelis, nupieštas CSS, to paties stiliaus ir aukščio kaip Google Play ir GitHub. */
+.pagr .products h2 a.play.web { display: inline-flex; align-items: center; gap: 5px; height: 27px; padding: 0 9px 0 7px; background: #000; color: #fff;
+  border: 1px solid #a6a6a6; border-radius: 5px; text-decoration: none; line-height: 1; font-family: system-ui, sans-serif; }
+.pagr .products h2 a.play.web svg { width: 17px; height: 17px; fill: none; stroke: #fff; stroke-width: 1.6; }
+.pagr .products h2 a.play.web span { display: flex; flex-direction: column; font-size: 12.5px; font-weight: 600; letter-spacing: .01em; }
+.pagr .products h2 a.play.web small { font-size: 6.5px; font-weight: 500; letter-spacing: .04em; margin-bottom: 1px; }
 @media (min-width: 760px) {
   .pagr .products h2 .tag.busena, .pagr .products h2 .play { top: 18px; right: 18px; }
   .pagr .products li.plati .karusele.vaizdas { margin-top: 30px; }
