@@ -8,11 +8,18 @@
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css?v=20261202b">
+<link rel="stylesheet" href="/karusele.css?v=3">
 <script>try{var q=new URLSearchParams(location.search).get("theme");if(q==="light"||q==="dark")localStorage.setItem("tema",q);var m=localStorage.getItem("tema");if(m==="light"||m==="dark")document.documentElement.dataset.theme=m;}catch(e){}</script>
 <style>
 /* Faktai - HanboostT1Pro/PLANAS-v1.html (K1-K8, A1-A6), TYRIMAS.md, VIESINIMAS.md; nuotrauka - Hanboost (TinyFlash _laikini/TinyFlash/hanboost-foto/SALTINIS.txt). */
-.foto { display: block; width: 100%; max-width: 300px; margin: 0 auto 28px; border-radius: 14px; background: #fff; }
+/* Ekranai - HanboostT1Pro/viesinimas/D1-ui-en.html maketai (svetaine-pasiulymas.md, 2026-12-08). */
 .busena { background: var(--soft); border-left: 3px solid var(--accent); border-radius: 8px; padding: 10px 14px; margin: 0 0 24px; font-size: 15px; }
+.karusele.tl .kar-skaidre { display: flex; align-items: center; justify-content: center; height: 420px; padding: 16px 0 44px; }
+.karusele.tl .kar-skaidre img { height: 100%; width: auto; max-width: 92%; display: block; }
+.karusele.tl .kar-skaidre img.foto { border-radius: 14px; background: #fff; }
+.planuojama { margin: 8px 0 0; padding-left: 20px; }
+.planuojama li { margin: 4px 0; }
+@media (max-width: 520px) { .karusele.tl .kar-skaidre { height: 340px; } }
 </style>
 </head>
 <body>
@@ -30,18 +37,46 @@
 <h1>Open firmware for the Hanboost T1 and T1 Pro.</h1>
 <p class="lead">TinyLaser is a free, open-source firmware for the Hanboost T1 and T1 Pro laser engraver, built on FluidNC. It puts the engraver on your home Wi-Fi and lets you run it from a web page on any phone or computer, with no app to install.</p>
 
-<p class="busena"><b>In development.</b> There is no release yet. The code is public on <a href="https://github.com/slibbinas/TinyLaser">GitHub</a>, and this page lists what the first version is meant to do.</p>
+<p class="busena"><b>Running on real hardware, not released yet.</b> TinyLaser already runs on a T1 Pro: home Wi-Fi, its own web page (Control, Files with G-code preview, Job, Settings), updates over Wi-Fi and tilt protection. The first public release is on the way. The code is public on <a href="https://github.com/slibbinas/TinyLaser">GitHub</a>.</p>
 
-<img class="foto" src="img/t1-pro.jpg?v=1" alt="Hanboost T1 Pro laser engraver" loading="lazy">
+<figure class="karusele tl"><div class="kar-box"><div class="kar-track" tabindex="0" aria-label="TinyLaser">
+<div class="kar-skaidre" data-cap="Hanboost T1 Pro laser engraver."><img class="foto" src="img/t1-pro.jpg?v=1" alt="Hanboost T1 Pro laser engraver" loading="lazy"></div>
+<div class="kar-skaidre" data-cap="Control: status, tilt, jog and framing. Screens: work in progress."><img src="img/ui-2-control.png?v=1" alt="TinyLaser control page: status, tilt, jog and framing" loading="lazy"></div>
+<div class="kar-skaidre" data-cap="Files on the TF card with a G-code preview. Screens: work in progress."><img src="img/ui-3-files.png?v=1" alt="Files on the TF card with a G-code preview" loading="lazy"></div>
+<div class="kar-skaidre" data-cap="A job running: progress, pause and stop. Screens: work in progress."><img src="img/ui-4-job.png?v=1" alt="A job running: progress, pause and stop" loading="lazy"></div>
+<div class="kar-skaidre" data-cap="First start: join your home Wi-Fi. Screens: work in progress."><img src="img/ui-1-wifi-setup.png?v=1" alt="First start: join your home Wi-Fi" loading="lazy"></div>
+<div class="kar-skaidre" data-cap="Settings: Wi-Fi, power-on gestures, updates. Screens: work in progress."><img src="img/ui-5-settings.png?v=1" alt="Settings: Wi-Fi, power-on gestures, updates" loading="lazy"></div>
+</div></div><figcaption class="kar-cap"></figcaption></figure>
 
 <ul class="products">
 <li><div><h2>Your home Wi-Fi and a web page</h2><p>The stock firmware only works as its own Wi-Fi access point. TinyLaser joins your home network and falls back to its own access point when it can't. You control it from a web page in any browser, and image processing runs in your browser too: the engraver gets ready G-code on its TF card and keeps going even if the connection drops.</p></div></li>
 <li><div><h2>Stops when it tilts</h2><p>The engraver has a motion sensor inside. If it tilts more than 15° while moving or with the laser on, TinyLaser stops and turns the laser off. If the sensor does not answer, it will not move or fire the laser at all.</p></div></li>
-<li><div><h2>Materials you can tune</h2><p>Material profiles you can adjust and save, with a guided calibration test for each material. Photos are meant to get real tones from dot and line density, not only black and white.</p></div></li>
 <li><div><h2>Updates over Wi-Fi</h2><p>Once it is installed, new versions come over Wi-Fi, with a stable and a beta channel.</p></div></li>
-<li><div><h2>Back up first, go back any time</h2><p>The <a href="https://flash.tinyowllabs.com/tinylaser">Firmware flasher</a> works in Chrome or Edge over USB. Use it to save a full copy of the original Hanboost firmware before you install anything. You can write that copy back at any time, and your engraver is as it was.</p></div></li>
+<li><div><h2>Back up first, go back any time</h2><p>The <a href="https://flash.tinyowllabs.com/tinylaser">Firmware flasher</a> works in Chrome or Edge over USB. Use it to save a full copy of the original Hanboost firmware before you install anything. You can write that copy back at any time, and your engraver is as it was.</p><p>New firmware is on the way - you can already save a copy of your original firmware.</p><p><a class="btn" href="https://flash.tinyowllabs.com/tinylaser">Open the flasher</a></p></div></li>
 <li><div><h2>Open source</h2><p>TinyLaser is a fork of <a href="https://github.com/bdring/FluidNC">FluidNC</a> under GPL-3.0. Its own parts are the T1 machine setup, the tilt protection and the web page.</p></div></li>
 </ul>
+
+<section class="testas">
+<h2>Planned</h2>
+<ul class="planuojama">
+<li>Ready-made designs and templates you can download straight to the engraver</li>
+<li>Material profiles with a guided calibration test</li>
+<li>Photos with real tones, not only black and white</li>
+<li>Working in any position - on a wall, on a ceiling</li>
+</ul>
+</section>
+
+<section class="testas">
+<h2>Tell me what you need</h2>
+<p>TinyLaser is shaped by T1 owners. A few questions:</p>
+<ul class="planuojama">
+<li>Do you want a web page on the engraver itself, or do you prefer the phone app?</li>
+<li>Home Wi-Fi, its own access point, or both?</li>
+<li>Would you engrave on walls or ceilings?</li>
+<li>What do you miss most on your T1 today?</li>
+</ul>
+<p>Write to <a href="mailto:hello@tinyowllabs.com?subject=TinyLaser" target="_blank" rel="noopener">hello@tinyowllabs.com</a>.</p>
+</section>
 
 <p class="lead" style="margin-top:28px">For the Hanboost T1 and T1 Pro (ESP32 controller, 8 MB flash). A laser engraver can start fires and hurt your eyes: never leave it running alone, and use it at your own risk.</p>
 
@@ -51,5 +86,6 @@
 </footer>
 </main>
 <script src="/tema.js?v=4"></script>
+<script src="/karusele.js?v=3"></script>
 </body>
 </html>
