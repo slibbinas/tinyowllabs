@@ -113,12 +113,22 @@ footer p { margin: 0 0 6px; }
 .pagr .products .tag { white-space: nowrap; }
 .pagr .busena { font-style: italic; font-weight: 500; border-style: dashed; }
 .pagr .products h2 { line-height: 1.6; }
-/* Google Play būsena pavadinimo eilutėje dešinėje (V 2026-12-08): ženklelis, kai programėlė jau Play, piliulė „Coming to Google Play“ - kol dar ne. */
-.pagr .products h2 { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
-.pagr .products h2 .busena, .pagr .products h2 .play { margin-left: auto; }
-.pagr .products h2 .tag { margin-left: 0; }
-.pagr .products h2 .tag.busena { margin-left: auto; }
+/* Būsena kortelės viršutiniame dešiniajame kampe (V 2026-12-08, variantas C): Google Play ženklelis, kai programėlė jau Play,
+   piliulė „Coming to Google Play“ ar „In development“ - kol dar ne. Pavadinimui paliekama vietos dešinėje;
+   telefone būsena gauna savo eilutę virš pavadinimo, kad ilgi pavadinimai nelūžtų. */
+.pagr .products li { position: relative; }
+.pagr .products h2 .tag.busena, .pagr .products h2 .play { position: absolute; top: 12px; right: 12px; margin: 0; }
 .pagr .products h2 .play img { height: 40px; margin: -6px -7px; }
+.pagr .products h2:has(.busena) { padding-right: 150px; }
+.pagr .products h2:has(.busena.kuriama), .pagr .products h2:has(.play) { padding-right: 112px; }
+@media (min-width: 760px) {
+  .pagr .products h2 .tag.busena, .pagr .products h2 .play { top: 18px; right: 18px; }
+  .pagr .products li.plati .karusele.vaizdas { margin-top: 30px; }
+}
+@media (max-width: 759px) {
+  .pagr .products li:has(h2 .busena), .pagr .products li:has(h2 .play) { padding-top: 40px; }
+  .pagr .products h2:has(.busena), .pagr .products h2:has(.busena.kuriama), .pagr .products h2:has(.play) { padding-right: 0; }
+}
 @media (min-width: 760px) {
   main.pagr { max-width: 1000px; }
   .pagr .products { grid-template-columns: 1fr 1fr; gap: 14px; }
