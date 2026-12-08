@@ -72,7 +72,6 @@ footer p { margin: 0 0 6px; }
 .testui a { font-weight: 600; text-decoration: none; border: 1px solid var(--accent); border-radius: 99px; padding: 1px 10px; }
 /* Oficialus Google Play ženklelis (nekeičiamas); PNG turi permatomą paraštę, ją kompensuoja neigiama paraštė. */
 .play { display: inline-block; line-height: 0; }
-.products .eil > .play { margin-left: auto; }
 .play img, .products a.play img { height: 46px; width: auto; margin: -7px -8px; border-radius: 0; }
 .play.didelis img { height: 64px; margin: -10px -11px; }
 /* Kilmes eilute apacioje (V 2026-10-29: ES duoda pasitikejimo). */
@@ -114,6 +113,12 @@ footer p { margin: 0 0 6px; }
 .pagr .products .tag { white-space: nowrap; }
 .pagr .busena { font-style: italic; font-weight: 500; border-style: dashed; }
 .pagr .products h2 { line-height: 1.6; }
+/* Google Play būsena pavadinimo eilutėje dešinėje (V 2026-12-08): ženklelis, kai programėlė jau Play, piliulė „Coming to Google Play“ - kol dar ne. */
+.pagr .products h2 { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.pagr .products h2 .busena, .pagr .products h2 .play { margin-left: auto; }
+.pagr .products h2 .tag { margin-left: 0; }
+.pagr .products h2 .tag.busena { margin-left: auto; }
+.pagr .products h2 .play img { height: 40px; margin: -6px -7px; }
 @media (min-width: 760px) {
   main.pagr { max-width: 1000px; }
   .pagr .products { grid-template-columns: 1fr 1fr; gap: 14px; }
