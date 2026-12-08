@@ -168,6 +168,9 @@ footer p { margin: 0 0 6px; }
   .pagr .products li.plati h2 { grid-column: 2; }
   .pagr .products li.plati p:not(.links) { font-size: 15.5px; }
   .pagr .products li .vaizdas { grid-row: 1 / 4; width: 240px; justify-self: center; }
+  /* Karuselės langas platesnis už vaizdą (V 2026-12-08): vaizdas lieka 240 px aukščio, rodyklės - šonuose, ne ant vaizdo. */
+  .pagr .products li.plati .karusele.vaizdas { width: 320px; }
+  .pagr .products li.plati .karusele.mini .kar-track > img { aspect-ratio: 4 / 3; }
 }
 .jungikliai { display: flex; gap: 8px; flex: none; }
 .kalba button { font-family: inherit; font-size: 12px; font-weight: 600; line-height: 1; }
