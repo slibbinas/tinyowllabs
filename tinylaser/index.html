@@ -42,7 +42,7 @@
 <h1>Open firmware for the Hanboost T1 and T1 Pro.</h1>
 <p class="lead">TinyLaser is a free, open-source firmware for the Hanboost T1 and T1 Pro laser engraver, built on FluidNC. It puts the engraver on your home Wi-Fi and lets you run it from a web page on any phone or computer, with no app to install.</p>
 
-<p class="busena"><b>Running on real hardware, not released yet.</b> TinyLaser already runs on a T1 Pro: home Wi-Fi, its own web page (Control, Files with G-code preview, Job, Settings), updates over Wi-Fi and tilt protection. The first public release is on the way. The code is public on <a href="https://github.com/slibbinas/TinyLaser">GitHub</a>.</p>
+<p class="busena"><b>Public beta.</b> TinyLaser runs on a T1 Pro: home Wi-Fi, its own web page (Control, Files with G-code preview, Job, Settings), updates over Wi-Fi and tilt protection. Beta releases are out on <a href="https://github.com/slibbinas/TinyLaser/releases">GitHub</a>; once installed, the engraver updates itself over Wi-Fi (Settings → Firmware, Beta channel). The code is public too.</p>
 
 <p><b>Live demo</b> - the real TinyLaser web page driving a pretend engraver: home it, frame and run a job, turn a photo into a job, draw, move the head by hand. Nothing to install, no engraver needed.</p>
 <p><a class="btn" href="https://slibbinas.github.io/TinyLaser/demo/">Open the live demo</a> <a class="btn" href="https://slibbinas.github.io/TinyLaser/manual/">User guide</a></p>
@@ -60,7 +60,7 @@
 <li><div><h2>Your home Wi-Fi and a web page</h2><p>The stock firmware only works as its own Wi-Fi access point. TinyLaser joins your home network and falls back to its own access point when it can't. You control it from a web page in any browser, and image processing runs in your browser too: the engraver gets ready G-code on its TF card and keeps going even if the connection drops.</p></div></li>
 <li><div><h2>Stops when it tilts</h2><p>The engraver has a motion sensor inside. If it tilts more than 15° while moving or with the laser on, TinyLaser stops and turns the laser off. If the sensor does not answer, it will not move or fire the laser at all.</p></div></li>
 <li><div><h2>Updates over Wi-Fi</h2><p>Once it is installed, new versions come over Wi-Fi, with a stable and a beta channel.</p></div></li>
-<li><div><h2>Back up first, go back any time</h2><p>The <a href="https://flash.tinyowllabs.com/tinylaser">Firmware flasher</a> works in Chrome or Edge over USB. Use it to save a full copy of the original Hanboost firmware before you install anything. You can write that copy back at any time, and your engraver is as it was.</p><p>New firmware is on the way - you can already save a copy of your original firmware.</p><p><a class="btn" href="https://flash.tinyowllabs.com/tinylaser">Open the flasher</a></p></div></li>
+<li><div><h2>Back up first, go back any time</h2><p>The <a href="https://flash.tinyowllabs.com/tinylaser">Firmware flasher</a> works in Chrome or Edge over USB. Use it to save a full copy of the original Hanboost firmware before you install anything. You can write that copy back at any time, and your engraver is as it was.</p><p><a class="btn" href="https://flash.tinyowllabs.com/tinylaser">Open the flasher</a></p></div></li>
 <li><div><h2>Open source</h2><p>TinyLaser is a fork of <a href="https://github.com/bdring/FluidNC">FluidNC</a> under GPL-3.0. Its own parts are the T1 machine setup, the tilt protection and the web page.</p></div></li>
 </ul>
 
