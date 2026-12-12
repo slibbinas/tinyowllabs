@@ -12,10 +12,10 @@
 <script>try{var q=new URLSearchParams(location.search).get("theme");if(q==="light"||q==="dark")localStorage.setItem("tema",q);var m=localStorage.getItem("tema");if(m==="light"||m==="dark")document.documentElement.dataset.theme=m;}catch(e){}</script>
 <style>
 /* Faktai - HanboostT1Pro/PLANAS-v1.html (K1-K8, A1-A6), TYRIMAS.md, VIESINIMAS.md; nuotrauka - Hanboost (TinyFlash _laikini/TinyFlash/hanboost-foto/SALTINIS.txt). */
-/* Ekranai - HanboostT1Pro/viesinimas/D1-ui-en.html maketai (svetaine-pasiulymas.md, 2026-12-08). */
+/* Ekranai - TinyLaser repo docs/img; „Files“ - iš live demo. */
 .busena { background: var(--soft); border-left: 3px solid var(--accent); border-radius: 8px; padding: 10px 14px; margin: 0 0 24px; font-size: 15px; }
 .karusele.tl .kar-skaidre { display: flex; align-items: center; justify-content: center; height: 420px; padding: 16px 0 44px; }
-.karusele.tl .kar-skaidre img { height: 100%; width: auto; max-width: 92%; display: block; }
+.karusele.tl .kar-skaidre img { max-height: 100%; max-width: 92%; display: block; border-radius: 8px; }
 /* Gaminio nuotrauka be fono: tamsioje temoje šviesos dėmė už jo ir šviesus kontūras, šviesioje - šešėlis po juo (V 2026-12-08) */
 :root { --spot: transparent; --rim: drop-shadow(0 10px 12px rgba(0,0,0,.18)); }
 :root[data-theme="dark"] { --spot: rgba(255,255,255,.12); --rim: drop-shadow(0 0 1px rgba(255,255,255,.45)) drop-shadow(0 0 22px rgba(240,138,44,.22)); }
@@ -49,11 +49,11 @@
 
 <figure class="karusele tl"><div class="kar-box"><div class="kar-track" tabindex="0" aria-label="TinyLaser">
 <div class="kar-skaidre prod" data-cap="Hanboost T1 Pro laser engraver."><img src="img/t1-pro.webp?v=1" alt="Hanboost T1 Pro laser engraver" loading="lazy"></div>
-<div class="kar-skaidre" data-cap="Control: status, tilt, jog and framing. Screens: work in progress."><img src="img/ui-2-control.png?v=1" alt="TinyLaser control page: status, tilt, jog and framing" loading="lazy"></div>
-<div class="kar-skaidre" data-cap="Files on the TF card with a G-code preview. Screens: work in progress."><img src="img/ui-3-files.png?v=1" alt="Files on the TF card with a G-code preview" loading="lazy"></div>
-<div class="kar-skaidre" data-cap="A job running: progress, pause and stop. Screens: work in progress."><img src="img/ui-4-job.png?v=1" alt="A job running: progress, pause and stop" loading="lazy"></div>
-<div class="kar-skaidre" data-cap="First start: join your home Wi-Fi. Screens: work in progress."><img src="img/ui-1-wifi-setup.png?v=1" alt="First start: join your home Wi-Fi" loading="lazy"></div>
-<div class="kar-skaidre" data-cap="Settings: Wi-Fi, power-on gestures, updates. Screens: work in progress."><img src="img/ui-5-settings.png?v=1" alt="Settings: Wi-Fi, power-on gestures, updates" loading="lazy"></div>
+<div class="kar-skaidre" data-cap="Control: the job on the 55 x 55 mm area, material, passes, frame and test fire."><img src="img/ui-control.png?v=1" alt="TinyLaser Control page: a job on the 55 x 55 mm area" loading="lazy"></div>
+<div class="kar-skaidre" data-cap="Image: a picture turned into a job right in the browser."><img src="img/ui-image.png?v=1" alt="TinyLaser Image page: a picture turned into a job" loading="lazy"></div>
+<div class="kar-skaidre" data-cap="Files on the TF card and recent jobs."><img src="img/ui-files.png?v=1" alt="TinyLaser Files page: the TF card and recent jobs" loading="lazy"></div>
+<div class="kar-skaidre" data-cap="Settings: Wi-Fi, materials, firmware updates and backup."><img src="img/ui-settings.png?v=1" alt="TinyLaser Settings page: Wi-Fi, materials, firmware and backup" loading="lazy"></div>
+<div class="kar-skaidre" data-cap="Statistics: jobs, laser time, Wi-Fi."><img src="img/ui-statistics.png?v=1" alt="TinyLaser Statistics page: jobs, laser time and Wi-Fi" loading="lazy"></div>
 </div></div><figcaption class="kar-cap"></figcaption></figure>
 
 <ul class="products">
