@@ -21,14 +21,14 @@
 </div>
 <header class="top"><div class="brand"><img src="/tinybridge.png?v=1" alt=""><div><b>TinyBridge</b><span class="motto">by TinyOwl</span></div></div></header>
 <h1>Privacy Policy</h1>
-<p class="muted">Last updated: 5 December 2026</p>
+<p class="muted">Last updated: 12 December 2026</p>
 
 <section class="blk">
 <p>TinyBridge ("the app") is an Android app for developers, for a phone and, optionally, a Wear OS watch. It turns
 USB and wireless debugging (ADB) on and off on both devices. With Pro, it also offers AI API: a small local service
 that the developer starts on the phone, so that their own AI coding agent on a computer in the same network can switch
 debugging, read the connection details, download the newest photos the developer allowed and take a screenshot of the
-watch. It is developed by TinyOwl, the developer name of Viktoras Šidlauskas, an individual developer.</p>
+watch or the phone. It is developed by TinyOwl, the developer name of Viktoras Šidlauskas, an individual developer.</p>
 
 <p><b>In short:</b> the app has no server of its own, no analytics of ours, no advertising and no tracking.
 Nothing is ever sent to the developer. Data leaves your phone only in two ways: to your own computer through AI API,
@@ -43,7 +43,7 @@ Google (see below). The only online service the app uses is Google Play, for the
 <div><span>Why:</span> To show whether USB and wireless debugging are on and to switch them when you or your agent ask</div>
 <div><span>Kept:</span> Read from the system settings, not stored</div>
 <div><span>Sent:</span> The watch sends its state to your phone over Bluetooth. Through AI API, to your agent when it asks</div></div>
-<div class="dt"><b>App settings: what Phone ADB turns on, Auto ADB off time, notifications, photos limit, your choices about watch screenshots</b>
+<div class="dt"><b>App settings: what Phone ADB turns on, Auto ADB off time, notifications, photos limit, your choices about watch and phone screenshots</b>
 <div><span>Why:</span> To remember your choices</div>
 <div><span>Kept:</span> On the phone only</div>
 <div><span>Sent:</span> Not sent anywhere</div></div>
@@ -63,8 +63,12 @@ Google (see below). The only online service the app uses is Google Play, for the
 <div><span>Why:</span> So your agent can see the watch screen while debugging an app on it</div>
 <div><span>Kept:</span> Not stored on the watch or the phone</div>
 <div><span>Sent:</span> One screenshot per request, from the watch to your phone over Bluetooth and on to your agent. Only while AI API is running, only if the photos limit is above Off, you allowed watch screenshots in the app and turned on the TinyBridge watch screenshot service in the watch Accessibility settings</div></div>
+<div class="dt"><b>Screenshot of the phone screen</b>
+<div><span>Why:</span> So your agent can see the phone screen while debugging an app on it</div>
+<div><span>Kept:</span> Not stored on the phone</div>
+<div><span>Sent:</span> One screenshot per request, of what is on the phone screen at that moment, directly to your agent. Only while AI API is running, only if the photos limit is above Off, you allowed phone screenshots in the app and turned on the TinyBridge phone screenshot service in the phone Accessibility settings. Secure screens, such as banking apps and passwords, cannot be captured</div></div>
 <div class="dt"><b>Caller name</b>
-<div><span>Why:</span> Your agent can send a name with its requests, so the notification can show who changed debugging or took photos</div>
+<div><span>Why:</span> Your agent can send a name with its requests, so the notification can show who changed debugging or took photos and screenshots</div>
 <div><span>Kept:</span> In the notification and the app's log only</div>
 <div><span>Sent:</span> Not sent anywhere</div></div>
 <div class="dt"><b>Pro purchase (optional)</b>
@@ -98,7 +102,7 @@ log anywhere.</p>
 <li>We add no analytics, crash reporting, advertising or tracking SDKs. What Google Play Billing can send is described above.</li>
 <li>It does not request location, contacts, camera or microphone.</li>
 <li>It does not read your photos except the newest ones in Camera and Screenshots, and only when your agent asks for them through AI API as described above.</li>
-<li>The watch Accessibility service does not read the content of the screen, does not follow what you do and does not control the watch. It only takes a screenshot when asked.</li>
+<li>The Accessibility services on the watch and the phone do not read the content of the screen, do not follow what you do and do not control the device. Each only takes a screenshot when asked.</li>
 <li>It does not start AI API by itself. After a restart or an update it resumes only if you had started it and its time has not ended.</li>
 <li>It does not sell data. There is no data to sell.</li>
 </ul>
@@ -107,10 +111,10 @@ log anywhere.</p>
 <section class="blk">
 <h2>Permissions</h2>
 <ul>
-<li><b>Change secure system settings</b> (phone and watch, granted once by you with adb): to switch USB and wireless debugging. On the watch also to keep it awake on the charger while debugging is on and to keep the screen rotation fixed.</li>
+<li><b>Change secure system settings</b> (phone and watch, granted once by you with adb): to switch USB and wireless debugging. On the watch also to keep it awake on the charger while debugging or AI API is on and to keep the screen rotation fixed.</li>
 <li><b>Photos</b> (phone, optional, asked when you set a photos limit): so your agent can download your newest photos through AI API.</li>
-<li><b>Accessibility service</b> (watch, optional, you turn it on in the watch settings): only to take a watch screenshot when your agent asks for it.</li>
-<li><b>Display over other apps</b> (phone, optional): to keep the screen on while debugging is on, with an invisible window.</li>
+<li><b>Accessibility services</b> (watch and phone, optional, you turn each on yourself in the settings of that device): only to take a screenshot of that device when your agent asks for it.</li>
+<li><b>Display over other apps</b> (phone, optional): to keep the screen on while debugging or AI API is on, with an invisible window.</li>
 <li><b>Notifications</b>: for the screen-awake and AI API notifications, and the notices you choose (ADB changed through AI API, Auto ADB off, updates).</li>
 <li><b>Foreground service</b>: to keep the screen awake while debugging is on, and to keep AI API running while you use it. Both show a notification the whole time.</li>
 <li><b>Internet and network state</b> (phone): for AI API on your network and for Google Play Billing.</li>
@@ -125,7 +129,7 @@ log anywhere.</p>
 <h2>Your control over the data</h2>
 <ul>
 <li>Stop AI API, or set the photos limit to Off, and nothing more is sent. Make a new key and the old one stops working.</li>
-<li>Withdraw your consent for watch screenshots in the app, and turn the service off in the watch Accessibility settings.</li>
+<li>Withdraw your consent for watch or phone screenshots in the app, and turn the service off in the Accessibility settings of that device.</li>
 <li>Photos and screenshots your agent already downloaded are on your computer; delete them there.</li>
 <li>Uninstalling the app, or clearing its storage in the phone settings, removes everything it stored. A backup already made to your Google account and the system log are managed by Android.</li>
 <li>A Pro purchase stays with your Google account and is restored when you reinstall the app.</li>
