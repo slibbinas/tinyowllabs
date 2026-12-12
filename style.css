@@ -120,10 +120,9 @@ footer p { margin: 0 0 6px; }
 .pagr .products h2 .tag.busena, .pagr .products h2 .play { position: absolute; top: 12px; right: 12px; margin: 0; }
 .pagr .products h2 .play img { height: 40px; margin: -6px -7px; }
 .pagr .products h2:has(.busena) { padding-right: 150px; }
-.pagr .products h2:has(.busena.kuriama), .pagr .products h2:has(.play) { padding-right: 112px; }
-/* Atviro kodo projektams kampe - GitHub ženklelis (ikonos/github.svg, tokio pat aukščio kaip Google Play); būsena tada lieka šalia pavadinimo. */
+.pagr .products h2:has(.play) { padding-right: 112px; }
+/* Atviro kodo projektams kampe - GitHub ženklelis (ikonos/github.svg, tokio pat aukščio kaip Google Play). */
 .pagr .products h2 .play.gh img { height: 27px; margin: 0; }
-.pagr .products h2 .tag.busena.salia { position: static; margin-left: 4px; }
 /* Interneto programėlei - „Open in Browser“ ženklelis, nupieštas CSS, to paties stiliaus ir aukščio kaip Google Play ir GitHub. */
 .pagr .products h2 a.play.web { display: inline-flex; align-items: center; gap: 5px; height: 27px; padding: 0 9px 0 7px; background: #000; color: #fff;
   border: 1px solid #a6a6a6; border-radius: 5px; text-decoration: none; line-height: 1; font-family: system-ui, sans-serif; }
@@ -136,7 +135,7 @@ footer p { margin: 0 0 6px; }
 }
 @media (max-width: 759px) {
   .pagr .products li:has(h2 .busena), .pagr .products li:has(h2 .play) { padding-top: 40px; }
-  .pagr .products h2:has(.busena), .pagr .products h2:has(.busena.kuriama), .pagr .products h2:has(.play) { padding-right: 0; }
+  .pagr .products h2:has(.busena), .pagr .products h2:has(.play) { padding-right: 0; }
 }
 @media (min-width: 760px) {
   main.pagr { max-width: 1000px; }

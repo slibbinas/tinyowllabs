@@ -42,7 +42,7 @@
 <h1>Open firmware for the Hanboost T1 and T1 Pro.</h1>
 <p class="lead">TinyLaser is a free, open-source firmware for the Hanboost T1 and T1 Pro laser engraver, built on FluidNC. It puts the engraver on your home Wi-Fi and lets you run it from a web page on any phone or computer, with no app to install.</p>
 
-<p class="busena"><b>Public beta.</b> TinyLaser runs on a T1 Pro: home Wi-Fi, its own web page (Control, Files with G-code preview, Job, Settings), updates over Wi-Fi and tilt protection. Beta releases are out on <a href="https://github.com/slibbinas/TinyLaser/releases">GitHub</a>; once installed, the engraver updates itself over Wi-Fi (Settings → Firmware, Beta channel). The code is public too.</p>
+<p class="busena"><b>Ready to use, on the way to 1.0.</b> TinyLaser runs on a T1 Pro: home Wi-Fi, its own web page, updates over Wi-Fi and tilt protection. It has not been tested on the plain T1 yet. The stable release is on <a href="https://github.com/slibbinas/TinyLaser/releases/latest">GitHub</a>; once installed, the engraver updates itself (Settings → Firmware). New features are frozen until 1.0: now it is about finding and fixing bugs. Missing something important? Ask, it can still get in.</p>
 
 <p><b>Live demo</b> - the real TinyLaser web page driving a pretend engraver: home it, frame and run a job, turn a photo into a job, draw, move the head by hand. Nothing to install, no engraver needed.</p>
 <p><a class="btn" href="https://slibbinas.github.io/TinyLaser/demo/">Open the live demo</a> <a class="btn" href="https://slibbinas.github.io/TinyLaser/manual/">User guide</a></p>
@@ -58,6 +58,8 @@
 
 <ul class="products">
 <li><div><h2>Your home Wi-Fi and a web page</h2><p>The stock firmware only works as its own Wi-Fi access point. TinyLaser joins your home network and falls back to its own access point when it can't. You control it from a web page in any browser, and image processing runs in your browser too: the engraver gets ready G-code on its TF card and keeps going even if the connection drops.</p></div></li>
+<li><div><h2>From a photo or a drawing to a job</h2><p>Open a photo or an SVG in the browser, pick the material and what to make, and the page turns it into a job. Photos keep their tones, not only black and white.</p></div></li>
+<li><div><h2>Repeat and cut in passes</h2><p>Put the next piece in and run the same job again with one button; the pieces are counted. For cutting, a file can run several times in a row, and the engraver does the passes by itself.</p></div></li>
 <li><div><h2>Stops when it tilts</h2><p>The engraver has a motion sensor inside. If it tilts more than 15° while moving or with the laser on, TinyLaser stops and turns the laser off. If the sensor does not answer, it will not move or fire the laser at all.</p></div></li>
 <li><div><h2>Updates over Wi-Fi</h2><p>Once it is installed, new versions come over Wi-Fi, with a stable and a beta channel.</p></div></li>
 <li><div><h2>Back up first, go back any time</h2><p>The <a href="https://flash.tinyowllabs.com/tinylaser">Firmware flasher</a> works in Chrome or Edge over USB. Connect both USB-C cables and don't mix them up: the lower one is power, the upper one is data. Use it to save a full copy of the original Hanboost firmware before you install anything. You can write that copy back at any time, and your engraver is as it was.</p><p><a class="btn" href="https://flash.tinyowllabs.com/tinylaser">Open the flasher</a></p></div></li>
@@ -68,22 +70,19 @@
 <h2>Planned</h2>
 <ul class="planuojama">
 <li>Ready-made designs and templates you can download straight to the engraver</li>
-<li>Material profiles with a guided calibration test</li>
-<li>Photos with real tones, not only black and white</li>
+<li>A guided calibration test</li>
 <li>Working in any position - on a wall, on a ceiling</li>
 </ul>
 </section>
 
 <section class="testas">
 <h2>Tell me what you need</h2>
-<p>TinyLaser is shaped by T1 owners. A few questions:</p>
+<p>TinyLaser is shaped by T1 owners. Two questions:</p>
 <ul class="planuojama">
-<li>Do you want a web page on the engraver itself, or do you prefer the phone app?</li>
-<li>Home Wi-Fi, its own access point, or both?</li>
 <li>Would you engrave on walls or ceilings?</li>
 <li>What do you miss most on your T1 today?</li>
 </ul>
-<p>Write to <a href="mailto:hello@tinyowllabs.com?subject=TinyLaser" target="_blank" rel="noopener">hello@tinyowllabs.com</a>.</p>
+<p>Found a bug? <a href="https://tinymakerwifi.com/feedback/?device=tinylaser">Report it</a>. For anything else, write to <a href="mailto:hello@tinyowllabs.com?subject=TinyLaser" target="_blank" rel="noopener">hello@tinyowllabs.com</a>.</p>
 </section>
 
 <p class="lead" style="margin-top:28px">For the Hanboost T1 and T1 Pro (ESP32 controller, 8 MB flash). A laser engraver can start fires and hurt your eyes: never leave it running alone, and use it at your own risk.</p>
