@@ -1,0 +1,48 @@
+{
+ "updated": "2026-12-14",
+ "tinymakerwifi": {
+  "counted": 186,
+  "unit": "printers",
+  "history": [
+   [
+    "2026-09-30",
+    125
+   ],
+   [
+    "2026-10-31",
+    152
+   ],
+   [
+    "2026-11-30",
+    170
+   ]
+  ],
+  "versions": {
+   "1.2.0": 19,
+   "1.0.4": 45,
+   "1.0.0": 18,
+   "0.16.2": 34,
+   "0.15.8": 16
+  },
+  "feedback": 22,
+  "waiting": 0,
+  "fixed": [
+   "Crash while importing a ZIP - fixed in 1.1.1",
+   "Crash at start-up - fixed in 0.18.2"
+  ]
+ },
+ "tinylaser": {
+  "counted": 4,
+  "unit": "engravers",
+  "started": "December",
+  "history": [],
+  "versions": {
+   "0.1.18": 1,
+   "0.1.17": 2,
+   "0.1.15": 1
+  },
+  "feedback": 0,
+  "waiting": 0,
+  "fixed": []
+ }
+}

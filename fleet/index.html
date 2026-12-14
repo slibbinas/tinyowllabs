@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it is going - TinyMakerWiFi and TinyLaser</title>
+<meta name="description" content="TinyMakerWiFi and TinyLaser: what they can do today, what comes next, how many are out there and which versions they run. Updated once a month.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css?v=20261208h">
+<script>try{var q=new URLSearchParams(location.search).get("theme");if(q==="light"||q==="dark")localStorage.setItem("tema",q);var m=localStorage.getItem("tema");if(m==="light"||m==="dark")document.documentElement.dataset.theme=m;}catch(e){}</script>
+<style>
+.snap{background:var(--soft);border-radius:14px;padding:18px;margin:0}
+.pora{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px}
+.snap .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.snap .tile{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--muted)}
+.snap .tile b{display:block;font-size:24px;line-height:1.2;color:var(--fg)}
+.snap .sk{font-size:18px;margin:0}
+.snap .sk+div{margin-top:12px}
+.snap>p:not(.sent){font-size:15px;margin:8px 0 0}
+.pora+.pora{margin-top:18px}
+.snap h3:not(.sk){font-size:14px;margin:16px 0 6px}
+.snap .ver{display:grid;grid-template-columns:64px 1fr 34px;gap:8px;align-items:center;font-size:13px;margin:4px 0}
+.snap .ver i{display:block;height:8px;border-radius:4px;background:var(--accent)}
+.snap .ver span:last-child{text-align:right}
+.snap ul{margin:0;padding-left:18px;font-size:14px}
+.sent{font-size:14px}
+.stulp{display:flex;gap:18px;align-items:flex-end;height:150px;margin:6px 0 0}
+.stulp div{flex:1;max-width:90px;text-align:center;font-size:13px;color:var(--muted)}
+.stulp b{display:block;color:var(--fg);font-size:15px}
+.stulp i{display:block;background:var(--accent);border-radius:6px 6px 0 0;margin:3px 0 4px}
+
+.tl{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:14px 0 0}
+.l1{--c:#e8720c}.l2{--c:#2f7de1}.l3{--c:#17a673}
+.lh,.lh *{color:#fff}
+.lh{display:flex;gap:12px;align-items:center;background:var(--c);color:#fff;border-radius:14px;padding:12px 14px}
+.lh svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;flex:none}
+.lh b{display:block;font-size:18px;line-height:1.2}.lh span{font-size:13px}
+.lane ol{list-style:none;margin:0 0 0 20px;padding:14px 0 0;position:relative}
+.lane li{position:relative;padding:0 0 18px 26px;border-left:5px solid var(--c)}
+.lane li:last-child{border-color:transparent;padding-bottom:0}
+.lane li::before{content:"";position:absolute;left:-13px;top:1px;width:13px;height:13px;border-radius:50%;background:var(--c);border:4px solid var(--bg);box-shadow:0 0 0 2px var(--c)}
+.lane li.next,.lane li.idea{border-left-style:dotted}
+.lane li.next::before,.lane li.idea::before{background:var(--bg);border-color:var(--bg)}
+.lane li:last-child{border-left-color:transparent}
+.lane time{display:inline-block;font-size:12px;font-weight:700;color:var(--c)}
+.lane li.next time,.lane li.idea time{border:1px solid var(--c);border-radius:99px;padding:0 8px}
+.lane li b{display:block;line-height:1.3}.lane li p{margin:2px 0 0;font-size:14px;line-height:1.45;color:var(--muted)}
+.leg{font-size:13px;color:var(--muted);margin:4px 0 0}
+main{max-width:1000px}
+@media(max-width:420px){.tabs a{font-size:14px;padding:11px 2px}}
+@media(max-width:820px){.pora{grid-template-columns:1fr}.tl{grid-template-columns:1fr;gap:26px}}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:26px 0 0;padding:4px;background:var(--soft);border:1px solid var(--line);border-radius:14px}
+.tabs a{padding:11px 8px;border-radius:10px;text-align:center;font-weight:600;line-height:1.3;color:var(--muted);text-decoration:none}
+.tabs a:hover{color:var(--fg)}
+.tabs a[aria-selected="true"]{background:var(--accent);color:#fff}
+.tabs a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main>section{margin-top:28px;scroll-margin-top:100px}
+</style>
+</head>
+<body>
+<main>
+<div class="virsus">
+  <p class="crumb"><a href="/">TinyOwl</a> &rsaquo; How it is going</p>
+  <div class="theme" role="group" aria-label="Theme">
+    <button type="button" data-mode="system" title="System theme" aria-label="System theme"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button>
+    <button type="button" data-mode="light" title="Light theme" aria-label="Light theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    <button type="button" data-mode="dark" title="Dark theme" aria-label="Dark theme"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+  </div>
+</div>
+<h1>How it is going.</h1>
+<p class="lead">TinyMakerWiFi printers and TinyLaser engravers: what they can do today, what comes next, and how many are out there.</p>
+<nav class="tabs" role="tablist" aria-label="Projects">
+<a role="tab" href="#tinymakerwifi" aria-controls="tinymakerwifi">TinyMakerWiFi</a>
+<a role="tab" href="#tinylaser" aria-controls="tinylaser">TinyLaser</a>
+<a role="tab" href="#numbers" aria-controls="numbers">Numbers</a>
+</nav>
+<section role="tabpanel" id="tinymakerwifi"><h2>TinyMakerWiFi: the story so far</h2><p class="leg">Filled dots are done, empty ones are on the way. Plans change as we go.</p><div class="tl"><div class="lane l1"><div class="lh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg><div><b>The basics</b><span>everything a print needs</span></div></div><ol>
+<li class="done"><time>6 July 2026</time><b>First release</b><p>Models go to the printer over WiFi, straight from PrusaSlicer. Updates over WiFi too.</p></li>
+<li class="done"><time>9 July</time><b>Web dashboard</b><p>Files, settings and printing in any browser. Home Assistant over MQTT.</p></li>
+<li class="done"><time>23 July</time><b>Power-loss resume</b><p>After an outage the print picks up where it stopped.</p></li>
+<li class="done"><time>17 September</time><b>Built-in slicer</b><p>Drop an STL on the dashboard, get supports and print. No slicer program to install.</p></li>
+<li class="done"><time>8 October</time><b>1.0.0, the first stable</b><p>Signed updates, live 3D view of the growing print.</p></li>
+<li class="done"><time>10 December</time><b>Several WiFi networks</b><p>And the printer's own WiFi, where there is no router.</p></li>
+<li class="done"><time>12 December</time><b>Trash on the SD card</b><p>A deleted model comes back with one press.</p></li>
+<li class="next"><time>next</time><b>Erase everything for a new owner</b><p>Before you sell or lend the printer.</p></li></ol></div>
+<div class="lane l2"><div class="lh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg><div><b>Resins</b><span>settings dialled in on the printer</span></div></div><ol>
+<li class="done"><time>9 July</time><b>How much resin it takes</b><p>An estimate before the print, a live count during it.</p></li>
+<li class="done"><time>10 September</time><b>Resin profiles</b><p>Exposure, base layers, lift and density change with one press.</p></li>
+<li class="done"><time>September</time><b>Resin library</b><p>Ready profiles for SUNLU, Resione and Anycubic resins.</p></li>
+<li class="next"><time>ongoing</time><b>More resins</b><p>Added one by one, as test prints come out right.</p></li>
+<li class="idea"><time>later</time><b>Share your own profile</b><p>Through TinyMaker Connect.</p></li></ol></div>
+<div class="lane l3"><div class="lh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.3L12 17.2 6.4 20.3l1.2-6.3L3 9.6l6.3-.8z"/></svg><div><b>Extras</b><span>the fun part</span></div></div><ol>
+<li class="done"><time>10 July</time><b>3D preview of the model</b><p>In the browser, before and during the print.</p></li>
+<li class="done"><time>13 July</time><b>Telegram messages</b><p>The printer writes to you when the print is done.</p></li>
+<li class="done"><time>25 September</time><b>Chrome extension</b><p>Print progress on the browser toolbar.</p></li>
+<li class="next"><time>in testing</time><b>Progress on your watch</b><p>With TinyStatus for Wear OS, coming to Google Play.</p></li>
+<li class="next"><time>in the works</time><b>TinyMaker Connect</b><p>Print-ready models from the community, straight to the printer.</p></li></ol></div></div>
+</section>
+<section role="tabpanel" id="tinylaser"><h2>TinyLaser: the story so far</h2><p class="leg">Just getting started. Plans change as we go.</p><div class="tl"><div class="lane l1"><div class="lh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg><div><b>The basics</b><span>everything a job needs</span></div></div><ol>
+<li class="done"><time>28 November 2026</time><b>First burns</b><p>Finding out how the Hanboost T1 Pro works inside.</p></li>
+<li class="done"><time>5 December</time><b>Open source</b><p>TinyLaser on GitHub, built on FluidNC.</p></li>
+<li class="done"><time>8 December</time><b>Runs on the engraver</b><p>Home Wi-Fi, its own web page, and a stop when it tilts.</p></li>
+<li class="done"><time>11 December</time><b>First public beta</b><p>Updates over Wi-Fi.</p></li>
+<li class="done"><time>12 December</time><b>First stable, 0.1.17</b><p>Repeat the last job on the next piece with one button.</p></li>
+<li class="next"><time>next</time><b>1.0</b><p>Features are frozen: finding and fixing bugs.</p></li></ol></div>
+<div class="lane l2"><div class="lh"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10c6-3 10 4 18 0M3 15c6-3 10 4 18 0"/></svg><div><b>Materials</b><span>what it burns, and on what</span></div></div><ol>
+<li class="done"><time>8 December</time><b>Material profiles</b><p>Power, speed and passes for wood, and your own ones.</p></li>
+<li class="done"><time>December</time><b>Test patterns</b><p>Burn a grid on a scrap, see what works.</p></li>
+<li class="next"><time>in the works</time><b>Tray for the engraver</b><p>3D printed, holds the piece in the right place.</p></li>
+<li class="idea"><time>later</time><b>Guided calibration</b><p>Burn one sample, get a ready profile.</p></li>
+<li class="idea"><time>later</time><b>Ready-made designs</b><p>Straight to the engraver.</p></li></ol></div>
+<div class="lane l3"><div class="lh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.3L12 17.2 6.4 20.3l1.2-6.3L3 9.6l6.3-.8z"/></svg><div><b>Extras</b><span>the fun part</span></div></div><ol>
+<li class="done"><time>8 December</time><b>A photo becomes a job</b><p>In the browser, with the tones kept.</p></li>
+<li class="done"><time>December</time><b>Cutting in passes</b><p>The engraver repeats the file by itself.</p></li>
+<li class="idea"><time>idea</time><b>Engraving on a wall</b><p>Hold it to the wall and burn there.</p></li>
+<li class="idea"><time>idea</time><b>Start from your watch</b><p>Both hands on the engraver, no phone to hold.</p></li></ol></div></div>
+</section>
+<section role="tabpanel" id="numbers"><h2>The numbers</h2><p class="leg" id="kada">Updated once a month.</p>
+<div class="pora">
+<div class="snap"><h3 class="sk">TinyMakerWiFi</h3><div data-fleet="tinymakerwifi"></div><p class="sent"><a href="https://tinymakerwifi.com/">Website</a> · <a href="https://tinymakerwifi.com/feedback/">Send feedback</a></p></div>
+<div class="snap"><h3 class="sk">TinyLaser</h3><div data-fleet="tinylaser"></div><p class="sent"><a href="/tinylaser/">About</a> · <a href="https://tinymakerwifi.com/feedback/?device=tinylaser">Send feedback</a></p></div>
+</div><div class="pora">
+<div class="snap"><h3 class="sk">What the devices send</h3>
+<p>Once per firmware version: an anonymous id, the version and the hours worked. After a crash: the reason and the place in the firmware, and on a printer the layer. Crash reports are deleted after 90 days. No name, no network details, no models or job files.</p></div>
+<div class="snap"><h3 class="sk">One switch turns it off</h3>
+<p><b>Printer:</b> Settings → Network → Anonymous usage ping.</p>
+<p><b>Engraver:</b> Settings → Firmware → Anonymous install count and crash reports.</p></div>
+</div>
+</section>
+<footer>
+<p><a href="/">TinyOwl</a> · <a href="https://tinymakerwifi.com/">TinyMakerWiFi</a> · <a href="/tinylaser/">TinyLaser</a> · <a href="mailto:hello@tinyowllabs.com" target="_blank" rel="noopener">hello@tinyowllabs.com</a></p>
+<p class="muted">TinyMaker and Hanboost are trademarks of their respective owners. These projects are independent and are not affiliated with or endorsed by them.</p>
+</footer>
+</main>
+<script src="/tema.js?v=4"></script>
+<script src="/fleet/fleet.js?v=3"></script>
+</body>
+</html>
