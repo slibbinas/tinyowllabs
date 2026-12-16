@@ -61,3 +61,6 @@ footer p { margin: 0 0 6px; }
 .testas p { margin: 0 0 12px; }
 .testas p:last-child { margin: 0; }
 .btn { display: inline-block; background: var(--accent); color: #fff; font-weight: 600; text-decoration: none; padding: 8px 16px; border-radius: 99px; }
+.play { display: inline-block; line-height: 0; }
+.play img { height: 46px; width: auto; margin: -7px -8px; border-radius: 0; }
+.play.didelis img { height: 64px; margin: -10px -11px; }
