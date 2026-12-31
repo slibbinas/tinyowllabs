@@ -137,11 +137,11 @@ img.etik { display: block; width: 62mm; margin: 0 0 2mm; }
     </div>
     <div class="card">
       <img class="w sm" src="img/kodai.png" alt="Barcodes in Settings">
-      <div><h4>Barcode database</h4><p>6,200+ barcodes from 44 brands come with the app. Settings &rarr; <b>Update barcode database</b> downloads the newest; the app also offers it when a scanned barcode is not found.</p></div>
+      <div><h4>Barcode database</h4><p>7,300+ barcodes from 48 brands come with the app. Settings &rarr; <b>Update barcode database</b> downloads the newest; the app also offers it when a scanned barcode is not found.</p></div>
     </div>
   </div>
   <h3>The catalog</h3>
-  <p>The built-in catalog has 6,600+ colors from 87 brands (SpoolmanDB). Picking one fills in the brand, material,
+  <p>The built-in catalog has 7,100+ colors from 92 brands (SpoolmanDB). Picking one fills in the brand, material,
   type, color, RGB value and full spool weight. Everything can be changed before you save, and filaments that are not in
   the catalog are simply typed in. Box barcodes come from the Open Filament Database.</p>
 </section>
@@ -173,6 +173,27 @@ img.etik { display: block; width: 62mm; margin: 0 0 2mm; }
   <p>A spool found in the AMS moves to that AMS location. Its grams left follow the printer when it shows less than
   100 % (an unmeasured spool shows 100 %). A card tells what changed, with <b>Undo</b>. A spool taken out of the AMS
   goes to <b>No location</b>.</p>
+</section>
+<section class="page">
+  <header class="run"><span class="rl"><img src="ikona.png" alt="">TinySpools</span><span>5</span></header>
+  <div class="kicker">Bambu Lab AMS</div>
+  <h2>Put a spool in an AMS slot.</h2>
+  <p class="intro">In a spool, or when adding a new one, pick the AMS under <b>Location</b>. <b>Slot in AMS&nbsp;A</b> shows the
+  four slots as in Locations, with their numbers below. The app syncs first if the last sync is older than a minute,
+  then picks a slot: an <b>Unknown</b> slot (one with the same material and color first), then an <b>Empty</b> one.
+  Tap another slot to change it. The chosen slot is framed, and the line below points to it and tells what the
+  printer sees there.</p>
+  <ul class="list">
+    <li><b>A slot with another spool</b> can be picked: that spool moves to <b>No location</b>. Tick <b>The old spool
+    ran out - set it to 0&nbsp;g</b> if it is used up.</li>
+    <li><b>An Empty slot</b> waits for filament. If the next sync still finds it empty, the spool moves to
+    <b>No location</b>.</li>
+    <li><b>A Bambu Lab spool with a tag</b> needs no slot: the printer reads the tag and puts it in its slot at the
+    next sync. If the tag cannot be read, tap the slot in Locations and pick the spool.</li>
+    <li><b>Check spools &rarr; To the shelf</b> puts one spool at a time into an AMS, with the same slots and
+    <b>Move</b>.</li>
+  </ul>
+  <p>A spool that is in an AMS without a slot shows <b>No slot &middot; tap to pick the slot</b> in Locations.</p>
   <h3>Which spool is which</h3>
   <p>A Bambu Lab spool is known by its tag: touch it to the phone once and it is linked. Another spool of the same
   filament is then linked by itself when it is the only unlinked one; with several, the app asks <b>Which spool did you take?</b> Colors are not guessed. A spool you picked for the slot by hand is linked once the printer reads its tag. A spool without a tag shows
@@ -182,7 +203,7 @@ img.etik { display: block; width: 62mm; margin: 0 0 2mm; }
   affiliated with Bambu Lab.</p>
 </section>
 <section class="page" id="label-printer">
-  <header class="run"><span class="rl"><img src="ikona.png" alt="">TinySpools</span><span>5</span></header>
+  <header class="run"><span class="rl"><img src="ikona.png" alt="">TinySpools</span><span>6</span></header>
   <div class="kicker">Label printer</div>
   <h2>Print a spool label straight from the app.</h2>
   <p class="intro">TinySpools prints QR labels on a NIIMBOT B1 thermal label printer over Bluetooth, with no other
@@ -214,7 +235,7 @@ img.etik { display: block; width: 62mm; margin: 0 0 2mm; }
 </section>
 
 <section class="page">
-  <header class="run"><span class="rl"><img src="ikona.png" alt="">TinySpools</span><span>6</span></header>
+  <header class="run"><span class="rl"><img src="ikona.png" alt="">TinySpools</span><span>7</span></header>
   <div class="kicker">Labels, checks and backups</div>
   <h2>A label on the spool, a check on the shelf.</h2>
   <div class="grid">
@@ -229,7 +250,7 @@ img.etik { display: block; width: 62mm; margin: 0 0 2mm; }
     </div>
     <div class="card">
       <img class="w sm" src="img/patikra.png?v=2" alt="Check spools">
-      <div><h4>Check spools</h4><p>Menu &rarr; <b>Check spools</b> &rarr; <b>Start check</b>. Mark each spool <b>Found</b> (&check;) or <b>Not found</b> (&times;), shelf by shelf, or touch its sticker or Bambu Lab tag. <b>Finish check</b> can move the not found ones to <b>Unassigned</b>: when they turn up, tick them and tap <b>To the shelf</b>.</p></div>
+      <div><h4>Check spools</h4><p>Menu &rarr; <b>Check spools</b> &rarr; <b>Start check</b>. Mark each spool <b>Found</b> (&check;) or <b>Not found</b> (&times;), shelf by shelf, or touch its sticker or Bambu Lab tag. <b>Finish check</b> can move the not found ones to <b>Unassigned</b>: when they turn up, tick them and tap <b>To the shelf</b> at the bottom. <b>Cancel check</b> stops a check without moving any spool.</p></div>
     </div>
     <div class="card">
       <img class="w sm" src="img/kopija.png" alt="Backup in Settings">

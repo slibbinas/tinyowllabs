@@ -90,6 +90,7 @@ h2.try button{font:inherit;font-size:13px;font-weight:600;padding:5px 12px;borde
 .sw i:after{content:"";position:absolute;top:-3px;left:-2px;width:20px;height:20px;border-radius:50%;background:var(--knob);box-shadow:0 1px 2px rgba(0,0,0,.3);transition:left .15s}
 .sw.on i{background:color-mix(in srgb,var(--acc) 45%,transparent)}.sw.on i:after{left:12px;background:var(--acc)}
 .k{background:var(--cardf);border:1px solid var(--cards);border-radius:16px;padding:12px 14px;margin-top:7px;cursor:pointer}
+.k.loc.apv{border:3px solid var(--acc);padding:10px 12px}
 .k.st{cursor:default}
 .kh{font-size:17px;font-weight:700}
 .kp{color:var(--lo);font-size:13px;margin-top:1px}
@@ -226,6 +227,17 @@ input[type=range].gs{width:100%;accent-color:var(--acc);margin:12px 0 8px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{border:1.5px solid var(--lo);background:none;color:var(--hi);border-radius:16px;font:inherit;font-size:14px;padding:5px 11px;cursor:pointer}
 .chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.lz{display:grid;grid-template-columns:repeat(4,1fr);margin-top:4px}
+.lz button{display:flex;flex-direction:column;align-items:center;background:none;border:3px solid transparent;border-radius:12px;padding:4px 2px;font:inherit;color:var(--hi);cursor:pointer}
+.lz.yra button{opacity:.45}.lz.yra button.on{opacity:1;border-color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,transparent)}.lz button.on small{color:var(--hi);font-weight:700}
+.lz button svg{width:46px;height:46px}
+.lz button small{font-size:12px;margin:3px 0 6px;text-align:center;line-height:1.15;color:var(--hi)}
+.chip.isj{opacity:.35;cursor:default}
+.lz button.uzr{opacity:.4;cursor:default}
+.lzc{display:flex;gap:8px;align-items:center;font-size:14px;margin-top:8px;color:var(--hi)}
+.lzp{font-size:13px;margin-top:6px;color:var(--lo)}.lzp.isp{color:var(--acc)}
+.lzp.bur{position:relative;margin-top:13px;border:1.5px solid var(--acc);border-radius:10px;padding:8px 10px}
+.lzp.bur::before{content:'';position:absolute;top:-6.5px;left:calc(var(--lx) - 5.5px);width:11px;height:11px;transform:rotate(45deg);border-left:1.5px solid var(--acc);border-top:1.5px solid var(--acc);background:var(--sheet)}
 .chip.nauja{border-style:dashed;border-color:var(--acc);color:var(--acc)}
 .dvi{display:flex;gap:8px}.dvi .btn{flex:1}
 .cnt{display:flex;align-items:center;justify-content:center;gap:14px;font-size:16px;margin-top:8px}
@@ -289,6 +301,9 @@ input[type=range].gs{width:100%;accent-color:var(--acc);margin:12px 0 8px}
     <p>The app reads the AMS from Bambu Lab's cloud. Here a pretend printer prints:</p>
     <button id="spausdinti">🖨️ print with the AMS</button>
     <p>Then open Locations or tap ↻ under an AMS: the grams left follow the printer, with Undo.</p>
+    <button id="pIkisti">🧵 load filament into waiting slots</button>
+    <button id="pIsj">⏻ turn the printer off</button>
+    <p>A spool put into an Empty slot waits for filament. Load it here, or sync without it and see the spool move to No location. With the printer off, the app cannot see which slots are free.</p>
     <h3>Label printer</h3>
     <p>In a spool, Label → <b>QR label</b> → <b>Print</b>: the app prints the label on a NIIMBOT B1 over Bluetooth, on 50×30 mm labels. <b>Share</b> sends the image to any other printer app. Here the printer is pretend. <a href="/tinyspools/guide/#label-printer">How it works</a></p>
   </div>
@@ -686,7 +701,7 @@ function vietos() {
     for (const [fid, n] of [...kiekis].sort((a, b) => b[1] - a[1])) for (let i = S.nust.pagalFil ? 1 : n; i > 0; i--) spalvos.push(fil(fid).hex || 'transparent');
     // Eilutėje telpa 12 taškelių; netilpę - „+N“ paskutinėje vietoje (Settings → Locations).
     const telpa = 12 * S.nust.eilutes, rodyti = spalvos.length > telpa ? spalvos.slice(0, telpa - 1) : spalvos;
-    h += `<div class="k loc ${id ? '' : 'none'}" data-vieta="${id}"><div class="lh"><b>${esc(id ? lentyna(id).vardas : 'No location')}</b><span>${kiek(r.length, 'spool', 'spools')}${r.length ? ' · ' + svoris(g) : ''}</span></div>
+    h += `<div class="k loc ${id ? '' : 'none'} ${S.apvesta === id ? 'apv' : ''}" data-vieta="${id}"><div class="lh"><b>${esc(id ? lentyna(id).vardas : 'No location')}</b><span>${kiek(r.length, 'spool', 'spools')}${r.length ? ' · ' + svoris(g) : ''}</span></div>
       ${amsL(id) ? amsKortele(id) : spalvos.length ? `<div class="dots" style="max-width:${12 * 22}px">${rodyti.map(c => `<i style="background:${c}"></i>`).join('')}${spalvos.length > rodyti.length ? '+' + (spalvos.length - rodyti.length) : ''}</div>` : ''}</div>`;
   }
   return h;
@@ -709,6 +724,7 @@ function amsPradzia() {
   const [x, y] = Object.keys(S.spausd).map(Number);
   if (x) S.spausd[x] -= 37; if (y) S.spausd[y] -= 12;
   S.sync = Date.now() - 20 * 60000; S.syncVyksta = false;
+  S.spOff = false;
 }
 const amsL = id => S.ams && S.ams[id];
 function kadaSinchronizuota() {
@@ -723,17 +739,18 @@ function nezinoma(id, i) {
   const r = S.rites.find(x => x.id === z.r), f = r && fil(r.f);
   return f ? {t: f.t, hex: f.hex} : {t: 'PLA', hex: '#8a8a90'};
 }
-function nezinomosSpalva(hex) { const [r, g, b] = rgb(hex || '#8a8a90'); return `rgba(${r * 255},${g * 255},${b * 255},.45)`; }
+/** Nežinomos ritės lizdas - visada pilkas (45 %): spausdintuvo pranešta spalva lieka iš ankstesnės ritės ir atrodė kaip tikra. */
+function nezinomosSpalva() { return 'rgba(138,138,144,.45)'; }
 function tusciasLizdas(n) {
   return `<svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="25" fill="none" style="stroke:var(--lo)" stroke-width="1.5" stroke-dasharray="4 4"/><text x="27" y="32" text-anchor="middle" style="fill:var(--lo)" font-size="14" font-weight="700">${n}</text></svg>`;
 }
 /** Lizdo vaizdas ir užrašas: ritės medžiaga, „Unknown“ ar „Empty“. */
 function lizdas(id, i) {
   const z = amsL(id).lizdai[i];
-  if (!z) return {svg: tusciasLizdas(i + 1), tekstas: 'Empty', kas: 'empty'};
+  if (!z || (z.laukia && !S.rites.some(x => x.id === z.r && x.l === id))) return {svg: tusciasLizdas(i + 1), tekstas: 'Empty', kas: 'empty'};
   const r = z.r && S.rites.find(x => x.id === z.r);
-  if (r && r.l === id) { const f = fil(r.f); return {svg: langelis(f.hex, i + 1, r.lik / f.pilnas), tekstas: f.t, kas: 'rite', r, f}; }
-  return {svg: langelis(nezinomosSpalva(nezinoma(id, i).hex), '?', null), tekstas: 'Unknown', kas: 'unknown'};
+  if (r && r.l === id) { const f = fil(r.f); return {svg: langelis(f.hex, i + 1, r.lik / f.pilnas), tekstas: f.t, kas: 'rite', r, f, laukia: !!z.laukia}; }
+  return {svg: langelis(nezinomosSpalva(), '?', null), tekstas: 'Unknown', kas: 'unknown'};
 }
 function amsKortele(id) {
   let h = `<div class="slots">`;
@@ -746,11 +763,16 @@ function amsSarasas(id) {
   let h = `<div class="sum"><span>${kiek(new Set(r.map(x => x.f)).size, 'filament', 'filaments')} · ${kiek(r.length, 'spool', 'spools')} · ${kadaSinchronizuota()}</span></div>`;
   for (let i = 0; i < 4; i++) {
     const z = lizdas(id, i), nr = `<span class="nr">${i + 1}</span>`;
-    if (z.kas === 'rite') h += `<div class="k fk" data-lizdas="${id}:${i}" data-ilg="f:${z.f.id}">${nr}<span class="dot" style="background:${z.f.hex}"></span><div class="mid"><div class="t1">${logo(z.f.g)}<span>${esc(vardas(z.f))}</span></div><div class="t2">${esc(spalvaSuKodu(z.f))}</div>${juostos(z.f, [z.r])}</div><div class="right"><div class="kg">${svoris(z.r.lik)}</div></div></div>`;
+    if (z.kas === 'rite') h += `<div class="k fk" data-lizdas="${id}:${i}" data-ilg="f:${z.f.id}">${nr}<span class="dot" style="background:${z.f.hex}"></span><div class="mid"><div class="t1">${logo(z.f.g)}<span>${esc(vardas(z.f))}</span></div><div class="t2">${esc(spalvaSuKodu(z.f))}</div>${z.laukia ? '<div class="t2" style="color:var(--acc)">Waiting for filament in this slot</div>' : ''}${juostos(z.f, [z.r])}</div><div class="right"><div class="kg">${svoris(z.r.lik)}</div></div></div>`;
     else {
       const u = z.kas === 'unknown', n = u && nezinoma(id, i);
-      h += `<div class="k fk" data-lizdas="${id}:${i}">${nr}<span class="dot" style="background:${u ? nezinomosSpalva(n.hex) : 'transparent'}"></span><div class="mid"><div style="font-size:16px">${u ? 'Unknown ' + esc(n.t) : 'Empty'}</div><div class="t2" style="${u ? 'color:var(--acc)' : ''}">${u ? 'Tap to pick which spool is here' : 'The printer sees no filament here'}</div></div></div>`;
+      h += `<div class="k fk" data-lizdas="${id}:${i}">${nr}<span class="dot" style="background:${u ? nezinomosSpalva() : 'transparent'}"></span><div class="mid"><div style="font-size:16px">${u ? 'Unknown ' + esc(n.t) : 'Empty'}</div><div class="t2" style="${u ? 'color:var(--acc)' : ''}">${u ? 'Tap to pick which spool is here' : 'The printer sees no filament here'}</div></div></div>`;
     }
+  }
+  // Ritės, kurios šiame AMS guli be lizdo (senas priskyrimas): paspaudus parenkamas lizdas (Pagrindinis).
+  for (const x of r.filter(x => !amsL(id).lizdai.some(z => z && z.r === x.id))) {
+    const f = fil(x.f);
+    h += `<div class="k fk" data-beliz="${x.id}"><span class="nr">?</span><span class="dot" style="background:${f.hex}"></span><div class="mid"><div class="t1">${logo(f.g)}<span>${esc(vardas(f))}</span></div><div class="t2">${esc(spalvaSuKodu(f))}</div><div class="t2" style="color:var(--acc)">No slot · tap to pick the slot</div></div><div class="right"><div class="kg">${svoris(x.lik)}</div></div></div>`;
   }
   return h;
 }
@@ -793,10 +815,12 @@ function riteILizda(id, i) {
 /** Sync (Sinchronizacija.pritaikyti): AMS ritės į savo lentyną, likutis iš spausdintuvo, kortelė su Undo. */
 function sinchronizuoti(tyliai) {
   if (S.syncVyksta) return;
+  if (S.spOff) { if (!tyliai) kortele('start', 'Printer is off', 'Its AMS locations were left as they are.'); return; }
   S.syncVyksta = true; piesti();
   setTimeout(() => {
     S.syncVyksta = false; S.sync = Date.now();
     const buvo = [], kas = [];
+    laukiantysIsmetami(buvo, kas);
     for (const [lid, a] of Object.entries(S.ams)) a.lizdai.forEach((z, i) => {
       if (!z || !z.r) return;
       const r = S.rites.find(x => x.id === z.r); if (!r) return;
@@ -806,10 +830,25 @@ function sinchronizuoti(tyliai) {
       if (g !== r.lik) { buvo.push({r, lik: r.lik, l: r.l}); kas.push(pilnasVardas(fil(r.f)) + ': ' + svoris(r.lik) + ' → ' + svoris(g)); r.lik = g; }
     });
     piesti();
-    const atgal = () => { for (const x of buvo.reverse()) { x.r.lik = x.lik; x.r.l = x.l; } piesti(); };
+    const atgal = () => { for (const x of buvo.reverse()) { x.r.lik = x.lik; x.r.l = x.l; if (x.a) { x.a.lizdai[x.i] = x.z; x.r.lizdas = x.lz; } } piesti(); };
     if (kas.length) kortele('ok', 'Synced: ' + kiek(kas.length, 'change', 'changes'), kas.join('\n'), 'Undo', atgal);
     else if (!tyliai) kortele('ok', 'Synced with Printer', 'Everything already matches.');
   }, 1200);
+}
+/** Tuščiam lizdui priskirta ritė, kai sync lizdą vis dar randa tuščią, - į No location (Sinchronizacija). */
+function laukiantysIsmetami(buvo, kas) {
+  for (const [lid, a] of Object.entries(S.ams)) a.lizdai.forEach((z, i) => {
+    if (!z || !z.laukia) return;
+    const r = S.rites.find(x => x.id === z.r && x.l === +lid);
+    if (r) { buvo.push({r, lik: r.lik, l: r.l, lz: r.lizdas, a, i, z}); r.l = null; r.lizdas = -1; kas.push(pilnasVardas(fil(r.f)) + ': ' + lentyna(+lid).vardas + ' slot ' + (i + 1) + ' is still empty → No location'); }
+    a.lizdai[i] = null;
+  });
+}
+/** Prieš siūlant lizdą - šviežias sync, jei duomenys senesni nei 1 min (Sinchronizacija.PRIES_LIZDA_MS). */
+function syncPriesLizda(po) {
+  if (S.spOff || Date.now() - S.sync < 60000) return po();
+  S.syncVyksta = true;
+  setTimeout(() => { laukiantysIsmetami([], []); S.syncVyksta = false; S.sync = Date.now(); piesti(); po(); }, 900);
 }
 /** Šoninis mygtukas: spausdintuvas sunaudoja gijos iš vienos AMS ritės - kitas sync paims likutį. */
 function spausdinti() {
@@ -1036,9 +1075,10 @@ function patikrosLangas() {
   const rasta = rodomos.filter(patikrinta).length, nerasta = rodomos.filter(r => r.nerasta).length;
   let h = `<div class="bus ${P.vyksta ? 'vyksta' : ''}"><div class="bh"><i></i>${P.vyksta ? 'Check in progress' : 'No check running'}</div>`;
   if (P.vyksta) {
-    h += `<p>Started ${data(P.pradzia)} · ${rasta + nerasta} of ${kiek(rodomos.length, 'spool', 'spools')} checked</p>
+    h += `<p>Started ${data(P.pradzia)} · <b>${kada(P.pradzia)}</b> · ${rasta + nerasta} of ${kiek(rodomos.length, 'spool', 'spools')} checked</p>
       <div class="pr"><b style="width:${rodomos.length ? (rasta + nerasta) / rodomos.length * 100 : 0}%"></b></div>
-      <div class="be"><span>✓ ${rasta} found · ✕ ${nerasta} not found · ${rodomos.length - rasta - nerasta} left</span><button class="btn m" data-baigti="1">Finish check</button></div>`;
+      <p>✓ ${rasta} found · ✕ ${nerasta} not found · ${rodomos.length - rasta - nerasta} left</p>
+      <div class="be" style="justify-content:flex-end;gap:8px"><button class="btn m o" data-nutraukti="1">Cancel check</button><button class="btn m" data-baigti="1">Finish check</button></div>`;
   } else {
     const s = P.santrauka;
     h += `<p>${s ? `Last check ${data(P.pabaiga)}: ${s.rasta} found${s.perkelta ? ' · ' + s.perkelta + ' moved to Unassigned' : ''} · ${s.liko} not checked` : 'Go shelf by shelf: mark each spool found or not found.'}</p>
@@ -1069,7 +1109,7 @@ function patikrosLangas() {
   const ua = S.rites.filter(r => !r.l && ptinka(fil(r.f), r));
   for (const id of [...S.ua]) if (!ua.some(r => r.id === id)) S.ua.delete(id);
   if (ua.length) {
-    sar += `<div class="ua"><div><b>Unassigned (${ua.length})</b><small>not on any shelf</small></div>${S.ua.size ? `<button class="btn m" data-ilentyna="1">To the shelf (${S.ua.size})</button>` : ''}</div>`;
+    sar += `<div class="ua"><div><b>Unassigned (${ua.length})</b><small>not on any shelf</small></div></div>`;
     const ug = new Map();
     for (const r of ua) { if (!ug.has(r.f)) ug.set(r.f, []); ug.get(r.f).push(r); }
     for (const [fid, rs] of ug) {
@@ -1078,8 +1118,10 @@ function patikrosLangas() {
         `<div class="pe"><div class="tx" data-rite="${r.id}"><div>${svoris(r.lik)}${r.refill ? ' · refill' : ''}</div>${r.buvo ? `<small style="color:var(--lo)">was on ${esc(r.buvo)}</small>` : ''}</div><button class="bb y ${S.ua.has(r.id) ? 'on' : ''}" data-uas="${r.id}" aria-label="Found">✓</button></div>`).join('') + `</div>`;
     }
   }
+  // „To the shelf (N)“ - apačioje, kad nepasislėptų už ekrano viršaus (V 2026-12-31); šalia jo Scan tampa antriniu.
+  const iL = S.ua.size ? `<button class="btn" style="flex:2" data-ilentyna="1">To the shelf (${S.ua.size})</button>` : '';
   BODY.innerHTML = `<div class="scr" id="scr">${h}${paieska('pq', 'Search spools', S.pq)}${piliules(PFILTRAI, S.pfilt, 'data-pfilt')}${sar}</div>` +
-    (P.vyksta ? `<div class="bottom"><button class="btn" style="flex:1" data-scan="1">Scan</button></div>` : '');
+    (P.vyksta || iL ? `<div class="bottom">${P.vyksta ? `<button class="btn ${iL ? 'o' : ''}" style="flex:1" data-scan="1">Scan</button>` : ''}${iL}</div>` : '');
   laukas('pq', v => S.pq = v);
 }
 function pazymeti(id, kas) {
@@ -1090,6 +1132,19 @@ function pazymeti(id, kas) {
     else { r.ankstesne = r.tikrinta; r.tikrinta = Date.now(); }
   } else r.nerasta = !r.nerasta;
   piesti();
+}
+/** Cancel check: niekas nekeliama, „not found“ nuimami, „Last check …“ lieka ankstesnės patikros. */
+function nutrauktiPatikra() {
+  const d = lapas('Cancel check?', 'No spool is moved. Not found marks are cleared. Found spools keep the date they were seen.', null, '',
+    `<span class="sp1"></span><button class="btn o" data-a="1">Keep checking</button><button class="btn" data-b="1">Cancel check</button>`);
+  d.querySelector('.sfoot').onclick = e => {
+    const t = e.target.closest('button'); if (!t) return;
+    uzdarytiLapa();
+    if (!t.dataset.b) return;
+    for (const r of S.rites) r.nerasta = false;
+    Object.assign(S.patikra, {vyksta: false, pradzia: S.patikra.pradziaPries || 0});
+    piesti();
+  };
 }
 function baigtiPatikra() {
   const lentynose = S.rites.filter(r => r.l), nerastos = lentynose.filter(r => r.nerasta);
@@ -1116,14 +1171,47 @@ function baigtiPatikra() {
   };
 }
 function ilentyna() {
+  const daug = S.ua.size > 1, viena = daug ? null : S.rites.find(r => r.id === [...S.ua][0]);
   const d = lapas('Move ' + kiek(S.ua.size, 'spool', 'spools') + ' to which shelf?', 'They will be marked found.', null,
-    `<div class="chips" style="margin-top:8px">${lentynosAZ().map(l => `<button class="chip" data-l="${l.id}">${esc(l.vardas)}</button>`).join('')}</div>`, null);
+    `<div class="chips" style="margin-top:8px">${lentynosAZ().map(l => `<button class="chip ${daug && amsL(l.id) ? 'isj' : ''}" data-l="${l.id}">${esc(l.vardas)}</button>`).join('')}</div><div id="lzb"></div>`,
+    `<span class="sp1"></span><button class="btn o" data-a="1">Cancel</button><button class="btn" data-m="1">Move</button>`);
+  let kur = 0, lz = -1, baigesi = false, sinc = false;
+  const zyma = viena && suZyma(viena);
+  const lizdai = () => {
+    const el = d.querySelector('#lzb');
+    if (!amsL(kur)) { el.innerHTML = ''; return; }
+    if (sinc) { el.innerHTML = `<div class="bt" style="margin-top:12px">SLOT IN ${esc(lentyna(kur).vardas.toUpperCase())}</div><div class="lz">${lizduEile(kur, -1, viena, true)}</div><div class="lzp">Syncing with the printer…</div>`; return; }
+    el.innerHTML = lizduBlokas(kur, lz, viena, baigesi);
+  };
+  d.querySelector('#lzb').onchange = e => { if (e.target.id === 'baig') baigesi = e.target.checked; };
   d.querySelector('.sbody').onclick = e => {
+    const z = e.target.closest('[data-lz]');
+    if (z && !sinc && !zyma) { lz = +z.dataset.lz; baigesi = false; lizdai(); return; }
     const t = e.target.closest('[data-l]'); if (!t) return;
-    for (const id of S.ua) Object.assign(S.rites.find(r => r.id === id), {l: +t.dataset.l, buvo: null, nerasta: false, tikrinta: Date.now()});
+    if (t.classList.contains('isj')) { d.querySelector('#lzb').innerHTML = '<div class="lzp isp">An AMS slot holds one spool. To put a spool in an AMS, move it on its own.</div>'; return; }
+    // Ritė su Bambu žyma į AMS ranka nededama: ją į lizdą įrašo spausdintuvas.
+    if (amsL(+t.dataset.l) && zyma) { d.querySelector('#lzb').innerHTML = '<div class="lzp isp">The printer does not see this spool\'s tag in ' + esc(lentyna(+t.dataset.l).vardas) + '. Load the spool and it takes its slot by itself at the next sync.</div>'; return; }
+    kur = +t.dataset.l; lz = -1; baigesi = false;
+    d.querySelectorAll('.chip[data-l]').forEach(c => c.classList.toggle('on', c === t));
+    if (!amsL(kur)) return lizdai();
+    sinc = !S.spOff; lizdai();
+    syncPriesLizda(() => { sinc = false; lz = siulomasLizdas(kur, fil(viena.f), viena); if (d.isConnected) lizdai(); });
+  };
+  d.querySelector('.sfoot').onclick = e => {
+    const t = e.target.closest('button'); if (!t) return;
+    if (t.dataset.a) return uzdarytiLapa();
+    if (!kur || sinc) return;
+    if (amsL(kur) && lz < 0) { const p = d.querySelector('.lzp'); if (p) p.style.fontWeight = '700'; return; }
+    const buvo = [...S.ua].map(id => { const r = S.rites.find(x => x.id === id); return {r, l: r.l, buvo: r.buvo, nerasta: r.nerasta, tikrinta: r.tikrinta, lizdas: r.lizdas}; });
+    for (const x of buvo) Object.assign(x.r, {l: kur, buvo: null, nerasta: false, tikrinta: Date.now()});
+    const pad = amsL(kur) ? iLizda(viena, kur, lz, baigesi) : null;
     const n = S.ua.size; S.ua.clear();
     uzdarytiLapa(); piesti();
-    kortele('ok', kiek(n, 'spool', 'spools') + ' moved to ' + lentyna(+t.dataset.l).vardas, null);
+    atsaukimas(kiek(n, 'spool', 'spools') + ' moved to ' + lentyna(kur).vardas + (pad ? ' · slot ' + (lz + 1) + (pad.laukia ? ' · waiting for filament' : '') + (pad.sena ? ' · ' + pilnasVardas(fil(pad.sena.f)) + (baigesi ? ' set to 0 g and' : '') + ' moved to No location' : '') : ''), () => {
+      if (pad) pad.atgal();
+      for (const x of buvo) Object.assign(x.r, {l: x.l, buvo: x.buvo, nerasta: x.nerasta, tikrinta: x.tikrinta, lizdas: x.lizdas});
+      piesti();
+    });
   };
 }
 /** Savas lipdukas patikros lange: ritė pažymima iš karto, kortelė „Found“ su Undo. */
@@ -1131,7 +1219,7 @@ function patikrintaSkenuojant(r) {
   const buvo = r.tikrinta, f = fil(r.f);
   if (!S.patikra.vyksta) {
     kortele('start', 'No check running', pilnasVardas(f) + ' · ' + vietosVardas(r), 'Start check', () => {
-      Object.assign(S.patikra, {vyksta: true, pradzia: Date.now()}); patikrintaSkenuojant(r);
+      Object.assign(S.patikra, {vyksta: true, pradziaPries: S.patikra.pradzia, pradzia: Date.now()}); patikrintaSkenuojant(r);
     });
     return;
   }
@@ -1300,21 +1388,140 @@ function uzdarytiLapa() { PS.querySelectorAll('.dim').forEach(x => x.remove()); 
  * Ritės lapas (Filamento.riteDialogas): likutis, rūšis (naujai - ir kiekis), vieta, etiketė. zyma - atidaryta iš
  * lipduko: Location viršuje, kita lentyna išsaugoma iš karto ir rodoma „Moved to …“ su Undo.
  */
+/** Dedama ritė pati turi Bambu žymą (programėlėje rite.bambu): lizdo neklausiama, tik parodoma, kur ją mato spausdintuvas. */
+const suZyma = rite => !!rite && bambuGamintojas(fil(rite.f).g);
+/** Lizdo būsena dedamos ritės akimis: sava | rite (kita ritė) | unknown | empty. */
+function lizdoBusena(id, i, rite) {
+  const z = lizdas(id, i);
+  if (z.kas !== 'rite') return z.kas;
+  return rite && z.r.id === rite.id ? 'sava' : 'rite';
+}
+/** Siūlomas lizdas (Lizdai.siulomas): ritės pačios lizdas, tada Unknown (tinkantis pirmas), Empty, beveik tuščia (< 15 %) panašios spalvos ritė. */
+function siulomasLizdas(id, f, rite) {
+  if (!amsL(id)) return -1;
+  if (rite && rite.l === id && rite.lizdas >= 0) return rite.lizdas;
+  if (S.spOff) return -1;
+  let geriausias = -1, balas = -1;
+  for (let i = 0; i < 4; i++) {
+    const k = lizdoBusena(id, i, rite), z = lizdas(id, i);
+    let b = -1;
+    if (k === 'unknown') { const u = nezinoma(id, i); b = 10 + (norm(u.t) === norm(f.t) ? 2 : 0) + (atstumas(f.hex, u.hex) < 90 ? 1 : 0); }
+    else if (k === 'empty') b = 5;
+    else if (k === 'rite' && z.r.lik * 100 < z.f.pilnas * 15 && atstumas(f.hex, z.f.hex) < 90) b = 1;
+    if (b > balas) { balas = b; geriausias = i; }
+  }
+  return geriausias;
+}
+/** Lizdų eilutė (Lizdai.piesti): tas pats AMS vaizdas kaip Locations, po juo lizdų numeriai. */
+function lizduEile(id, pasirinktas, rite, uzrakinta) {
+  let h = '';
+  for (let i = 0; i < 4; i++) {
+    const z = lizdas(id, i), k = lizdoBusena(id, i, rite);
+    const neaisku = S.spOff && (k === 'unknown' || k === 'empty');
+    const u = uzrakinta && !(uzrakinta === 'zyma' && k === 'sava');
+    const on = i === pasirinktas && uzrakinta !== true;
+    h += `<button class="${u ? 'uzr' : ''} ${on ? 'on' : ''}" data-lz="${i}">${neaisku ? tusciasLizdas(i + 1) : z.svg}<small>${neaisku ? '&nbsp;' : esc(z.tekstas)}</small><span class="chip ${on ? 'on' : ''}">${i + 1}</span></button>`;
+  }
+  return h;
+}
+/** Sakinys po lizdais (Lizdai.pastaba); isp - perspėjimas akcento spalva. */
+function lizdoPastaba(id, i, rite) {
+  const v = lentyna(id).vardas, l = v + ' slot ' + (i + 1), laikas = S.spOff ? '' : ' ' + kadaSinchronizuota().split(' · ')[0] + '.';
+  if (i < 0) return {t: S.spOff ? 'The printer is off, so the app cannot see which slots are free. Pick the slot this spool is in.' : 'Pick the slot this spool is in.', isp: true};
+  const z = lizdas(id, i), k = lizdoBusena(id, i, rite);
+  if (S.spOff && (k === 'unknown' || k === 'empty')) return {t: l + '. Not checked with the printer - the next sync will check it.'};
+  if (k === 'sava') return {t: l + ': this spool is here' + (z.laukia ? ', waiting for filament.' : '.')};
+  if (k === 'rite') return {t: l + ' now holds ' + pilnasVardas(z.f) + ' (' + svoris(z.r.lik) + '). It will move to No location.', isp: true};
+  if (k === 'unknown') return {t: l + ': the printer sees ' + nezinoma(id, i).t + ' filament without a tag.' + laikas};
+  return {t: l + ': the printer sees no filament here yet. Load the filament and the spool stays. If the next sync still finds the slot empty, the spool moves to No location.' + laikas, isp: true};
+}
+/** Sakinys po lizdais: pasirinkus lizdą - rėmelyje su rodykle į jį (V 2026-12-31). */
+function lizdoSakinys(p, i) {
+  return `<div class="lzp ${p.isp ? 'isp' : ''} ${i >= 0 ? 'bur' : ''}" ${i >= 0 ? `style="--lx:${(i + .5) * 25}%"` : ''}>${esc(p.t)}</div>`;
+}
+/** Lizdų blokas: antraštė, eilutė, sakinys ir (kai lizde kita ritė) jungiklis „ran out“. */
+function lizduBlokas(id, pasirinktas, rite, baigesi) {
+  const p = lizdoPastaba(id, pasirinktas, rite), keiciama = pasirinktas >= 0 && lizdoBusena(id, pasirinktas, rite) === 'rite';
+  return `<div class="bt" style="margin-top:12px">SLOT IN ${esc(lentyna(id).vardas.toUpperCase())}</div><div class="lz ${pasirinktas >= 0 ? 'yra' : ''}">${lizduEile(id, pasirinktas, rite)}</div>${lizdoSakinys(p, pasirinktas)}`
+    + (keiciama ? `<label class="lzc"><input type="checkbox" id="baig" ${baigesi ? 'checked' : ''}> The old spool ran out - set it to 0 g</label>` : '');
+}
+/** Ritė į AMS lizdą (Lizdai.padeti): ten buvusi kita ritė - į No location (baigesi - ir 0 g). Grąžina Undo ir išstumtą ritę. */
+function iLizda(rite, id, i, baigesi) {
+  const a = amsL(id), zz = a.lizdai[i], tuscias = lizdas(id, i).kas === 'empty';
+  const sena = zz && zz.r && zz.r !== rite.id ? S.rites.find(x => x.id === zz.r && x.l === id) : null;
+  const buvo = {zz: zz ? Object.assign({}, zz) : null, sl: sena && sena.l, slz: sena && sena.lizdas, slik: sena && sena.lik, ssp: sena ? S.spausd[sena.id] : undefined};
+  const kas = zz ? (zz.u || nezinomaIs(zz)) : null;
+  // Ritė išimama iš ankstesnio lizdo (jei buvo kitame).
+  let senasLizdas = null;
+  for (const [lid, x] of Object.entries(S.ams)) x.lizdai.forEach((z, k) => { if (z && z.r === rite.id && !(+lid === id && k === i)) senasLizdas = {lid, k, z: Object.assign({}, z)}; });
+  if (senasLizdas) { const z = S.ams[senasLizdas.lid].lizdai[senasLizdas.k]; if (z.laukia) S.ams[senasLizdas.lid].lizdai[senasLizdas.k] = null; else if (z.u) delete z.r; else S.ams[senasLizdas.lid].lizdai[senasLizdas.k] = {u: nezinomaIs(senasLizdas.z)}; }
+  if (sena) { sena.l = null; sena.lizdas = -1; if (baigesi) sena.lik = 0; delete S.spausd[sena.id]; }
+  a.lizdai[i] = tuscias ? {r: rite.id, laukia: true} : {u: kas, r: rite.id};
+  rite.lizdas = i;
+  return {sena, laukia: tuscias, atgal: () => {
+    a.lizdai[i] = buvo.zz;
+    if (sena) { sena.l = buvo.sl; sena.lizdas = buvo.slz; sena.lik = buvo.slik; if (buvo.ssp !== undefined) S.spausd[sena.id] = buvo.ssp; }
+    if (senasLizdas) S.ams[senasLizdas.lid].lizdai[senasLizdas.k] = senasLizdas.z;
+  }};
+}
+function nezinomaIs(z) { const r = S.rites.find(x => x.id === z.r), f = r && fil(r.f); return f ? {t: f.t, hex: f.hex} : {t: 'PLA', hex: '#8a8a90'}; }
+/** Ritė, atidaryta iš atidarytos vietos, perkelta kitur: atgal į vietų sąrašą, naujoji vieta apvedama 2,6 s. */
+function griztiIVietas(pries, o) {
+  if (o.zyma || S.tab !== 'locations' || S.vieta === null || virsus() || (pries.l || 0) === (pries.rite.l || 0)) return;
+  const id = pries.rite.l || 0;
+  S.vieta = null; S.apvesta = id; piesti();
+  const k = document.querySelector(`.k.loc[data-vieta="${id}"]`), scr = k && k.closest('.scr');
+  if (scr) scr.scrollTop = k.offsetTop - scr.offsetTop - scr.clientHeight / 3;
+  clearTimeout(griztiIVietas.t);
+  griztiIVietas.t = setTimeout(() => { S.apvesta = undefined; if (S.tab === 'locations' && S.vieta === null) piesti(); }, 2600);
+}
 function ritesLapas(f, rite, o = {}) {
   const nauja = !rite;
   const paskutine = ritesOf(f.id).slice(-1)[0];
   const b = o.b || {lik: rite ? rite.lik : f.pilnas, refill: rite ? rite.refill : 0, l: rite ? rite.l || 0 : (paskutine ? paskutine.l || 0 : 0), n: 1};
-  const vietos = `<div class="bl"><div class="bt">LOCATION</div>${o.zyma ? `<div class="zym">Scanned. Tap a location to move it there.</div><div class="kp" style="margin-bottom:6px">Now: ${esc(vietosVardas(rite))}</div>` : ''}<div class="chips" id="vt">${[{id: 0, vardas: 'No location'}, ...lentynosAZ()].map(l => `<button class="chip ${b.l === l.id ? 'on' : ''}" data-l="${l.id}">${esc(l.vardas)}</button>`).join('')}<button class="chip nauja" data-nvieta="1">+ New</button></div></div>`;
+  if (b.lz === undefined) {
+    b.infoAms = amsL(b.l) && suZyma(rite) ? b.l : 0;
+    b.lz = siulomasLizdas(b.l, f, rite);
+  }
+  const vietos = `<div class="bl"><div class="bt">LOCATION</div>${o.zyma ? `<div class="zym">Scanned. Tap a location to move it there.</div><div class="kp" style="margin-bottom:6px">Now: ${esc(vietosVardas(rite))}</div>` : ''}<div class="chips" id="vt">${[{id: 0, vardas: 'No location'}, ...lentynosAZ()].map(l => `<button class="chip ${b.l === l.id ? 'on' : ''}" data-l="${l.id}">${esc(l.vardas)}</button>`).join('')}<button class="chip nauja" data-nvieta="1">+ New</button></div><div id="lzb"></div></div>`;
   const likutis = `<div class="bl"><div class="bt">REMAINING</div><div class="grams"><input id="gr" inputmode="numeric" value="${b.lik}"> <span style="font-size:28px;font-weight:700">g</span><small id="grt"></small></div>
     <input type="range" class="gs" id="sl" min="0" max="${Math.max(f.pilnas, b.lik)}" value="${b.lik}"><div class="steps">${[-50, -10, 10, 50].map(x => `<button data-z="${x}">${x > 0 ? '+' + x : x}</button>`).join('')}<button data-z="tuscia">Empty</button></div></div>`;
   const rusis = `<div class="bl"><div class="bt">${nauja ? 'KIND AND COUNT' : 'KIND'}</div><div class="chips" id="rus">${['Spool', 'Refill'].map((t, i) => `<button class="chip ${b.refill === i ? 'on' : ''}" data-r="${i}">${t}</button>`).join('')}</div>
     ${nauja ? `<div class="cnt"><button data-n="-1">-</button><span id="nn"></span><button data-n="1">+</button></div>` : ''}</div>`;
   const etikete = nauja ? '' : `<div class="bl"><div class="bt">LABEL</div><div class="dvi"><button class="btn o" data-qr="1">QR label</button><button class="btn o" data-nfc="1">NFC tag</button></div></div>`;
-  const turinys = o.zyma ? vietos + likutis + rusis + etikete : likutis + rusis + vietos + etikete;
+  const turinys = o.zyma || nauja ? vietos + likutis + rusis + etikete : likutis + rusis + vietos + etikete;   // V 2026-12-24: naujai ritei LOCATION viršuje
   const apacia = (nauja ? '' : `<button class="btn d" data-trinti="1">Delete</button>`) + `<span class="sp1"></span><button class="btn o" data-atsaukti="1">Cancel</button><button class="btn" data-saugoti="1">Save</button>`;
   const d = lapas(nauja ? 'New spool' : 'Spool', pilnasVardas(f), f.hex, turinys, apacia, o.zyma ? () => uzdarytiLapa() : null);
   const gr = d.querySelector('#gr'), sl = d.querySelector('#sl'), grt = d.querySelector('#grt'), nn = d.querySelector('#nn');
   let geras = true;
+  const lizdai = () => {
+    const el = d.querySelector('#lzb');
+    if (nauja) { const c = d.querySelector('.cnt'); if (amsL(b.l)) b.n = 1; c.style.display = amsL(b.l) ? 'none' : ''; d.querySelector('#rus').previousElementSibling.textContent = amsL(b.l) ? 'KIND' : 'KIND AND COUNT'; if (nn) nn.textContent = kiek(b.n, 'spool', 'spools'); }
+    const id = b.infoAms || (amsL(b.l) ? b.l : 0);
+    if (!id) { el.innerHTML = ''; return; }
+    const v = lentyna(id).vardas, antr = `<div class="bt" style="margin-top:12px">SLOT IN ${esc(v.toUpperCase())}</div>`;
+    if (b.sinc) { el.innerHTML = antr + `<div class="lz">${lizduEile(id, -1, rite, true)}</div><div class="lzp">Syncing with the printer…</div>`; return; }
+    if (b.infoAms) {
+      // Ritė su Bambu žyma: lizdą nustato spausdintuvas, ranka jis nerenkamas.
+      const laikas = S.spOff ? '' : ' ' + kadaSinchronizuota().split(' · ')[0] + '.';
+      const mato = !S.spOff && rite.l === id && rite.lizdas >= 0;
+      const t = mato ? 'The printer reads this spool\'s tag in ' + v + ' slot ' + (rite.lizdas + 1) + '.' + laikas
+        : (S.spOff ? 'The printer is off.' : 'The printer does not see this spool\'s tag in ' + v + '.' + laikas)
+          + ' Load the spool and it takes its slot by itself at the next sync; until then it stays where it is.'
+          + ' If the printer cannot read the tag, tap the slot in ' + v + ' (Locations) and pick this spool.';
+      el.innerHTML = antr + `<div class="lz ${mato ? 'yra' : ''}">${lizduEile(id, mato ? rite.lizdas : -1, rite, 'zyma')}</div>${lizdoSakinys({t, isp: !mato}, mato ? rite.lizdas : -1)}`;
+      return;
+    }
+    el.innerHTML = lizduBlokas(b.l, b.lz, rite, b.baigesi);
+  };
+  d.querySelector('#lzb').onchange = e => { if (e.target.id === 'baig') b.baigesi = e.target.checked; };
+  const dedam = () => {
+    const buvo = {lik: rite.lik, l: rite.l, refill: rite.refill, lizdas: rite.lizdas};
+    Object.assign(rite, {lik: b.lik, l: b.l, refill: b.refill});
+    const x = iLizda(rite, b.l, b.lz, b.baigesi);
+    uzdarytiLapa(); piesti(); griztiIVietas({rite, l: buvo.l}, o);
+    kortele('ok', 'In ' + lentyna(b.l).vardas + ' · slot ' + (b.lz + 1), pilnasVardas(f) + (x.laukia ? ' · waiting for filament' : '') + (x.sena ? ' · ' + pilnasVardas(fil(x.sena.f)) + (b.baigesi ? ' set to 0 g and' : '') + ' moved to No location' : ''), 'Undo', () => { x.atgal(); Object.assign(rite, buvo); piesti(); });
+  };
   const rodyti = () => { sl.value = b.lik; grt.textContent = geras ? `of ${f.pilnas} g · ${Math.max(0, f.pilnas - b.lik)} g used · tap the number to type` : 'Type the grams left'; if (nn) nn.textContent = kiek(b.n, 'spool', 'spools'); };
   const nustatyti = g => { b.lik = Math.max(0, Math.round(g) || 0); geras = true; gr.value = b.lik; rodyti(); };
   gr.oninput = () => { geras = /^\d+$/.test(gr.value.trim()); if (geras) b.lik = +gr.value; rodyti(); };
@@ -1323,12 +1530,31 @@ function ritesLapas(f, rite, o = {}) {
     const t = e.target.closest('button'); if (!t) return;
     if (t.dataset.z) nustatyti(t.dataset.z === 'tuscia' ? 0 : Math.min(Math.max(f.pilnas, b.lik), b.lik + +t.dataset.z));
     if (t.dataset.r) { b.refill = +t.dataset.r; d.querySelectorAll('#rus .chip').forEach(c => c.classList.toggle('on', c === t)); }
-    if (t.dataset.n) { b.n = Math.max(1, b.n + +t.dataset.n); rodyti(); }
+    if (t.dataset.n) { b.n = Math.max(1, b.n + +t.dataset.n); rodyti(); lizdai(); }
     if (t.dataset.nvieta) vietosVardas2(null, id => { b.l = id; ritesLapas(f, rite, Object.assign({}, o, {b})); }, () => ritesLapas(f, rite, Object.assign({}, o, {b})));
     if (t.dataset.qr) qrEtikete(f, rite);
     if (t.dataset.nfc) nfcLapas(f, rite);
+    if (t.dataset.lz) {
+      const i = +t.dataset.lz;
+      if (b.infoAms || b.sinc) return;
+      b.lz = i; b.baigesi = false;
+      // Iš lipduko: laisvas lizdas išsaugo iškart; keičiant kitą ritę - per Save (dar klausiama, ar senoji baigėsi).
+      if (o.zyma && !(rite.l === b.l && rite.lizdas === i) && lizdoBusena(b.l, i, rite) !== 'rite') return dedam();
+      lizdai();
+      return;
+    }
     if (t.dataset.l) {
       const l = +t.dataset.l;
+      if (t.classList.contains('isj')) return;
+      if (amsL(l)) {
+        b.baigesi = false;
+        if (suZyma(rite)) b.infoAms = l;
+        else { b.infoAms = 0; b.l = l; b.lz = -1; d.querySelectorAll('#vt .chip:not(.nauja)').forEach(c => c.classList.toggle('on', c === t)); }
+        b.sinc = !S.spOff; lizdai();
+        syncPriesLizda(() => { b.sinc = false; if (!b.infoAms) b.lz = siulomasLizdas(l, f, rite); if (d.isConnected) lizdai(); });
+        return;
+      }
+      b.infoAms = 0;
       if (o.zyma && l !== (rite.l || 0)) {
         const buvo = {lik: rite.lik, l: rite.l, refill: rite.refill};
         Object.assign(rite, {lik: b.lik, l: l || null, refill: b.refill});
@@ -1337,6 +1563,7 @@ function ritesLapas(f, rite, o = {}) {
         return;
       }
       b.l = l; d.querySelectorAll('#vt .chip:not(.nauja)').forEach(c => c.classList.toggle('on', c === t));
+      lizdai();
     }
   };
   d.querySelector('.sfoot').onclick = e => {
@@ -1345,12 +1572,20 @@ function ritesLapas(f, rite, o = {}) {
     if (t.dataset.trinti) trintiRite(f, rite);
     if (!t.dataset.saugoti) return;
     if (!geras) { grt.textContent = 'Grams, 0 or more'; return; }
+    if (b.sinc) return;
+    if (!b.infoAms && amsL(b.l) && b.lz < 0) { lizdai(); d.querySelector('#lzb').scrollIntoView({block: 'nearest'}); return; }
+    if (!nauja && b.lik > 0 && !b.infoAms && amsL(b.l) && !(rite.l === b.l && rite.lizdas === b.lz)) return dedam();
     if (nauja) {
       if (!S.fil.includes(f)) S.fil.push(f);
-      for (let i = 0; i < b.n; i++) S.rites.push({id: S.kitasId++, f: f.id, lik: b.lik, l: b.l || null, refill: b.refill, tikrinta: 0, nerasta: false, buvo: null});
+      let laukia = false;
+      for (let i = 0; i < b.n; i++) {
+        const r = {id: S.kitasId++, f: f.id, lik: b.lik, l: b.l || null, refill: b.refill, tikrinta: 0, nerasta: false, buvo: null, lizdas: -1};
+        S.rites.push(r);
+        if (amsL(b.l)) laukia = iLizda(r, b.l, b.lz, b.baigesi).laukia;
+      }
       uzdarytiLapa();
       if (!virsus() || virsus().tipas !== 'fil' || virsus().id !== f.id) atidarytiFilamenta(f.id); else piesti();
-      kortele('ok', b.n > 1 ? b.n + ' spools added' : 'Spool added', pilnasVardas(f));
+      kortele('ok', b.n > 1 ? b.n + ' spools added' : 'Spool added', pilnasVardas(f) + (amsL(b.l) ? ' · ' + lentyna(b.l).vardas + ' slot ' + (b.lz + 1) + (laukia ? ' · waiting for filament' : '') : ''));
       return;
     }
     if (b.lik === 0) {
@@ -1366,10 +1601,16 @@ function ritesLapas(f, rite, o = {}) {
       };
       return;
     }
+    const buvoL = rite.l;
     Object.assign(rite, {lik: b.lik, l: b.l || null, refill: b.refill});
-    uzdarytiLapa(); piesti();
+    uzdarytiLapa(); piesti(); griztiIVietas({rite, l: buvoL}, o);
   };
-  rodyti();
+  rodyti(); lizdai();
+  // Ritė jau guli AMS be lizdo: prieš siūlant lizdą - šviežias sync.
+  if (!o.b && !b.infoAms && amsL(b.l) && rite && rite.lizdas < 0 && !S.spOff) {
+    b.sinc = true; lizdai();
+    syncPriesLizda(() => { b.sinc = false; b.lz = siulomasLizdas(b.l, f, rite); if (d.isConnected) lizdai(); });
+  }
 }
 
 function trintiRite(f, rite) {
@@ -1721,7 +1962,7 @@ function ilgai(v) {
 }
 BODY.onclick = e => {
   if (ilgasPaspaustas) { ilgasPaspaustas = false; return; }
-  const t = e.target.closest('[data-tab],[data-filt],[data-pfilt],[data-pradetos],[data-likutis],[data-pagalfil],[data-vieta],[data-vietos],[data-fil],[data-cia],[data-ritef],[data-rite],[data-prideti],[data-naujas],[data-naujam],[data-scan],[data-pradeti],[data-baigti],[data-ras],[data-ner],[data-uas],[data-ilentyna],[data-nust],[data-mifare],[data-spalva],[data-redaguoti],[data-forma],[data-kat],[data-kopija],[data-atkurti],[data-importas],[data-privatumas],[data-grizti],[data-lizdas],[data-sync],[data-autosync]');
+  const t = e.target.closest('[data-nutraukti],[data-beliz],[data-tab],[data-filt],[data-pfilt],[data-pradetos],[data-likutis],[data-pagalfil],[data-vieta],[data-vietos],[data-fil],[data-cia],[data-ritef],[data-rite],[data-prideti],[data-naujas],[data-naujam],[data-scan],[data-pradeti],[data-baigti],[data-ras],[data-ner],[data-uas],[data-ilentyna],[data-nust],[data-mifare],[data-spalva],[data-redaguoti],[data-forma],[data-kat],[data-kopija],[data-atkurti],[data-importas],[data-privatumas],[data-grizti],[data-lizdas],[data-sync],[data-autosync]');
   if (!t) return;
   const d = t.dataset, L = virsus();
   if (d.grizti) S.namai = null;
@@ -1734,6 +1975,7 @@ BODY.onclick = e => {
   else if (d.mifare) S.nust.mifare = !S.nust.mifare;
   else if (d.autosync) S.nust.autoSync = !S.nust.autoSync;
   else if (d.lizdas) { const [l, i] = d.lizdas.split(':').map(Number); return lizdoPaspaudimas(l, i); }
+  else if (d.beliz) { const r = S.rites.find(x => x.id === +d.beliz); return ritesLapas(fil(r.f), r); }
   else if (d.sync) return sinchronizuoti(false);
   else if (d.vieta !== undefined) S.vieta = +d.vieta;
   else if (d.vietos) S.vieta = null;
@@ -1756,8 +1998,9 @@ BODY.onclick = e => {
   else if (d.kat) return isKatalogo(+d.kat);
   else if (d.redaguoti) return redagavimoLapas(L, fil(L.id), formaIs(fil(L.id)));
   else if (d.scan) return skenerioLapas();
-  else if (d.pradeti) Object.assign(S.patikra, {vyksta: true, pradzia: Date.now()});
+  else if (d.pradeti) Object.assign(S.patikra, {vyksta: true, pradziaPries: S.patikra.pradzia, pradzia: Date.now()});
   else if (d.baigti) return baigtiPatikra();
+  else if (d.nutraukti) return nutrauktiPatikra();
   else if (d.ras) return pazymeti(+d.ras, 'ras');
   else if (d.ner) return pazymeti(+d.ner, 'ner');
   else if (d.uas) { const id = +d.uas; S.ua.has(id) ? S.ua.delete(id) : S.ua.add(id); }
@@ -1807,6 +2050,13 @@ document.getElementById('nfcBambu').onclick = bambuRite;
 document.getElementById('nfcSavas').onclick = savasPriglaustas;
 document.getElementById('nfcTuscias').onclick = tusciasPriglaustas;
 document.getElementById('spausdinti').onclick = spausdinti;
+document.getElementById('pIkisti').onclick = () => {
+  let n = 0;
+  for (const a of Object.values(S.ams)) a.lizdai.forEach((z, i) => { if (z && z.laukia) { const r = S.rites.find(x => x.id === z.r), f = r && fil(r.f); a.lizdai[i] = {u: f ? {t: f.t, hex: f.hex} : {t: 'PLA', hex: '#8a8a90'}, r: z.r}; n++; } });
+  piesti();
+  kortele('start', n ? 'Filament loaded' : 'No slot is waiting', n ? kiek(n, 'slot', 'slots') + ' now ' + (n === 1 ? 'has' : 'have') + ' filament. The next sync keeps the spool.' : 'Put a spool into an Empty slot first.');
+};
+document.getElementById('pIsj').onclick = e => { S.spOff = !S.spOff; e.currentTarget.textContent = S.spOff ? '⏻ turn the printer on' : '⏻ turn the printer off'; piesti(); };
 document.getElementById('reset').onclick = pradzia;
 
 // ---- Įvadinis turas (kaip Wrist Control demo): [elementas, antraštė, tekstas, ką atidaryti, paskutinis] ----
@@ -1824,7 +2074,7 @@ const TURAS = [
   ['#ps', 'Locations', 'A dot for each filament on the shelf. Tap a shelf to see its spools, long-press to rename it. There, tap a row for the spool, long-press for the filament.', () => { skirtukas('locations')(); document.getElementById('scr').scrollTop = 9999; }],
   ['.slots', 'Bambu Lab AMS', 'A location set as an AMS shows its four slots: color, material and how much is left. The grams left come from the printer, so AMS spools need no weighing. A spool without a Bambu Lab tag shows as Unknown - tap it and pick the spool.', skirtukas('locations')],
   ['#spausdinti', 'Print something', 'A pretend printer uses filament from the AMS. Open Locations or tap ↻ and the grams left follow, with Undo.', skirtukas('locations')],
-  ['#ps', 'New filament from the catalog', 'Scan a box, touch a Bambu Lab spool or pick one of 6,600+ colors from the catalog - the fields fill in by themselves.', () => {
+  ['#ps', 'New filament from the catalog', 'Scan a box, touch a Bambu Lab spool or pick one of 7,100+ colors from the catalog - the fields fill in by themselves.', () => {
     const F = formaIs(null); S.namai = null; S.langai = [{tipas: 'forma', forma: F}, {tipas: 'katalogas', q: 'bambu pla matte', forma: F}]; piesti(); }],
   ['#ps', 'Check spools', 'Lost track of what is where? Start a check, go shelf by shelf and mark each spool found ✓ or not found ✕. Your own stickers mark themselves.', langas('patikra')],
   ['#ps', 'Settings', 'Dark or light, rings or squares, list order, backups to a file and import from 3D Filament Profiles.', langas('nustatymai')],
@@ -1884,6 +2134,8 @@ document.getElementById('tourBtn').onclick = () => turas(0);
   setTimeout(laikrodis, 20000);
 })();
 pradzia();
+// Turas pasileidžia kiekvieną kartą atidarius puslapį (V 2026-10-29), Skip jį uždaro (ir grąžina į Spools).
+
 // Turas pasileidžia kiekvieną kartą atidarius puslapį (V 2026-10-29), Skip jį uždaro (ir grąžina į Spools).
 setTimeout(() => turas(0), 700);
 </script>
